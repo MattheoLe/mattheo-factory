@@ -1,6 +1,6 @@
 # PROGRESS.md — Avancement
 
-_Dernière mise à jour : 12/10/2026_
+_Dernière mise à jour : 11/11/2026_
 
 ## ✅ Fait
 - Docs de pilotage initiales (CLAUDE.md, DA, PRD v0.1.1, TECH, DECISIONS, CATALOGUE)
@@ -53,7 +53,11 @@ _Dernière mise à jour : 12/10/2026_
 
 ## 🔄 En cours — Itérations sur le pilote (branche `phase-2-conception`)
 - [ ] Relecture du cours par le formateur (fond, ton, exemples, anecdotes personnelles)
-- [ ] Valider les chiffres « à valider » (séquences 2, 5, 7, 9), le cas *Mata v. Avianca*, les montants de la loi SREN
+- [x] Fact-check complet (`docs/formations/ia-generative/analyse/09-fact-check.md`) : Mata v. Avianca, SREN, Arup, MASAI, AIE confirmés ou mis à jour ; Sora, DALL·E et indices visuels obsolètes corrigés dans les MDX (11/11/2026)
+- [ ] Reste à valider : chiffres AIE 2026 du module 07 (`draft`), nom « Vibe » de l'assistant Mistral (non recoupé)
+- [x] **Analyse critique par 9 experts** (11/11/2026) : synthèse `docs/formations/ia-generative/analyse/00-synthese.md`
+- [x] Plan de refonte P0 rédigé : `docs/formations/ia-generative/plan-refonte-p0.md` (à valider)
+- [ ] Valider le plan P0 (§8) puis l'exécuter ; reste en P1 : pratique « À vous de demander », séquence « L'IA dans ma vie », réordonnancement, format 1h, arnaques 2026, quiz en situations, kit de démarrage, menu de démos, presets (PRD v0.5 à proposer)
 - [ ] Slide « Qui suis-je » : nom et accroches à valider
 - [ ] Images à fournir (`public/formations/ia-generative/`) : exemples multimodaux, photo réelle/générée, images virales
 - [ ] « Humain ou IA ? » : remplacer/compléter les extraits
@@ -67,6 +71,13 @@ _Dernière mise à jour : 12/10/2026_
 - Validation de `docs/CONTENT_MODEL.md` v0
 - Points ⚠️ de DA.md : nom de `#0B0F14`, dégradé `#0B3DFF`, `--grad-deep`/`--grad-signal` en light (ADR-007)
 - Questions ouvertes du PRD (domaine, export PDF, mention onepoint)
+
+## ✅ Review du formateur (30/10/2026) — voir `docs/REVIEW-2026-10-30.md`
+- [x] Tête d'affiche : boutons qui chevauchaient « Top 10 », « g » de « générative » collé au sous-titre
+- [x] Logo sur une ligne (DA.md mise à jour), cliquable vers l'accueil sur toutes les pages
+- [x] Réponses : niveaux et publics, formats, Vercel, QR codes ; liste des visuels ; améliorations proposées (à choisir)
+- [x] `creativite-augmentee` amorcée : 13 séquences, 2 h et demi-journée (storyboard `docs/formations/creativite-augmentee/storyboard.md`)
+- [ ] Relecture de `creativite-augmentee` et vérification des références ⚠️
 
 ## 📋 Catalogue : suite
 - [ ] Filtres par niveau et public (PRD v0.3)
