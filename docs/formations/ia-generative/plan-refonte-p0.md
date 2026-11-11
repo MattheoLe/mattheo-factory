@@ -1,6 +1,6 @@
 # Plan de refonte P0 du pilote « Comprendre l'IA générative »
 
-**Statut : à valider par le porteur de projet.** Rien n'est codé tant que ce plan n'est pas validé (méthode CLAUDE.md).
+**Statut : validé et exécuté le 11/11/2026 dans une V2 à part** (`ia-generative-v2`, ADR-015), la V1 restant intacte. Écarts au minutage : 02 = 6 min, 07 = 11, 08 = 13 en 2h (total 117). Voir [storyboard-v2.md](storyboard-v2.md).
 _11/11/2026 · Source : [synthèse de l'analyse](analyse/00-synthese.md), rapports 01, 02, 03 et 06._
 
 ---
