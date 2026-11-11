@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { Audience } from "@/components/adapt/Audience";
+import { Format } from "@/components/adapt/Format";
 import { Level } from "@/components/adapt/Level";
 import { SignalDot, Tag, TechStar } from "@/components/brand";
 import { Embeddings } from "@/components/diagrams/Embeddings";
@@ -40,6 +41,7 @@ export const mdxComponents = {
   Step,
   Level,
   Audience,
+  Format,
   Card,
   Columns,
   Points,

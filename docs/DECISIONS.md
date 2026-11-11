@@ -99,3 +99,12 @@ Format : contexte → décision → conséquences. On ajoute, on ne réécrit pa
 - **Couleurs et polices** : la DA par défaut (tokens, qui s'adaptent au clair et au sombre ; Poppins et Inter), et un choix libre possible (couleur personnalisée, police Google) **stocké dans le contenu**, jamais dans le code, avec un **avertissement de contraste** calculé en direct. La règle « jamais de couleur en dur » reste valable pour le code.
 - **Mode QR code (ADR-010) mis en pause** : la couche `lib/live.ts` reste en place, non branchée.
 **Conséquences** : chantier en 5 étapes (E1 fondations, E2 bibliothèque, E3 blocs interactifs, E4 animations, E5 formations et conversion du pilote). Le contenu devient éditable sans code ; l'historique des versions est assuré par Git.
+
+## ADR-015 — Versions d'une formation côte à côte (V1 / V2)
+**Contexte** : la refonte P0 du pilote (`docs/formations/ia-generative/plan-refonte-p0.md`) change l'ordre, les formats et une bonne partie du contenu. Le formateur veut développer la V2 à part et **garder la V1** pour comparer.
+**Décision** :
+- Une nouvelle version est une **formation à part entière** (`content/formations/<slug>-v2/`), avec deux champs de frontmatter : `version` (libellé de l'onglet, ex. « V2 ») et `variantOf` (slug de l'original).
+- Le **catalogue n'affiche que l'original** (`getCatalogueFormations`) : pas de doublon d'affiche ni d'épisodes.
+- Le **configurateur** affiche des onglets V1 / V2 (`getVersions`) qui mènent d'une version à l'autre. Chaque version a son URL de session et son propre stockage local (position, nuage de mots, sondages).
+- Nouveau composant `<Format is|not>`, sur le modèle de `<Level>` / `<Audience>`, pour faire varier des slides selon la durée (une démo de plus en 2 h, une slide en demi-journée seulement).
+**Conséquences** : la V1 reste intacte et projetable. Quand la V2 sera validée, elle remplacera la V1 (renommage du dossier, ou bascule de `variantOf`), et la V1 pourra être archivée. La conversion canvas (ADR-014, E5) portera sur la version retenue.

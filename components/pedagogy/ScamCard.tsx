@@ -1,10 +1,12 @@
-import { MessageSquare, Phone, Video, type LucideIcon } from "lucide-react";
+import { Globe, MessageSquare, Phone, Share2, Video, type LucideIcon } from "lucide-react";
 import { SignalDot } from "@/components/brand";
 
 const CHANNELS: Record<string, { icon: LucideIcon; label: string }> = {
   sms: { icon: MessageSquare, label: "SMS" },
   appel: { icon: Phone, label: "Appel" },
   visio: { icon: Video, label: "Visio" },
+  reseau: { icon: Share2, label: "Réseau social" },
+  web: { icon: Globe, label: "Site web" },
 };
 
 type ScamCardProps = {

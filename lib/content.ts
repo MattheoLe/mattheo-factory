@@ -30,6 +30,22 @@ export function getFormations() {
   return [...formations].sort((a, b) => a.number - b.number);
 }
 
+/** Catalogue entries: alternative versions (`variantOf`) are reached from their original. */
+export function getCatalogueFormations() {
+  return getFormations().filter((formation) => !formation.variantOf);
+}
+
+/** Every version of a formation (original first), for the V1 / V2 tabs. */
+export function getVersions(slug: string) {
+  const formation = getFormation(slug);
+  if (!formation) return [];
+  const base = formation.variantOf ?? formation.slug;
+  return formations
+    .filter((item) => item.slug === base || item.variantOf === base)
+    .sort((a, b) => (a.slug === base ? -1 : b.slug === base ? 1 : (a.version ?? "").localeCompare(b.version ?? "")))
+    .map((item) => ({ slug: item.slug, label: item.version ?? "V1" }));
+}
+
 /**
  * Canvas sequences are read straight from disk (not through Velite), so what the
  * editor saves is presented immediately in dev, and baked in at build time.

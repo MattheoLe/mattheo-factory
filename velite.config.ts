@@ -23,6 +23,10 @@ const formations = defineCollection({
     /** Highlight of the course (« moment fort ») */
     highlight: s.string().optional(),
     tags: s.array(s.string()).default([]),
+    /** Version label shown in the V1 / V2 tabs of the configurator */
+    version: s.string().optional(),
+    /** Slug of the formation this one is a new version of (kept out of the catalogue) */
+    variantOf: s.string().optional(),
     audiences: s.array(audience),
     levels: s.array(level),
     /** Ordered module ids (file prefix, e.g. "01") per format */

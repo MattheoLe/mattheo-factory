@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Halo, Logotype, SectionLabel } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
-import { getFormation, getFormationSlugs, getModules } from "@/lib/content";
+import { getFormation, getFormationSlugs, getModules, getVersions } from "@/lib/content";
 import { SessionForm } from "./SessionForm";
 
 export function generateStaticParams() {
@@ -32,6 +32,7 @@ async function Configure({ params }: { params: Params }) {
   const formation = getFormation(slug);
   if (!formation) notFound();
 
+  const versions = getVersions(slug);
   const modules = getModules(slug).map(({ id, title, duration, durations, levels, kind }) => ({
     id,
     title,
@@ -53,6 +54,25 @@ async function Configure({ params }: { params: Params }) {
 
       <main className="relative mx-auto max-w-5xl px-6 pb-24">
         <SectionLabel className="mb-4">Configurer la session</SectionLabel>
+        {versions.length > 1 && (
+          <nav aria-label="Versions de la formation" className="mb-6 inline-flex gap-1 rounded-pill border border-border bg-surface p-1">
+            {versions.map((version) => {
+              const current = version.slug === formation.slug;
+              return (
+                <Link
+                  key={version.slug}
+                  href={`/formations/${version.slug}/configurer`}
+                  aria-current={current ? "page" : undefined}
+                  className={`rounded-pill px-4 py-1.5 text-sm font-semibold no-underline ${
+                    current ? "bg-primary text-on-primary" : "text-text-muted hover:text-text"
+                  }`}
+                >
+                  {version.label}
+                </Link>
+              );
+            })}
+          </nav>
+        )}
         <h1 className="type-display max-w-3xl text-4xl sm:text-5xl">{formation.title}</h1>
         {formation.subtitle && <p className="type-subtitle mt-2 text-2xl text-text-muted">{formation.subtitle}</p>}
         <p className="mt-6 max-w-2xl text-lg text-text-muted">{formation.promise}</p>

@@ -26,7 +26,7 @@ content/formations/<slug>/
    └─ ...
 ```
 
-**Frontmatter de `index.mdx`** (validé par Velite) : `title`, `slug`, `pillar`, `status`, `promise`, `keyMessage`, `audiences[]`, `levels[]`, `formats[]`, `highlight` (moment fort), et pour chaque format la liste ordonnée des modules et leur durée.
+**Frontmatter de `index.mdx`** (validé par Velite) : `version` et `variantOf` pour une nouvelle version côte à côte (ADR-015) ; `title`, `slug`, `pillar`, `status`, `promise`, `keyMessage`, `audiences[]`, `levels[]`, `formats[]`, `highlight` (moment fort), et pour chaque format la liste ordonnée des modules et leur durée.
 
 **Frontmatter d'un module** : `title`, `order`, `duration` (minutes, par format si besoin), `levels[]` (niveaux où le module apparaît), `kind` (voir §3).
 
@@ -57,6 +57,7 @@ Chaque cours raconte une histoire : un début, une progression, une fin qui **ou
 
 Un seul contenu source par formation. Les variantes passent par :
 - `<Level is="expert">…</Level>` / `<Level not="decouverte">…</Level>`
+- `<Format is="demi-journee">…</Format>` / `<Format not="1h">…</Format>` : une slide ou un bloc selon la durée de la session (ADR-015)
 - `<Audience is={["seniors", "jeunes"]}>…</Audience>`
 - le champ `levels[]` d'un module (module entier masqué selon le niveau).
 

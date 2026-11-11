@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Catalogue, type CatalogueFormation } from "@/components/catalogue/Catalogue";
 import { Intro } from "@/components/catalogue/Intro";
-import { getFormations, getModules } from "@/lib/content";
+import { getCatalogueFormations, getModules } from "@/lib/content";
 import { FORMATS, type Format } from "@/lib/session";
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ function episodesOf(slug: string, formats: Partial<Record<Format, string[]>>) {
 }
 
 export default function FormationsPage() {
-  const formations: CatalogueFormation[] = getFormations().map((formation) => ({
+  const formations: CatalogueFormation[] = getCatalogueFormations().map((formation) => ({
     slug: formation.slug,
     number: formation.number,
     title: formation.title,
