@@ -137,6 +137,8 @@
 /* Billboard -------------------------------------------------------------- */
 .billboard {
   position: relative;
+  display: flex;
+  align-items: flex-end;
   min-height: min(82dvh, 760px);
   overflow: hidden;
   background-color: var(--bg);
@@ -151,9 +153,12 @@
     linear-gradient(to top, var(--bg) 0%, transparent 45%);
 }
 
+/* In the flow (not absolute): the billboard grows on short screens instead of
+   pushing the content under the fixed header */
 .billboard-content {
-  position: absolute;
-  inset: auto auto 12% clamp(16px, 4vw, 56px);
+  position: relative;
+  margin: 96px 0 0 clamp(16px, 4vw, 56px);
+  padding-bottom: 72px;
   display: grid;
   gap: 18px;
   max-width: min(640px, 90vw);
@@ -185,6 +190,9 @@
 
 .billboard-subtitle {
   display: block;
+  /* The title's tight line-height lets descenders ("g") touch this line */
+  margin-top: 0.35em;
+  line-height: 1.15;
   font-weight: 600;
   font-size: 0.4em;
   letter-spacing: -0.01em;
@@ -290,6 +298,11 @@
 :root[data-theme="dark"] .catalogue-rows {
   margin-top: -6vw;
   padding-top: 0;
+}
+
+/* ...so lift the billboard content above the overlapping row title */
+:root[data-theme="dark"] .billboard-content {
+  padding-bottom: calc(6vw + 56px);
 }
 
 .row {

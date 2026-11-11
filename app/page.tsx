@@ -18,11 +18,14 @@ export default function HomePage() {
       <Halo className="-right-48 -top-48 size-[40rem]" />
       <Arc className="absolute -bottom-72 -right-56 size-[36rem] sm:-bottom-80 sm:-right-40" />
 
-      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-end gap-4 px-6 py-6 sm:justify-between">
-        <div className="hidden sm:block">
-          <SectionLabel as="p">
-            Formations
-          </SectionLabel>
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-6">
+        <div className="flex items-center gap-6">
+          <Link href="/" className="rounded-md no-underline" aria-label="Accueil">
+            <Logotype size="sm" className="text-xl" />
+          </Link>
+          <div className="hidden sm:block">
+            <SectionLabel as="p">Formations</SectionLabel>
+          </div>
         </div>
         <div className="flex items-center gap-3">
           <Link
@@ -40,7 +43,7 @@ export default function HomePage() {
           <SectionLabel className="mb-8">Positionnement</SectionLabel>
 
           <div className="relative inline-block">
-            <Logotype as="h1" size="xl" className="relative" />
+            <Logotype as="h1" size="xl" stacked className="relative" />
             <TechStar size={36} className="absolute -right-12 top-2 hidden sm:block" />
           </div>
 

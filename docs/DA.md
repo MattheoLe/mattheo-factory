@@ -93,7 +93,7 @@ Les couleurs marquées *(dérivé)* ne figurent pas dans les planches. Ce sont d
 - « Building » en `--text`.
 - « things » en `--grad-main`, appliqué au texte (`background-clip: text`).
 - Le **point final est toujours orange** (`--accent`). C'est la signature.
-- Toujours sur deux lignes, « things. » sous « Building », alignés à gauche.
+- Sur **une ligne** par défaut (en-têtes), toujours cliquable vers l'accueil. Sur deux lignes (« things. » sous « Building », alignés à gauche) seulement en grand format d'affiche, sur l'accueil. _Modifié le 30/10/2026 suite à la review du formateur._
 
 ---
 

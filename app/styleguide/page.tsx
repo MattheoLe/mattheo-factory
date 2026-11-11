@@ -237,7 +237,7 @@ export default function StyleguidePage() {
         <Section id="logotype" title="Logotype">
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="relative flex min-h-80 items-center overflow-hidden rounded-card border border-border bg-surface p-10">
-              <Logotype size="lg" />
+              <Logotype size="lg" stacked />
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {(["sm", "md"] as const).map((size) => (
@@ -249,7 +249,7 @@ export default function StyleguidePage() {
               <div className="rounded-card border border-border bg-surface-2 p-6 sm:col-span-2">
                 <p className="text-sm text-text-muted">
                   « Building » en <code>--text</code>, « things » en <code>--grad-main</code>, point final toujours
-                  en <code>--accent</code>. Toujours sur deux lignes, aligné à gauche.
+                  en <code>--accent</code>. Sur une ligne (en-têtes, cliquable vers l&apos;accueil) ; sur deux lignes seulement en grand format (accueil).
                 </p>
               </div>
             </div>
