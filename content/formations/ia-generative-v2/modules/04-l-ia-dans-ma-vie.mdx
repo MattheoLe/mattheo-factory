@@ -1,0 +1,231 @@
+---
+title: L'IA dans ma vie
+kind: core
+duration: 12
+durations:
+  1h: 6
+  demi-journee: 25
+---
+
+<Slide layout="section">
+
+<p className="s-title-xl">L'IA dans<br />ma vie<span className="text-accent">.</span></p>
+
+<Notes>
+
+**Séquence « waouh du quotidien ».** On quitte la théorie : la salle choisit un cas de sa vie, le formateur le réalise en direct. Règle d'or : **la salle choisit, le formateur exécute, la salle juge.**
+
+Préparation (la veille) : compte dédié à la formation, historique et mémoire vidés, notifications coupées, onglets ouverts, documents **fictifs** marqués SPÉCIMEN (fiche de paie, devis, faux SMS), photo de pièce prête, captures de secours de chaque démo. Fiches complètes : `docs/formations/ia-generative/analyse/02-cas-usage.md`.
+
+</Notes>
+
+</Slide>
+
+<Format not="1h">
+<Slide kicker="Multimodale">
+
+<Hub center="IA multimodale" items={[
+  { label: "Texte", hint: "écrire, résumer, traduire", icon: "texte" },
+  { label: "Image", hint: "créer, retoucher une photo", icon: "image" },
+  { label: "Voix", hint: "dicter, converser, cloner", icon: "voix" },
+  { label: "Vidéo", hint: "générer un clip réaliste", icon: "video" },
+  { label: "Musique", hint: "composer une chanson", icon: "musique" },
+  { label: "Code", hint: "créer une appli, un site", icon: "code" }
+]} />
+
+<Notes>
+
+**Multimodale** = elle comprend et produit **plusieurs types de contenus**, et passe de l'un à l'autre : une photo devient une explication, une phrase devient une image, une voix devient un texte.
+
+C'est ce qui la rend utile au quotidien… et ce qui rend les faux si crédibles (séquence Arnaques).
+
+</Notes>
+
+</Slide>
+</Format>
+
+<Slide kicker="Une journée ordinaire">
+
+<Audience not={["jeunes", "actifs", "managers", "dirigeants", "tech"]}>
+<Timeline events={[
+  { year: "7 h", text: "« Qu'est-ce qu'on mange ce soir ? » Une photo du frigo, trois idées de recettes et la liste de courses." },
+  { year: "9 h", text: "Un courrier de la CAF incompréhensible, résumé en trois phrases." },
+  { year: "11 h", text: "Un SMS « votre colis est bloqué » : arnaque ou pas ?" },
+  { year: "13 h", text: "Deux devis d'artisans comparés ligne par ligne." },
+  { year: "16 h", text: "Le lave-linge affiche « E21 » : ce que ça veut dire, et quoi faire." },
+  { year: "20 h", text: "Un week-end à préparer, avec un budget et un plan B s'il pleut." }
+]} />
+</Audience>
+
+<Audience is="jeunes">
+<Timeline events={[
+  { year: "7 h", text: "Un cours de 40 pages transformé en podcast pour le trajet." },
+  { year: "10 h", text: "Une photo de ses notes, un quiz pour réviser." },
+  { year: "12 h", text: "Les premiers impôts expliqués simplement." },
+  { year: "15 h", text: "Un entretien de stage répété à voix haute." },
+  { year: "18 h", text: "Une offre « job facile, 300 € par jour » : arnaque ou pas ?" },
+  { year: "21 h", text: "Une appli pour gérer les comptes de la coloc, créée sans coder." }
+]} />
+</Audience>
+
+<Audience is={["actifs", "managers", "dirigeants", "tech"]}>
+<Timeline events={[
+  { year: "8 h", text: "Une réunion d'une heure résumée en cinq lignes et trois actions." },
+  { year: "10 h", text: "Un mail délicat, rédigé en trois tons différents." },
+  { year: "12 h", text: "Sa fiche de paie enfin lisible." },
+  { year: "14 h", text: "Un tableau de chiffres qui « parle » enfin." },
+  { year: "17 h", text: "Un comparatif de fournisseurs, sources à l'appui." },
+  { year: "20 h", text: "Le salon repeint… avant d'acheter un seul pot de peinture." }
+]} />
+</Audience>
+
+<Notes>
+
+Révéler moment par moment. À chaque étape : **« Levez la main si ça vous est arrivé cette semaine. »**
+
+Message : l'IA générative n'est pas réservée aux experts ni au bureau. Ce sont des petits services, tous les jours… à condition de savoir **demander** et **vérifier**.
+
+</Notes>
+
+</Slide>
+
+<Slide kicker="À vous de choisir">
+
+# Qu'est-ce que je vous montre ?
+
+<Audience not={["jeunes", "actifs", "managers", "dirigeants", "seniors", "tech"]}>
+<Poll id="cas-vote" options={["Mon salon refait", "Un week-end sur mesure", "Ce SMS, arnaque ?", "Quel aspirateur acheter ?", "Ma fiche de paie décodée", "Une chanson pour mamie"]} />
+</Audience>
+
+<Audience is="seniors">
+<Poll id="cas-vote" options={["Ce SMS, arnaque ?", "Le courrier de la CAF", "Une vieille photo restaurée", "Le prof de smartphone", "Mon salon refait", "Une chanson pour mamie"]} />
+</Audience>
+
+<Audience is="jeunes">
+<Poll id="cas-vote" options={["Mon cours en podcast", "Mon entretien de stage", "Mes premiers impôts", "L'appli de la coloc", "Mon salon refait", "Une chanson pour mamie"]} />
+</Audience>
+
+<Audience is="actifs">
+<Poll id="cas-vote" options={["Ma fiche de paie décodée", "Négocier mon salaire", "Mon budget du mois", "Le mail délicat", "Mon salon refait", "Un week-end sur mesure"]} />
+</Audience>
+
+<Audience is="managers">
+<Poll id="cas-vote" options={["Réunion → actions", "Le collaborateur difficile", "Mon tableau de chiffres", "Deux devis comparés", "Mon salon refait", "Un week-end sur mesure"]} />
+</Audience>
+
+<Audience is="dirigeants">
+<Poll id="cas-vote" options={["Une veille marché", "Un prototype en 5 min", "Comparer des fournisseurs", "Le mail délicat", "Mon salon refait", "Ce SMS, arnaque ?"]} />
+</Audience>
+
+<Audience is="tech">
+<Poll id="cas-vote" options={["Une appli en 5 min", "Analyser un tableau", "La caméra en direct", "Critiquer ses sources", "Mon salon refait", "Une chanson pour mamie"]} />
+</Audience>
+
+<Notes>
+
+**Vote à main levée (1 min).** Lire les six choix, compter les mains, saisir avec + / −. Le cas gagnant est montré tout de suite ; le deuxième aussi en 2 h et en demi-journée.
+
+**Prompts prêts à coller** (cas fictifs, rien de personnel) :
+
+- **Salon refait** (photo de pièce préparée) : « Voici une photo de mon salon. Garde exactement la même pièce : fenêtres, porte, parquet et cadrage. Peins les murs en vert sauge mat, remplace le canapé par un canapé en lin beige, ajoute une bibliothèque en bois clair. Rendu photo réaliste. » Puis : « Même image, murs en terracotta. » → **Limite** : les proportions ne sont pas respectées, les couleurs à l'écran ne sont pas les vraies. On mesure, on demande un échantillon.
+- **Week-end sur mesure** (la salle choisit la ville et le profil) : « Prépare-moi 3 jours à [ville] avec [profil], budget [x] € par jour hors logement, rythme tranquille, 2 visites par jour max. Matin, midi, après-midi, soir, avec un plan B s'il pleut. Donne les sources. » → **Limite** : horaires et lieux parfois inventés ou fermés. On clique sur une source.
+- **SMS arnaque ?** (capture d'un faux SMS) : « Voici un SMS que j'ai reçu. Est-ce que ça ressemble à une arnaque ? Liste les indices et dis-moi quoi faire. » → **Limite** : elle peut se tromper dans les deux sens. On ne clique jamais, on signale au 33700.
+- **Quel aspirateur ?** : « Je cherche un aspirateur balai pour 60 m², parquet, un chat qui perd ses poils, 300 € max. Avant de proposer, pose-moi les questions qui te manquent. Puis compare 3 modèles dans un tableau (autonomie, bruit, poids, prix de la batterie, réparabilité), avec sources, et signale les liens sponsorisés. » → **Limite** : publicités et liens affiliés, prix périmés.
+- **Fiche de paie** (SPÉCIMEN) : « Explique-moi en mots simples la différence entre brut, net à payer et net imposable, les 5 lignes de cotisations les plus importantes, et 3 points à vérifier chaque mois. » → **Limite** : calculs parfois faux ; on vérifie auprès des RH.
+- **Chanson pour mamie** (Suno ou équivalent) : « Une chanson joyeuse façon guinguette, accordéon, pour les 80 ans de Jacqueline : son jardin, ses 6 petits-enfants, le Tour de France. Refrain facile. » → Rires garantis, puis : **« et si c'était une fausse voix ? »**
+
+Autres cas (prompts dans le rapport 02) : courrier de la CAF (C14), photo restaurée (C41), prof de smartphone (C44), cours en podcast (C36), entretien de stage (C38), impôts (C13), appli de coloc ou prototype (C34), négociation salariale ou collaborateur difficile (C31), budget (C11), mail délicat (C32), réunion (C30), tableau de chiffres (C33), devis (C02), veille (C35), caméra en direct (C03).
+
+</Notes>
+
+</Slide>
+
+<Slide layout="title" kicker="Démo · En direct">
+
+<p className="s-title-xl">Montrez-moi<span className="text-accent">.</span></p>
+
+<p className="s-lead">Le cas choisi par la salle, réalisé devant vous.</p>
+
+<Notes>
+
+**Démo (3 min).** Reformuler la demande **à voix haute** en la tapant : la salle voit qu'une bonne demande contient un contexte, un objectif, un format.
+
+Toujours **montrer une limite** : une erreur, une approximation, une source à vérifier. C'est elle qui servira de transition.
+
+Plan B si le réseau ou l'outil lâche : captures préparées, ou décrire le résultat à l'oral.
+
+</Notes>
+
+</Slide>
+
+<Format not="1h">
+<Slide layout="title" kicker="Démo 2 · En direct">
+
+<p className="s-title-xl">Et le deuxième<span className="text-accent">.</span></p>
+
+<p className="s-lead">Le cas arrivé second au vote.</p>
+
+<Notes>
+
+**Deuxième démo (3 min).** Si le premier cas était un texte, privilégier une image (salon refait) ou une chanson pour varier les modalités.
+
+</Notes>
+
+</Slide>
+</Format>
+
+<Format is="demi-journee">
+<Slide layout="title" kicker="Démo 3 · Elle voit ce que je vois">
+
+<p className="s-title-xl">La caméra<br />en direct<span className="text-accent">.</span></p>
+
+<p className="s-lead">Un objet de la salle, une question à voix haute.</p>
+
+<Notes>
+
+**Démo caméra et voix (3 min)** : Gemini Live ou mode vidéo de ChatGPT. Filmer un objet de la salle (une plante, une étiquette, une prise, un appareil) et lui parler : « Qu'est-ce que c'est ? Comment je m'en sers ? »
+
+Pour les publics seniors : l'**accessibilité** (« décris-moi ce que je ne vois pas »). Plan B : vidéo préparée.
+
+</Notes>
+
+</Slide>
+
+<Slide kicker="En images">
+
+# De la photo… au texte, et inversement
+
+<Columns>
+  <Media alt="Photo d'un frigo entrouvert avec quelques ingrédients" caption="Photo → texte : « Que puis-je cuisiner avec ça ? »" step />
+  <Media alt="Un salon avant / après retouche par IA (murs repeints, nouveau canapé)" badge="Généré par IA" caption="Photo → photo : « Repeins les murs en vert sauge. »" step />
+  <Media alt="Photo d'un menu en japonais" caption="Photo → traduction : un menu, un panneau, une notice… compris instantanément." step />
+</Columns>
+
+<Notes>
+
+⚠️ **Images à fournir** dans `public/formations/ia-generative/` (le salon : avant / après d'une de tes démos).
+
+</Notes>
+
+</Slide>
+</Format>
+
+<Slide kicker="Les trois réflexes du quotidien">
+
+# Avant, pendant, après
+
+<Columns>
+  <Card title="Masquer" step>Avant d'envoyer : ni nom, ni adresse, ni numéro de compte, ni photo de personne.</Card>
+  <Card title="Vérifier" step>Ce qui compte, à la source officielle : service-public.fr, impots.gouv.fr, la notice, le pharmacien.</Card>
+  <Card title="Décider" step signal>C'est vous qui signez, achetez, envoyez. Elle propose, vous disposez.</Card>
+</Columns>
+
+<Notes>
+
+Faire formuler les réflexes par la salle **à partir de la démo** avant de révéler : « Qu'est-ce que j'aurais dû masquer ? Qu'est-ce qu'il faut vérifier ? »
+
+Transition : « Vous m'avez vu faire. Maintenant, c'est à vous. »
+
+</Notes>
+
+</Slide>
