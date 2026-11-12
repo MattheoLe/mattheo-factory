@@ -31,6 +31,8 @@ export type SessionConfig = {
   format: Format;
   /** Explicit module ids; null = every module of the format */
   modules: string[] | null;
+  /** Phone mode: participants answer by QR code (ADR-016) */
+  live: boolean;
 };
 
 function pick<T extends string>(values: readonly T[], value: string | null): T | null {
@@ -45,6 +47,7 @@ export function parseSessionConfig(params: URLSearchParams, availableFormats: st
     audience: pick(AUDIENCES, params.get("public")),
     format: pick(formats, params.get("format")) ?? (formats.includes("2h") ? "2h" : formats[0]) ?? "2h",
     modules: modules ? modules.split(",").filter(Boolean) : null,
+    live: params.get("telephone") === "1",
   };
 }
 
@@ -54,5 +57,6 @@ export function sessionSearch(config: Partial<SessionConfig>): string {
   if (config.audience) params.set("public", config.audience);
   if (config.format) params.set("format", config.format);
   if (config.modules?.length) params.set("modules", config.modules.join(","));
+  if (config.live) params.set("telephone", "1");
   return params.toString();
 }

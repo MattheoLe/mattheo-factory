@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { clearDeckStore } from "@/components/presenter/useDeckStore";
 import { useDialog } from "@/components/ui/useDialog";
+import { isLiveConfigured } from "@/lib/live";
 import {
   FORMATS,
   LABELS,
@@ -44,6 +45,8 @@ export function SessionForm({ slug, levels, audiences, formats, modules }: Sessi
   const [level, setLevel] = useState<Level>(initial.level);
   const [audience, setAudience] = useState<Audience | null>(initial.audience);
   const [format, setFormat] = useState<Format>(initial.format);
+  const [live, setLive] = useState(initial.live);
+  const liveReady = isLiveConfigured();
   const [copied, setCopied] = useState(false);
   const { dialog, confirm } = useDialog();
   // Sequences unticked by the trainer (kept across format changes).
@@ -66,6 +69,7 @@ export function SessionForm({ slug, levels, audiences, formats, modules }: Sessi
     audience,
     format,
     modules: hasSkipped ? formatIds.filter((id) => !skipped.includes(id)) : null,
+    live: live && liveReady,
   });
   const sessionHref = `/formations/${slug}/session?${search}`;
 
@@ -149,6 +153,24 @@ export function SessionForm({ slug, levels, audiences, formats, modules }: Sessi
             ))}
           </div>
         </fieldset>
+
+        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-surface p-4 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-70">
+          <input
+            type="checkbox"
+            className="mt-1 size-5"
+            checked={live && liveReady}
+            disabled={!liveReady}
+            onChange={(event) => setLive(event.target.checked)}
+          />
+          <span>
+            <span className="font-semibold">Réponses par téléphone</span>
+            <span className="block text-sm text-text-muted">
+              {liveReady
+                ? "QR code sur les nuages de mots, sondages et quiz, résultats en direct, classement. Le mode salle reste disponible."
+                : "Pas encore configuré : il faut un projet Supabase (voir docs/LIVE.md)."}
+            </span>
+          </span>
+        </label>
 
         <div className="mt-4 flex flex-wrap gap-3">
           <Link

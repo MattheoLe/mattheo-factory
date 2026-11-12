@@ -14,8 +14,10 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { LiveHostProvider, useLiveHost } from "@/components/live/LiveHost";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { useDialog } from "@/components/ui/useDialog";
+import { idleSession } from "@/lib/live";
 import { LABELS, parseSessionConfig } from "@/lib/session";
 import { SessionProvider, type SessionContextValue } from "./SessionContext";
 import { clearDeckStore, useDeckStore } from "./useDeckStore";
@@ -251,6 +253,8 @@ export function Deck({ deckId, title, formats, children }: DeckProps) {
 
   return (
     <SessionProvider value={session}>
+      <LiveHostProvider deckId={deckId} requested={config.live} view={view}>
+      <LiveIdle trackRef={trackRef} current={current} view={view} />
       <div className="deck" data-view={view} data-blank={blank || undefined}>
         {dialog}
         <div ref={trackRef} className="deck-track" aria-live="off">
@@ -306,8 +310,28 @@ export function Deck({ deckId, title, formats, children }: DeckProps) {
           />
         )}
       </div>
+      </LiveHostProvider>
     </SessionProvider>
   );
+}
+
+/** Phones show « regardez l'écran » when the projected slide has no phone activity. */
+function LiveIdle({
+  trackRef,
+  current,
+  view,
+}: {
+  trackRef: React.RefObject<HTMLDivElement | null>;
+  current: number;
+  view: "audience" | "presenter";
+}) {
+  const { on, session } = useLiveHost();
+  useEffect(() => {
+    if (!on || !session || view !== "audience") return;
+    const slide = getSlides(trackRef.current)[current];
+    if (slide && !slide.querySelector("[data-live-open]")) idleSession(session).catch(() => {});
+  }, [on, session, view, current, trackRef]);
+  return null;
 }
 
 function HudButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
@@ -359,6 +383,7 @@ function PresenterPanel({
           <p className="text-sm text-text-muted">{summary.join(" · ")}</p>
         </div>
         <Clock startedAt={startedAt} onRestart={onRestartClock} />
+        <LiveStatus />
         <div className="flex items-center gap-2">
           <button type="button" className="presenter-button" onClick={onPrevious} aria-label="Précédente">
             <ChevronLeft size={18} aria-hidden="true" />
@@ -406,5 +431,20 @@ function Clock({ startedAt, onRestart }: { startedAt: number | null; onRestart: 
       </span>
       <span className="text-xs text-text-muted">{startedAt === null ? "démarre à la 1re avance" : "écoulé"}</span>
     </button>
+  );
+}
+
+/** Phone mode status in the presenter bar: session code, and a way to start fresh. */
+function LiveStatus() {
+  const { on, session, error, renew } = useLiveHost();
+  if (!on) return null;
+  return (
+    <div className="flex items-center gap-2 text-sm">
+      <span className="text-text-muted">Téléphones</span>
+      <span className="font-mono font-semibold tracking-widest">{error ? "indisponible" : (session?.code ?? "…")}</span>
+      <button type="button" className="presenter-button" onClick={() => void renew()} title="Nouveau code (efface les réponses des téléphones)">
+        Nouveau code
+      </button>
+    </div>
   );
 }

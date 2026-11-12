@@ -1,19 +1,33 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
+import { useRef } from "react";
+import { LiveJoin, useLiveActivity } from "@/components/live/LiveHost";
 import { useSession } from "@/components/presenter/SessionContext";
 import { useDeckStore } from "@/components/presenter/useDeckStore";
+import type { LiveResults } from "@/lib/live";
 
 type PollProps = {
-  /** Storage id, unique in the course */
+  /** Storage id, unique in the course (also the phone activity id) */
   id: string;
   options: string[];
   /** Id of an earlier poll with the same options, shown as "début" markers */
   compareTo?: string;
+  /** Question shown on the phones (phone mode) */
+  prompt?: string;
 };
 
 type Counts = Record<string, number>;
 const EMPTY: Counts = {};
+
+/** Show-of-hands counts (by option label) plus phone votes (by option index). */
+function combine(options: string[], local: Counts, live: LiveResults | null) {
+  const counts: Counts = {};
+  options.forEach((option, index) => {
+    counts[option] = (local[option] ?? 0) + (live?.choices[String(index)] ?? 0);
+  });
+  return counts;
+}
 
 function percentages(options: string[], counts: Counts) {
   const total = options.reduce((sum, option) => sum + (counts[option] ?? 0), 0);
@@ -23,18 +37,27 @@ function percentages(options: string[], counts: Counts) {
   };
 }
 
-/** Show-of-hands barometer: the trainer enters the counts, bars animate (room mode, ADR-010). */
-export function Poll({ id, options, compareTo }: PollProps) {
+/**
+ * Barometer. Room mode: the trainer enters the show of hands with + / −.
+ * Phone mode: a QR code next to the bars, votes arrive live (hands can still be added).
+ */
+export function Poll({ id, options, compareTo, prompt }: PollProps) {
   const { deckId } = useSession();
-  const [counts, setCounts] = useDeckStore<Counts>(deckId, `poll:${id}`, EMPTY);
-  const [previous] = useDeckStore<Counts>(deckId, `poll:${compareTo ?? id}`, EMPTY);
+  const ref = useRef<HTMLDivElement>(null);
+  const [local, setCounts] = useDeckStore<Counts>(deckId, `poll:${id}`, EMPTY);
+  const [previousLocal] = useDeckStore<Counts>(deckId, `poll:${compareTo ?? id}`, EMPTY);
+  const { enabled, results } = useLiveActivity(ref, { id, kind: "poll", options, prompt });
+  const previousLive = useLiveActivity(ref, { id: compareTo ?? id, kind: "poll", options }, { open: false });
+
+  const counts = combine(options, local, enabled ? results : null);
+  const previous = combine(options, previousLocal, enabled && compareTo ? previousLive.results : null);
   const now = percentages(options, counts);
   const before = percentages(options, previous);
 
   const change = (option: string, delta: number) =>
     setCounts((value) => ({ ...value, [option]: Math.max(0, (value[option] ?? 0) + delta) }));
 
-  return (
+  const bars = (
     <div className="poll">
       {options.map((option) => (
         <div key={option} className="poll-row">
@@ -60,9 +83,20 @@ export function Poll({ id, options, compareTo }: PollProps) {
           </span>
         </div>
       ))}
-      <p className="s-small">
-        {now.total === 0 ? "Comptez les mains levées et saisissez les voix avec + / −." : `${now.total} réponses`}
-      </p>
+      {!enabled && (
+        <p className="s-small">
+          {now.total === 0 ? "Comptez les mains levées et saisissez les voix avec + / −." : `${now.total} réponses`}
+        </p>
+      )}
+    </div>
+  );
+
+  if (!enabled) return <div ref={ref}>{bars}</div>;
+
+  return (
+    <div ref={ref} className="live-poll" data-live-open="">
+      <LiveJoin answered={results.answered} players={results.players} />
+      {bars}
     </div>
   );
 }
