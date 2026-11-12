@@ -182,13 +182,13 @@ Une expérience absolument incroyable ! L'accueil était chaleureux, le service 
 <Format is="demi-journee">
 <Slide kicker="Bonus · Et les photos ?">
 
-<Quiz question="Cette photo : réelle ou générée ?" options={["Photo réelle", "Générée par IA"]} answer={1} explanation="Générée. Les anciens indices (mains, texte, reflets) marchent de moins en moins : le seul réflexe fiable, c'est de vérifier la source.">
-<Media alt="Portrait photoréaliste généré par IA (à préparer pendant la démo image, ou à choisir)" />
+<Quiz question="Cette photo : réelle ou générée ?" options={["Photo réelle", "Générée par IA"]} answer={0} explanation="Réelle. Beaucoup la croient générée : à force de voir des faux, on doute aussi du vrai. L'œil ne tranche plus, seule la source le peut.">
+<Media src="/formations/ia-generative/portrait-reel.jpg" alt="Portrait photographique d'une femme, de face" source="Christopher Campbell, CC0, Unsplash via Wikimedia Commons" fit="contain" />
 </Quiz>
 
 <Notes>
 
-⚠️ **Image à fournir** : idéalement **deux** photos côte à côte (une réelle, une générée) ou une série de 3 à alterner d'une session à l'autre. Ajouter `src="/formations/ia-generative/…"` au composant `Media` et ajuster la bonne réponse.
+Photo **réelle** (libre de droits). Le piège fonctionne dans l'autre sens : la salle soupçonne souvent une IA. Variante : générer un portrait pendant la démo image et l'alterner d'une session à l'autre (ajuster alors `answer`). Crédits : `docs/formations/ia-generative/medias.md`.
 
 </Notes>
 
@@ -201,7 +201,7 @@ Une expérience absolument incroyable ! L'accueil était chaleureux, le service 
 # Le faux devient viral
 
 <Columns>
-  <Media alt="Le pape François en doudoune blanche (image Midjourney, mars 2023)" badge="Généré par IA" caption="Mars 2023 : le pape en doudoune de luxe. Partagée des millions de fois, crue par beaucoup." step />
+  <Media src="/formations/ia-generative/pape-doudoune.jpg" fit="contain" source="Image Midjourney, mars 2023, domaine public (Wikimedia Commons)" alt="Le pape François en doudoune blanche (image Midjourney, mars 2023)" badge="Généré par IA" caption="Mars 2023 : le pape en doudoune de luxe. Partagée des millions de fois, crue par beaucoup." step />
   <Media alt="Fausse photo d'une explosion près du Pentagone (mai 2023)" badge="Généré par IA" caption="Mai 2023 : une fausse explosion au Pentagone fait brièvement chuter la Bourse américaine." step />
 </Columns>
 
