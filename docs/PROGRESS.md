@@ -49,7 +49,7 @@ _Dernière mise à jour : 11/11/2026_
 - [ ] **E5 Formations** : création depuis le catalogue ; conversion du pilote au format canvas
 
 ## ⏸️ En pause
-- Mode QR code (réponses depuis les téléphones) : couche `lib/live.ts` posée, non branchée (ADR-014)
+- (Mode QR code repris par ADR-016)
 
 ## 🔄 En cours — Itérations sur le pilote (branche `phase-2-conception`)
 - [ ] Relecture du cours par le formateur (fond, ton, exemples, anecdotes personnelles)
@@ -62,7 +62,8 @@ _Dernière mise à jour : 11/11/2026_
 - [x] Page publique `/guides/ia-au-quotidien` : 12 cas pas à pas (étapes, prompt à copier, outils, vérifications, liens officiels), QR code en fin de séquence 04 (`QRCode path=…` + `NEXT_PUBLIC_SITE_URL`)
 - [x] 10 images libres de droits intégrées (crédits : `docs/formations/ia-generative/medias.md`)
 - [ ] Médias à fournir : faux Pentagone, salon « après », vidéo générée, voix clonée (liste dans `medias.md`)
-- [ ] **Mode téléphone type Kahoot** (QR code, résultats en direct) : cadrage en cours avec le skill `createur-de-quiz`
+- [x] **Mode téléphone type Kahoot** (ADR-016) : schéma `supabase/live-schema.sql` (testé en local : 31 vérifications), page `/jouer`, QR code et résultats en direct sur nuages de mots, sondages et quiz, points et podium, case « Réponses par téléphone » au configurateur, code de séance dans la vue présentateur, test de charge `scripts/live-load-test.mjs`. Guide : `docs/LIVE.md`
+- [ ] Créer le projet Supabase et `.env.local` (formateur), puis test de charge à 60 et déroulé avec 2-3 téléphones
 - [ ] Mise en ligne (Vercel) : indispensable pour que les QR codes marchent sur les téléphones
 - [ ] P1 (PRD v0.5 à proposer) : quiz final en situations et micro-quiz, kit de démarrage et page `/kit` (QR code), menu de démos et minuteur en composants, presets de session, clés de public `etudiants` / `juniors`, cartes « feu tricolore »
 - [ ] Slide « Qui suis-je » : nom et accroches à valider

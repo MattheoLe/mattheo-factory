@@ -50,7 +50,7 @@ Chaque cours raconte une histoire : un début, une progression, une fin qui **ou
 - Le support **ne se suffit pas à lui-même** : le fond est porté à l'oral. Une slide = un titre + au plus un élément fort (schéma, quelques mots, chiffre, image).
 - Chaque slide peut porter des **notes de l'orateur**, visibles uniquement en mode présentateur.
 - Composants prévus (liste à affiner avec le storyboard) : `Slide` (avec mises en page), `Notes`, `Reveal`, `Quiz`, `Poll` (baromètre / avis), `WordCollect` (saisie des mots de la salle), `Mirror`, `Stat` (chiffre sourcé), `QRCode`, `Diagram.*`, `FlipCard`, `Challenge`, `Scenario`, `KeyTakeaway`.
-- **Interactions bimodes** (ADR-010) : `Quiz` et `Poll` fonctionnent en mode « salle » (v1) et « téléphone » (v1.1).
+- **Interactions bimodes** (ADR-010, ADR-016) : `WordCollect`, `Poll` et `Quiz` fonctionnent en mode « salle » et en mode « téléphone » (QR code, `telephone=1`). Prop `prompt` : la question affichée sur les téléphones. `<Live>` / `<Live off>` affichent un contenu selon le mode ; `<Leaderboard />` affiche le podium des quiz. Voir `docs/LIVE.md`.
 - **Chiffres** : tout `Stat` porte une source et une date, validées par le formateur.
 
 ## 5. Adaptation niveau et public (ADR-004)

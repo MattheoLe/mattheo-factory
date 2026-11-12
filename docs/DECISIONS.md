@@ -108,3 +108,13 @@ Format : contexte → décision → conséquences. On ajoute, on ne réécrit pa
 - Le **configurateur** affiche des onglets V1 / V2 (`getVersions`) qui mènent d'une version à l'autre. Chaque version a son URL de session et son propre stockage local (position, nuage de mots, sondages).
 - Nouveau composant `<Format is|not>`, sur le modèle de `<Level>` / `<Audience>`, pour faire varier des slides selon la durée (une démo de plus en 2 h, une slide en demi-journée seulement).
 **Conséquences** : la V1 reste intacte et projetable. Quand la V2 sera validée, elle remplacera la V1 (renommage du dossier, ou bascule de `variantOf`), et la V1 pourra être archivée. La conversion canvas (ADR-014, E5) portera sur la version retenue.
+
+## ADR-016 — Mode téléphone intégré aux slides (reprise d'ADR-010)
+**Contexte** : le formateur veut des interactions « comme Kahoot » : QR code, réponses depuis les téléphones, résultats en direct, podium. ADR-010 l'avait prévu en v1.1, ADR-014 l'avait mis en pause. Le skill `createur-de-quiz` fournit un kit de quiz autonome (Supabase + Vercel) éprouvé, mais limité aux quiz et extérieur au support.
+**Décision** :
+- **Intégré aux slides**, pas une page séparée : les composants existants `WordCollect`, `Poll` et `Quiz` passent en mode téléphone quand la session est lancée avec `telephone=1` (case du configurateur) et que Supabase est configuré. Sinon, mode salle inchangé.
+- **Schéma générique** `supabase/live-schema.sql`, repris du modèle de sécurité du kit : une séance (code à 6 caractères) et des activités (mots, sondage, quiz) ouvertes par l'écran projeté quand la slide s'affiche. Secrets, réponses et corrigés sans politique RLS ; tout passe par des fonctions `security definer` ; points calculés côté serveur (`1000 × (1 − t/durée/2)`) ; corrigé envoyé à l'ouverture et jamais lisible par les téléphones.
+- Page téléphone `/jouer?code=…` : pseudo, puis l'activité en cours, suivie en temps réel (Supabase Realtime) avec un rafraîchissement de secours.
+- Nouveaux composants MDX : `<Live>` / `<Live off>` (contenu selon le mode) et `<Leaderboard />` (podium). Prop `prompt` pour la question affichée sur les téléphones.
+- Seul l'écran projeté ouvre et révèle les activités ; la vue présentateur affiche le code et « Nouveau code ».
+**Conséquences** : le site reste sans compte utilisateur ; une seule base hébergée, sans clé secrète côté site. Les QR codes ne marchent qu'une fois le site en ligne (`NEXT_PUBLIC_SITE_URL`). Le formateur crée lui-même les projets Supabase et Vercel (docs/LIVE.md). L'ancienne table `responses` d'ADR-010 est abandonnée.
