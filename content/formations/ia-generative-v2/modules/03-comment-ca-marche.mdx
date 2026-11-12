@@ -50,7 +50,7 @@ Tout le reste en découle : ce qu'elle fait bien (écrire de façon fluide) et c
 
 <Slide kicker="Mot après mot">
 
-# Une réponse = des centaines de prédictions
+# Une réponse, mot après mot
 
 <Pipeline loop highlight={2} steps={[
   { title: "Votre question", text: "« Explique-moi la photosynthèse. »" },
@@ -90,7 +90,7 @@ Nuance : la vraie carte a **des centaines, voire des milliers de dimensions** ; 
 
 <Slide kicker="L'apprentissage">
 
-# Comment apprend-elle ? En lisant énormément.
+# Comment apprend-elle ?
 
 <Pipeline highlight={1} steps={[
   { title: "Des textes", text: "Une immense partie du web, des livres, des articles." },
@@ -109,12 +109,12 @@ Nuance : la vraie carte a **des centaines, voire des milliers de dimensions** ; 
 
 </Slide>
 
-<Slide kicker="Vous l'avez déjà fait">
+<Slide kicker="Je ne suis pas un robot">
 
-# Vous avez déjà entraîné une IA… sans le savoir
+# Vous l'avez déjà entraînée
 
 <Columns>
-  <Captcha />
+  <Media src="/formations/ia-generative/captcha-feux.png" alt="Un vrai test reCAPTCHA : « Sélectionnez toutes les cases contenant des feux de circulation », sur une photo de carrefour" fit="contain" />
 <div>
 <Points>
 
@@ -129,7 +129,7 @@ Nuance : la vraie carte a **des centaines, voire des milliers de dimensions** ; 
 
 <Notes>
 
-**Effet garanti (2 min).** Demander d'abord : « qui a déjà cliqué sur des feux rouges ou des bus pour prouver qu'il n'est pas un robot ? » Tout le monde lève la main. Puis avancer : les bonnes cases se cochent, et les explications apparaissent.
+**Effet garanti (2 min).** Demander d'abord : « qui a déjà cliqué sur des feux rouges ou des bus pour prouver qu'il n'est pas un robot ? » Tout le monde lève la main. Puis faire désigner les cases par la salle, et avancer : les explications apparaissent.
 
 Faits à raconter (**à valider**) :
 
@@ -142,13 +142,20 @@ Message : **l'IA apprend à partir d'exemples… souvent fournis par nous, gratu
 
 </Slide>
 
-<Slide layout="center">
+<Slide kicker="Vous l'utilisez déjà">
 
-<Quote>L'autocomplétion de votre téléphone… en beaucoup, beaucoup plus puissant<span className="text-accent">.</span></Quote>
+# Votre clavier fait pareil, en petit
+
+<Columns>
+  <Card title="Votre téléphone" step>Vous tapez « Je suis en… ». Il propose : **retard**, **route**, **train**. Il a appris de vos messages.</Card>
+  <Card title="Une IA générative" step signal>Le même principe, appris sur des milliards de textes. Et elle ne s'arrête pas au mot suivant : elle écrit des pages entières, mot après mot.</Card>
+</Columns>
 
 <Notes>
 
-L'analogie que les gens retiennent. Montrer son téléphone : la barre de suggestions au-dessus du clavier fait la même chose, en tout petit.
+**Faire le geste en direct** : sortir son téléphone, taper « Je suis en » dans un message, montrer la barre de suggestions au-dessus du clavier. Inviter la salle à le faire.
+
+Message : vous connaissez déjà le principe. L'IA générative, c'est cette barre de suggestions, entraînée sur une quantité de textes inimaginable, et qui enchaîne les mots toute seule.
 
 </Notes>
 
@@ -176,7 +183,7 @@ Nuance à apporter : ses réponses **donnent l'impression** qu'elle comprend, pa
 <Level is="expert">
 <Slide kicker="Pour aller plus loin">
 
-# Trois réglages qui changent tout
+# Trois réglages clés
 
 <Columns>
   <Card title="Les tokens" step>Le modèle ne voit pas des mots mais des morceaux de mots. Il paie, calcule et se limite en tokens.</Card>

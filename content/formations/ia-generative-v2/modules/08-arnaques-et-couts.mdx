@@ -15,7 +15,7 @@ durations:
 
 <Notes>
 
-**Méthode « vaccin »** : on expose la salle à des arnaques réelles, en version affaiblie, pour qu'elle apprenne à les reconnaître. Pour chaque carte :
+**Méthode « vaccin »** : on expose la salle à des arnaques réelles, en version affaiblie, pour qu'elle apprenne à les reconnaître. **Trois cartes maximum** selon le public (faux conseiller pour tous, puis voix clonée et faux placement en grand public, sextorsion pour les jeunes, visio truquée pour les pros). Pour chaque carte :
 
 1. lire le message à voix haute ;
 2. « Vous auriez réagi comment ? » ;
@@ -75,7 +75,7 @@ Garde-fou depuis octobre 2025 : la **vérification du bénéficiaire**. Si l'app
 
 </Slide>
 
-<Audience not="jeunes">
+<Audience not={["jeunes", "actifs", "managers", "dirigeants"]}>
 <Slide kicker="Arnaque · La voix clonée">
 
 <ScamCard
@@ -130,7 +130,7 @@ Le **mot de passe familial** déjoue la plupart de ces arnaques : le proposer à
 
 <Format not="1h">
 
-<Audience not={["jeunes", "tech"]}>
+<Audience not={["jeunes", "tech", "actifs", "managers", "dirigeants"]}>
 <Slide kicker="Arnaque · Le faux placement">
 
 <ScamCard
@@ -183,34 +183,11 @@ Variante : le faux PDG au téléphone. Chez **Ferrari** (juillet 2024), un cadre
 </Slide>
 </Audience>
 
-<Slide kicker="Arnaque · La boutique qui ferme">
-
-<ScamCard
-  channel="web"
-  from="Publicité Instagram · « Atelier Margot, bijoux faits main »"
-  message="« Après 32 ans de passion, je dois fermer mon atelier. Pour mes derniers clients, toutes mes créations sont à -70 %. Merci pour tout. Margot » (photo d'une artisane souriante devant son établi)"
-  flags={[
-    "Margot n'existe pas : sa photo, son histoire et les avis clients sont générés par IA",
-    "Pas de mentions légales, pas de SIRET, une adresse introuvable",
-    "Le « dernier jour » revient chaque semaine",
-    "Les produits arrivent de l'autre bout du monde, quand ils arrivent"
-  ]}
-  reflex="vérifier les mentions légales, faire une recherche d'image inversée des photos, payer par carte bancaire (contestable), jamais par virement."
-/>
-
-<Notes>
-
-Exemple fictif inspiré de cas documentés : la DGCCRF a bloqué près de 80 sites frauduleux en 2025 et publie leur liste ; Malwarebytes a mis au jour en mars 2026 un réseau de 20 000 fausses boutiques. Signaler sur **SignalConso** (signal.conso.gouv.fr).
-
-</Notes>
-
-</Slide>
-
 </Format>
 
 <Slide kicker="Si c'est trop tard">
 
-# On agit vite, et sans honte
+# Victime ? Agir vite
 
 <Columns>
   <Card title="Votre argent" step>Appelez votre banque (numéro au dos de la carte) et faites opposition. Puis signalez sur Perceval si votre carte a été utilisée.</Card>
@@ -236,7 +213,7 @@ Message : **plus on agit tôt, plus on a de chances de récupérer son argent.**
 <Format not="1h">
 <Slide kicker="Ce que dit la loi">
 
-# Un deepfake de quelqu'un, sans son accord, c'est puni
+# Deepfake sans accord = délit
 
 <Columns>
   <Card title="La règle" step>Diffuser un contenu généré par IA représentant une personne, sans son consentement et sans dire que c'est un trucage, est un délit.</Card>
