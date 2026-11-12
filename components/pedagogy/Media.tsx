@@ -11,16 +11,18 @@ type MediaProps = {
   badge?: string;
   /** Wrap in a step to reveal it */
   step?: boolean;
+  /** "contain" shows the whole image (screenshots, portrait images) instead of cropping it */
+  fit?: "cover" | "contain";
 };
 
 /**
  * Image in a slide. Without `src`, renders a placeholder that describes the image
  * the trainer has to provide (content images may be bitmaps; brand assets may not).
  */
-export function Media({ src, alt, caption, source, badge, step = false }: MediaProps) {
+export function Media({ src, alt, caption, source, badge, step = false, fit = "cover" }: MediaProps) {
   return (
     <figure className="media" data-step={step ? "" : undefined}>
-      <div className="media-frame">
+      <div className="media-frame" data-fit={fit}>
         {src ? (
           <Image src={src} alt={alt} fill sizes="50vw" className="media-image" />
         ) : (

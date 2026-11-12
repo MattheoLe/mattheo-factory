@@ -954,6 +954,16 @@
   object-fit: cover;
 }
 
+/* Whole image, no crop: screenshots, portrait images */
+.media-frame[data-fit="contain"],
+.columns > .media .media-frame[data-fit="contain"] {
+  aspect-ratio: 4 / 5;
+}
+
+.media-frame[data-fit="contain"] .media-image {
+  object-fit: contain;
+}
+
 .media-placeholder {
   display: grid;
   height: 100%;
