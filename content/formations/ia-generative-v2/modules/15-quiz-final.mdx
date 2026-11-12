@@ -10,13 +10,14 @@ durations:
 
 <p className="s-title-xl">10 questions<span className="text-accent">.</span></p>
 
-<p className="s-lead">Comptez vos bonnes réponses sur vos doigts.</p>
+<Live off><p className="s-lead">Comptez vos bonnes réponses sur vos doigts.</p></Live>
+<Live><p className="s-lead">Sortez vos téléphones : plus vous répondez vite, plus vous marquez de points.</p></Live>
 
 <Notes>
 
 **Mode salle (v1)** : chacun compte ses bonnes réponses. Lire chaque question, laisser 10 secondes, vote à main levée si besoin, puis révéler.
 
-Mode téléphone : prévu en v1.1.
+**Mode téléphone** : chaque question affiche le QR code, le compte à rebours (20 s) et le nombre de réponses. La touche suivante révèle la bonne réponse et la répartition des votes ; chaque téléphone affiche son résultat et son rang. Les points cumulent tous les quiz de la séance. Podium à la fin.
 
 </Notes>
 
@@ -62,6 +63,23 @@ Mode téléphone : prévu en v1.1.
 <Quiz label="Question 10 / 10" question="Vrai ou faux : plus j'utilise l'IA, moins j'ai besoin de réfléchir." options={["Vrai", "Faux"]} answer={1} explanation="Faux : elle est utile quand on garde la main. Sans esprit critique, on finit par dépendre d'un outil qui peut se tromper." />
 </Slide>
 
+<Live>
+<Slide kicker="Le podium">
+
+# Le classement
+
+<Leaderboard />
+
+<Notes>
+
+Révéler le podium : 3e, 2e, puis 1er (une touche à chaque fois). Applaudir. Les points cumulent tous les quiz de la séance, y compris « Humain ou IA ? ».
+
+</Notes>
+
+</Slide>
+</Live>
+
+<Live off>
 <Slide kicker="Résultat">
 
 # Combien de bonnes réponses ?
@@ -75,3 +93,4 @@ Féliciter le groupe, revenir sur la question qui a le plus fait hésiter.
 </Notes>
 
 </Slide>
+</Live>

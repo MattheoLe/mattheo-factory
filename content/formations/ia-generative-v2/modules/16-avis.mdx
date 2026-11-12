@@ -12,7 +12,7 @@ durations:
 # Cette séance vous a été…
 
 <Columns>
-  <Poll id="avis" options={["Peu utile", "Utile", "Très utile"]} />
+  <Poll id="avis" options={["Peu utile", "Utile", "Très utile"]} prompt="Cette séance vous a été…" />
   <QRCode label="Votre avis détaillé, en 1 minute" />
 </Columns>
 
@@ -30,6 +30,16 @@ Vote à main levée, puis inviter à scanner le QR code pour un avis détaillé.
 
 # Un mot pour résumer la séance ?
 
-<WordCollect id="avis-mot" />
+<WordCollect id="avis-mot" prompt="Un mot pour résumer la séance ?" />
 
 </Slide>
+
+<Live>
+<Slide kicker="En direct">
+
+# Vos mots de la fin
+
+<WordCollect id="avis-mot" readOnly />
+
+</Slide>
+</Live>
