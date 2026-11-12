@@ -58,7 +58,12 @@ _Dernière mise à jour : 11/11/2026_
 - [x] **Analyse critique par 9 experts** (11/11/2026) : synthèse `docs/formations/ia-generative/analyse/00-synthese.md`
 - [x] Plan de refonte P0 validé : `docs/formations/ia-generative/plan-refonte-p0.md`
 - [x] **V2 du pilote** (`ia-generative-v2`, branche `pilote-v2`, ADR-015) : 17 séquences, 60 / 117 / 210 min ; « L'IA dans ma vie », atelier « À vous de demander », arnaques 2026, retour au positif, récap actif, carte d'engagement ; onglets V1 / V2 dans le configurateur ; composant `<Format>` ; canaux `reseau` et `web` pour `ScamCard`. Storyboard : `docs/formations/ia-generative/storyboard-v2.md`, cartes à imprimer : `cartes-scenarios.md`
-- [ ] Relecture de la V2 par le formateur, test visuel clair / sombre en projection, médias à fournir (vidéo générée, voix clonée, images de salon)
+- [x] Retours du formateur sur la V2 (12/11/2026) : titres courts et explicites, slide « tâches » retirée, démos fixées (image, chanson, caméra), vrai captcha, chatbot / assistant / agent / IA agentique, clavier du téléphone expliqué, « comment faire un bon prompt », réflexes illustrés, 3 arnaques max, slide « retour sur l'atelier » retirée
+- [x] Page publique `/guides/ia-au-quotidien` : 12 cas pas à pas (étapes, prompt à copier, outils, vérifications, liens officiels), QR code en fin de séquence 04 (`QRCode path=…` + `NEXT_PUBLIC_SITE_URL`)
+- [x] 10 images libres de droits intégrées (crédits : `docs/formations/ia-generative/medias.md`)
+- [ ] Médias à fournir : faux Pentagone, salon « après », vidéo générée, voix clonée (liste dans `medias.md`)
+- [ ] **Mode téléphone type Kahoot** (QR code, résultats en direct) : cadrage en cours avec le skill `createur-de-quiz`
+- [ ] Mise en ligne (Vercel) : indispensable pour que les QR codes marchent sur les téléphones
 - [ ] P1 (PRD v0.5 à proposer) : quiz final en situations et micro-quiz, kit de démarrage et page `/kit` (QR code), menu de démos et minuteur en composants, presets de session, clés de public `etudiants` / `juniors`, cartes « feu tricolore »
 - [ ] Slide « Qui suis-je » : nom et accroches à valider
 - [ ] Images à fournir (`public/formations/ia-generative/`) : exemples multimodaux, photo réelle/générée, images virales
