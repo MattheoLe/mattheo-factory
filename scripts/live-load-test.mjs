@@ -54,7 +54,7 @@ const percentile = (values, p) => {
 };
 
 console.log(`Test de charge : ${players} joueurs, ${questions} questions → ${url}`);
-const [session] = (await rpc("live_create_session", {})) ?? [];
+const [session] = (await rpc("live_create_session", { p_deck: "load-test" })) ?? [];
 if (!session) {
   console.error("Impossible de créer la séance :", errors);
   process.exit(1);

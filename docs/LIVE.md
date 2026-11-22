@@ -54,7 +54,7 @@ Ne colle jamais une clé dans une conversation. Relancer ensuite `npm run dev`.
 
 ## Données et sécurité
 
-- Anonyme : un pseudo (facultatif) et les réponses, rien d'autre. Les séances de plus de 7 jours sont supprimées automatiquement.
+- Anonyme : un pseudo (facultatif) et les réponses, rien d'autre. Les séances (pseudos, réponses, scores) sont supprimées automatiquement après 48 h : à chaque création de séance et toutes les heures (`pg_cron`). Chaque séance porte un identifiant de présentation (`deck`), pour réutiliser le même projet Supabase (`quiz-live`) pour toutes les présentations. Règles d'usage : skill `supabase-quiz-live`.
 - Les téléphones ne reçoivent jamais la bonne réponse avant la révélation. Les points sont calculés par la base, pas par le téléphone.
 - L'écran projeté connaît les bonnes réponses (elles sont dans les slides) : pour un quiz à enjeu (lots, notes), quelqu'un d'habile pourrait les lire dans le code de la page.
 - Un projet Supabase gratuit suffit pour quelques dizaines de participants. Au-delà de 200 simultanés, vérifier les limites « Realtime » du plan (les téléphones ont de toute façon un rafraîchissement de secours toutes les 3 secondes).

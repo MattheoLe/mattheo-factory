@@ -63,7 +63,9 @@ _Dernière mise à jour : 11/11/2026_
 - [x] 10 images libres de droits intégrées (crédits : `docs/formations/ia-generative/medias.md`)
 - [ ] Médias à fournir : faux Pentagone, salon « après », vidéo générée, voix clonée (liste dans `medias.md`)
 - [x] **Mode téléphone type Kahoot** (ADR-016) : schéma `supabase/live-schema.sql` (testé en local : 31 vérifications), page `/jouer`, QR code et résultats en direct sur nuages de mots, sondages et quiz, points et podium, case « Réponses par téléphone » au configurateur, code de séance dans la vue présentateur, test de charge `scripts/live-load-test.mjs`. Guide : `docs/LIVE.md`
-- [ ] Créer le projet Supabase et `.env.local` (formateur), puis test de charge à 60 et déroulé avec 2-3 téléphones
+- [x] Projet Supabase `quiz-live` créé (gratuit, Paris, partagé par toutes les présentations) et schéma appliqué : colonne `deck` par séance, purge à 48 h (déclencheur + `pg_cron`). Skill utilisateur `supabase-quiz-live` (règles d'usage) (22/11/2026)
+- [x] Site branché sur `quiz-live` : `.env.local` rempli, `deck` transmis à `live_create_session`. Test de charge à 60 joueurs / 3 questions (22/11/2026) : 0 erreur, médiane 114 ms, p95 487 ms, max 740 ms
+- [ ] Déroulé complet avec 2-3 téléphones (nécessite la mise en ligne Vercel pour les QR codes)
 - [ ] Mise en ligne (Vercel) : indispensable pour que les QR codes marchent sur les téléphones
 - [ ] P1 (PRD v0.5 à proposer) : quiz final en situations et micro-quiz, kit de démarrage et page `/kit` (QR code), menu de démos et minuteur en composants, presets de session, clés de public `etudiants` / `juniors`, cartes « feu tricolore »
 - [ ] Slide « Qui suis-je » : nom et accroches à valider

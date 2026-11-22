@@ -60,7 +60,7 @@ export function LiveHostProvider({
   useEffect(() => {
     if (!on || session || view !== "audience") return;
     let cancelled = false;
-    createLiveSession()
+    createLiveSession(deckId)
       .then((created) => {
         if (!cancelled) setSession(created);
       })
@@ -68,7 +68,7 @@ export function LiveHostProvider({
     return () => {
       cancelled = true;
     };
-  }, [on, session, view, setSession]);
+  }, [on, session, view, setSession, deckId]);
 
   const renew = useCallback(async () => {
     if (session) await deleteLiveSession(session).catch(() => {});

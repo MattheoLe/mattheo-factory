@@ -75,6 +75,11 @@ create table if not exists public.live_keys (
   primary key (session_id, activity_id)
 );
 
+-- Présentation à laquelle appartient la séance (ex. 'ia-generative-v2') : permet de
+-- réutiliser ce même projet Supabase pour toutes les présentations sans les mélanger.
+alter table public.live_sessions add column if not exists deck text not null default 'default';
+create index if not exists live_sessions_deck_idx on public.live_sessions(deck, created_at);
+
 -- ---------- droits ----------
 alter table public.live_sessions       enable row level security;
 alter table public.live_hosts          enable row level security;
@@ -101,7 +106,8 @@ begin
 end $$;
 
 -- ---------- formateur ----------
-create or replace function public.live_create_session()
+drop function if exists public.live_create_session();
+create or replace function public.live_create_session(p_deck text default 'default')
 returns table (session_id uuid, code text, host_secret uuid)
 language plpgsql security definer set search_path = public as $$
 declare v_code text; v_id uuid; v_secret uuid; alphabet text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -111,7 +117,7 @@ begin
     for i in 1..6 loop v_code := v_code || substr(alphabet, 1 + floor(random() * length(alphabet))::int, 1); end loop;
     exit when not exists (select 1 from live_sessions s where s.code = v_code);
   end loop;
-  insert into live_sessions (code) values (v_code) returning id into v_id;
+  insert into live_sessions (code, deck) values (v_code, left(coalesce(nullif(btrim(p_deck), ''), 'default'), 60)) returning id into v_id;
   insert into live_hosts (session_id) values (v_id) returning secret into v_secret;
   return query select v_id, v_code, v_secret;
 end $$;
@@ -294,7 +300,7 @@ end $$;
 -- ---------- droits d'exécution ----------
 revoke execute on function public.live_check_host(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.live_server_now() to anon, authenticated;
-grant execute on function public.live_create_session() to anon, authenticated;
+grant execute on function public.live_create_session(text) to anon, authenticated;
 grant execute on function public.live_host_open(uuid, uuid, text, text, jsonb, text, int, int) to anon, authenticated;
 grant execute on function public.live_host_reveal(uuid, uuid, text) to anon, authenticated;
 grant execute on function public.live_host_idle(uuid, uuid) to anon, authenticated;
@@ -310,12 +316,21 @@ do $$ begin
   begin alter publication supabase_realtime add table public.live_sessions; exception when duplicate_object then null; end;
 end $$;
 
--- ---------- ménage : les séances de plus de 7 jours sont supprimées à la création ----------
+-- ---------- ménage : les séances de plus de 48 h sont supprimées (pseudos et réponses compris) ----------
+-- 1. à chaque création de séance ; 2. toutes les heures par pg_cron (même sans nouvelle séance).
 create or replace function public.live_cleanup() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  delete from live_sessions where created_at < now() - interval '7 days';
+  delete from live_sessions where created_at < now() - interval '48 hours';
   return new;
+end $$;
+
+do $$ begin
+  create extension if not exists pg_cron;
+  perform cron.schedule('live-purge', '0 * * * *',
+    $job$delete from public.live_sessions where created_at < now() - interval '48 hours'$job$);
+exception when others then
+  raise notice 'pg_cron indisponible : seul le ménage à la création de séance s''applique (%)', sqlerrm;
 end $$;
 drop trigger if exists live_cleanup_trigger on public.live_sessions;
 create trigger live_cleanup_trigger after insert on public.live_sessions

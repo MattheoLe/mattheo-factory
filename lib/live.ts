@@ -70,8 +70,11 @@ export type LiveResults = {
 
 export const EMPTY_RESULTS: LiveResults = { players: 0, answered: 0, choices: {}, words: [] };
 
-export async function createLiveSession(): Promise<LiveSession> {
-  const rows = await rpc<{ session_id: string; code: string; host_secret: string }[]>("live_create_session", {});
+/** `deck` identifies the presentation (e.g. "ia-generative-v2"): sessions of different decks never mix. */
+export async function createLiveSession(deck = "default"): Promise<LiveSession> {
+  const rows = await rpc<{ session_id: string; code: string; host_secret: string }[]>("live_create_session", {
+    p_deck: deck,
+  });
   const row = rows[0];
   if (!row) throw new Error("Création de la séance impossible");
   return { id: row.session_id, code: row.code, secret: row.host_secret };
