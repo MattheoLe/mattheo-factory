@@ -217,3 +217,37 @@ html[data-feedback-mode] .fb-root button {
   color: var(--text-muted);
   text-decoration: underline;
 }
+
+.fb-unlock {
+  align-items: center;
+}
+
+.fb-unlock input,
+.fb-author {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.fb-author {
+  min-height: 32px;
+  font-size: 13px;
+}
+
+.fb-unlock input:focus-visible,
+.fb-author:focus-visible {
+  outline: 2px solid var(--focus-inner);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--focus-outer);
+}
+
+.fb-error {
+  align-self: center;
+  max-width: 260px;
+  color: var(--text-muted);
+  font-size: 12px;
+}

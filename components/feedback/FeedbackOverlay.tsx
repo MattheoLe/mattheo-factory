@@ -1,9 +1,22 @@
 "use client";
 
-import { Check, ClipboardCopy, List, MessageSquarePlus, Trash2, X } from "lucide-react";
+import {
+  Check,
+  ClipboardCopy,
+  List,
+  MessageSquarePlus,
+  Trash2,
+  X,
+} from "lucide-react";
 import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 /**
  * Review overlay: click anywhere on the page to attach a comment to the exact
@@ -13,7 +26,9 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
  */
 
 const STORAGE_KEY = "bt-feedback-v1";
-const ENABLED = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_FEEDBACK === "1";
+const ENABLED =
+  process.env.NODE_ENV !== "production" ||
+  process.env.NEXT_PUBLIC_FEEDBACK === "1";
 
 type FeedbackItem = {
   id: string;
@@ -24,18 +39,44 @@ type FeedbackItem = {
   path: string;
   selector: string;
   elementText: string;
+  /** What the element is, in French ("bouton", "lien", "titre"…) and how it is named ("Supprimer"). */
+  kind?: string;
+  label?: string;
+  author?: string;
   /** Click position inside the element, in % (0–100). */
   rel: { x: number; y: number };
   module?: string;
-  slide?: { index: number; total: number; title: string; layout: string; step?: string };
+  slide?: {
+    index: number;
+    total: number;
+    title: string;
+    layout: string;
+    step?: string;
+  };
   theme: string;
   viewport: string;
 };
 
-type Draft = { x: number; y: number; target: Element; rel: { x: number; y: number } };
+type Draft = {
+  x: number;
+  y: number;
+  target: Element;
+  rel: { x: number; y: number };
+};
+
+const KEY_STORAGE = "bt-feedback-key";
+const AUTHOR_STORAGE = "bt-feedback-author";
+
+/**
+ * "remote": comments live in Vercel Blob via /api/feedback and are shared (ADR-017).
+ * "local": no shared store configured (dev), comments stay in localStorage.
+ * "locked": the shared store needs a passcode.
+ */
+type Mode = "checking" | "remote" | "local" | "locked";
 
 const listeners = new Set<() => void>();
 let cache: FeedbackItem[] | null = null;
+let persistLocal = true;
 
 function readStore(): FeedbackItem[] {
   if (cache) return cache;
@@ -50,12 +91,45 @@ function readStore(): FeedbackItem[] {
 
 function writeStore(items: FeedbackItem[]) {
   cache = items;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  } catch {
-    /* storage full or blocked: keep the in-memory copy */
+  if (persistLocal) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      /* storage full or blocked: keep the in-memory copy */
+    }
   }
   listeners.forEach((listener) => listener());
+}
+
+function apiHeaders(): HeadersInit {
+  return {
+    "Content-Type": "application/json",
+    "x-feedback-key": window.localStorage.getItem(KEY_STORAGE) ?? "",
+  };
+}
+
+/** Pull the shared comments. Returns the resulting mode. */
+async function pullRemote(): Promise<Mode> {
+  try {
+    const response = await fetch("/api/feedback", {
+      headers: apiHeaders(),
+      cache: "no-store",
+    });
+    if (response.status === 404) {
+      persistLocal = true;
+      cache = null;
+      listeners.forEach((listener) => listener());
+      return "local";
+    }
+    if (response.status === 401) return "locked";
+    if (!response.ok) return "local";
+    persistLocal = false;
+    cache = (await response.json()) as FeedbackItem[];
+    listeners.forEach((listener) => listener());
+    return "remote";
+  } catch {
+    return "local";
+  }
 }
 
 const EMPTY: FeedbackItem[] = [];
@@ -93,7 +167,12 @@ function shortText(value: string | null | undefined, max = 90) {
 function describe(element: Element): string {
   const parts: string[] = [];
   let node: Element | null = element;
-  while (node && node !== document.body && !node.hasAttribute("data-slide") && parts.length < 5) {
+  while (
+    node &&
+    node !== document.body &&
+    !node.hasAttribute("data-slide") &&
+    parts.length < 5
+  ) {
     let part = node.tagName.toLowerCase();
     const classes = Array.from(node.classList)
       .filter((name) => !/^(?:css|jsx|__)|\d{3,}/.test(name))
@@ -101,8 +180,11 @@ function describe(element: Element): string {
     if (classes.length) part += `.${classes.join(".")}`;
     const parent: Element | null = node.parentElement;
     if (parent) {
-      const sameTag = Array.from(parent.children).filter((child) => child.tagName === node!.tagName);
-      if (sameTag.length > 1) part += `:nth-of-type(${sameTag.indexOf(node) + 1})`;
+      const sameTag = Array.from(parent.children).filter(
+        (child) => child.tagName === node!.tagName,
+      );
+      if (sameTag.length > 1)
+        part += `:nth-of-type(${sameTag.indexOf(node) + 1})`;
     }
     parts.unshift(part);
     if (node.tagName === "MAIN" || node.id) break;
@@ -111,11 +193,53 @@ function describe(element: Element): string {
   return parts.join(" > ");
 }
 
+/** Name the element the way a person would: « bouton "Supprimer" », « titre "…" », « image "…" ». */
+function identify(element: Element): { kind: string; label: string } {
+  // A click on an icon or label inside a button means the button.
+  const control = element.closest(
+    "button, a, [role='button'], [role='link'], input, select, textarea, summary",
+  );
+  const target = control ?? element;
+  const tag = target.tagName.toLowerCase();
+  const role = target.getAttribute("role");
+  let kind = "élément";
+  if (tag === "button" || role === "button") kind = "bouton";
+  else if (tag === "a" || role === "link") kind = "lien";
+  else if (tag === "input" || tag === "textarea" || tag === "select")
+    kind = "champ";
+  else if (tag === "summary") kind = "bloc dépliable";
+  else if (
+    /^h[1-6]$/.test(tag) ||
+    /s-title/.test(target.className?.toString() ?? "")
+  )
+    kind = "titre";
+  else if (tag === "img" || tag === "svg" || role === "img") kind = "image";
+  else if (tag === "p" || tag === "li" || tag === "span") kind = "texte";
+  else if (
+    tag === "section" ||
+    tag === "article" ||
+    target.hasAttribute("data-slide")
+  )
+    kind = "bloc";
+  const label = shortText(
+    target.getAttribute("aria-label") ??
+      target.getAttribute("alt") ??
+      target.getAttribute("title") ??
+      target.getAttribute("placeholder") ??
+      target.textContent,
+    60,
+  );
+  return { kind, label };
+}
+
 function slideInfo(element: Element): Pick<FeedbackItem, "module" | "slide"> {
   const slide = element.closest<HTMLElement>("[data-slide]");
-  const moduleId = element.closest<HTMLElement>("[data-module]")?.dataset.module;
+  const moduleId =
+    element.closest<HTMLElement>("[data-module]")?.dataset.module;
   if (!slide) return { module: moduleId };
-  const slides = Array.from(document.querySelectorAll<HTMLElement>("[data-slide]"));
+  const slides = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-slide]"),
+  );
   const steps = Array.from(slide.querySelectorAll("[data-step]"));
   const shown = steps.filter((step) => step.hasAttribute("data-shown")).length;
   return {
@@ -123,9 +247,14 @@ function slideInfo(element: Element): Pick<FeedbackItem, "module" | "slide"> {
     slide: {
       index: slides.indexOf(slide) + 1,
       total: slides.length,
-      title: shortText(slide.querySelector('[class*="s-title"], h1, h2, h3')?.textContent, 80),
+      title: shortText(
+        slide.querySelector('[class*="s-title"], h1, h2, h3')?.textContent,
+        80,
+      ),
       layout: slide.dataset.layout ?? "default",
-      step: steps.length ? `${shown}/${steps.length} étapes révélées` : undefined,
+      step: steps.length
+        ? `${shown}/${steps.length} étapes révélées`
+        : undefined,
     },
   };
 }
@@ -133,12 +262,17 @@ function slideInfo(element: Element): Pick<FeedbackItem, "module" | "slide"> {
 /** Pick the deepest visible element under the pointer, ignoring the overlay itself. */
 function pick(x: number, y: number): Element | null {
   const stack = document.elementsFromPoint(x, y);
-  return stack.find((element) => !isOverlay(element) && element !== document.documentElement) ?? null;
+  return (
+    stack.find(
+      (element) => !isOverlay(element) && element !== document.documentElement,
+    ) ?? null
+  );
 }
 
 function isShown(element: Element) {
   const slide = element.closest<HTMLElement>("[data-slide]");
-  if (slide && slide.dataset.state && slide.dataset.state !== "active") return false;
+  if (slide && slide.dataset.state && slide.dataset.state !== "active")
+    return false;
   const rect = element.getBoundingClientRect();
   return rect.width > 0 && rect.height > 0;
 }
@@ -158,11 +292,19 @@ function formatForClaude(items: FeedbackItem[]): string {
         `- Slide : ${item.slide.index}/${item.slide.total}${item.slide.title ? ` « ${item.slide.title} »` : ""} (mise en page ${item.slide.layout}${item.slide.step ? `, ${item.slide.step}` : ""})`,
       );
     }
+    if (item.kind)
+      lines.push(
+        `- Cible : ${item.kind}${item.label ? ` « ${item.label} »` : ""}`,
+      );
+    if (item.author) lines.push(`- Auteur : ${item.author}`);
     lines.push(
       `- Élément : ${item.selector ? `\`${item.selector}\`` : "la slide entière"}${item.slide ? ` (dans la slide ${item.slide.index})` : ""}`,
     );
-    if (item.elementText) lines.push(`- Texte de l'élément : « ${item.elementText} »`);
-    lines.push(`- Point cliqué : ${Math.round(item.rel.x)} % depuis la gauche, ${Math.round(item.rel.y)} % depuis le haut de l'élément`);
+    if (item.elementText)
+      lines.push(`- Texte de l'élément : « ${item.elementText} »`);
+    lines.push(
+      `- Point cliqué : ${Math.round(item.rel.x)} % depuis la gauche, ${Math.round(item.rel.y)} % depuis le haut de l'élément`,
+    );
     lines.push(`- Contexte : thème ${item.theme}, fenêtre ${item.viewport}`);
     lines.push("");
   });
@@ -184,13 +326,49 @@ function Overlay() {
   const [text, setText] = useState("");
   const [copied, setCopied] = useState(false);
   const [hover, setHover] = useState<DOMRect | null>(null);
-  const [pins, setPins] = useState<{ id: string; n: number; x: number; y: number }[]>([]);
+  const [pins, setPins] = useState<
+    { id: string; n: number; x: number; y: number }[]
+  >([]);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const [mode, setMode] = useState<Mode>("checking");
+  const [passcode, setPasscode] = useState("");
+  const [authorName, setAuthorName] = useState(() =>
+    typeof window === "undefined"
+      ? ""
+      : (window.localStorage.getItem(AUTHOR_STORAGE) ?? ""),
+  );
+  const [error, setError] = useState("");
 
   const closeDraft = useCallback(() => {
     setDraft(null);
     setText("");
   }, []);
+
+  // Shared store: check once, then poll so collaborators see each other's comments.
+  useEffect(() => {
+    let stopped = false;
+    async function sync() {
+      const next = await pullRemote();
+      if (!stopped) setMode(next);
+    }
+    void sync();
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") void sync();
+    }, 10000);
+    return () => {
+      stopped = true;
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  async function unlock(event: React.FormEvent) {
+    event.preventDefault();
+    window.localStorage.setItem(KEY_STORAGE, passcode.trim());
+    const next = await pullRemote();
+    setMode(next);
+    setError(next === "locked" ? "Code d'accès incorrect." : "");
+    if (next !== "locked") setPasscode("");
+  }
 
   // Alt+C toggles comment mode.
   useEffect(() => {
@@ -267,10 +445,16 @@ function Overlay() {
         try {
           // Selectors are relative to the slide they were taken in.
           const root: ParentNode | null = item.slide
-            ? (document.querySelectorAll("[data-slide]")[item.slide.index - 1] ?? null)
+            ? (document.querySelectorAll("[data-slide]")[
+                item.slide.index - 1
+              ] ?? null)
             : document;
           if (root) {
-            element = item.selector ? root.querySelector(item.selector) : root instanceof Element ? root : null;
+            element = item.selector
+              ? root.querySelector(item.selector)
+              : root instanceof Element
+                ? root
+                : null;
           }
         } catch {
           element = null;
@@ -285,7 +469,13 @@ function Overlay() {
         });
       });
       setPins((previous) =>
-        previous.length === next.length && previous.every((pin, i) => pin.id === next[i]?.id && pin.x === next[i]?.x && pin.y === next[i]?.y)
+        previous.length === next.length &&
+        previous.every(
+          (pin, i) =>
+            pin.id === next[i]?.id &&
+            pin.x === next[i]?.x &&
+            pin.y === next[i]?.y,
+        )
           ? previous
           : next,
       );
@@ -301,9 +491,13 @@ function Overlay() {
     };
   }, [items, pathname]);
 
-  function save() {
+  async function save() {
     if (!draft || !text.trim()) return;
+    const identity = identify(draft.target);
     const item: FeedbackItem = {
+      kind: identity.kind,
+      label: identity.label,
+      author: authorName.trim() || undefined,
       id: crypto.randomUUID(),
       text: text.trim(),
       createdAt: Date.now(),
@@ -316,8 +510,24 @@ function Overlay() {
       theme: resolvedTheme === "dark" ? "sombre" : "clair",
       viewport: `${window.innerWidth}×${window.innerHeight}`,
     };
+    if (authorName.trim())
+      window.localStorage.setItem(AUTHOR_STORAGE, authorName.trim());
     writeStore([...readStore(), item]);
     closeDraft();
+    if (mode === "remote") {
+      try {
+        const response = await fetch("/api/feedback", {
+          method: "POST",
+          headers: apiHeaders(),
+          body: JSON.stringify(item),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        setError("");
+      } catch {
+        setError("Commentaire non enregistré (réseau ?). Réessaie.");
+        writeStore(readStore().filter((entry) => entry.id !== item.id));
+      }
+    }
   }
 
   async function copy() {
@@ -338,10 +548,23 @@ function Overlay() {
 
   function remove(id: string) {
     writeStore(readStore().filter((item) => item.id !== id));
+    if (mode === "remote")
+      void fetch(`/api/feedback?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: apiHeaders(),
+      });
   }
 
   function clearAll() {
-    if (window.confirm(`Supprimer les ${items.length} commentaires ?`)) writeStore([]);
+    if (
+      !window.confirm(
+        `Supprimer les ${items.length} commentaires${mode === "remote" ? " pour tout le monde" : ""} ?`,
+      )
+    )
+      return;
+    writeStore([]);
+    if (mode === "remote")
+      void fetch("/api/feedback", { method: "DELETE", headers: apiHeaders() });
   }
 
   return (
@@ -349,7 +572,12 @@ function Overlay() {
       {active && hover && !draft && (
         <div
           className="fb-highlight"
-          style={{ left: hover.left, top: hover.top, width: hover.width, height: hover.height }}
+          style={{
+            left: hover.left,
+            top: hover.top,
+            width: hover.width,
+            height: hover.height,
+          }}
         />
       )}
 
@@ -379,7 +607,12 @@ function Overlay() {
             save();
           }}
         >
-          <p className="fb-draft-target">{describe(draft.target)}</p>
+          <p className="fb-draft-target">
+            {(() => {
+              const { kind, label } = identify(draft.target);
+              return `${kind}${label ? ` « ${label} »` : ""}`;
+            })()}
+          </p>
           <textarea
             ref={textareaRef}
             value={text}
@@ -387,17 +620,30 @@ function Overlay() {
             onKeyDown={(event) => {
               event.stopPropagation();
               if (event.key === "Escape") closeDraft();
-              if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) save();
+              if (event.key === "Enter" && (event.metaKey || event.ctrlKey))
+                save();
             }}
             placeholder="Ce qu'il faut changer ici…"
             rows={3}
             aria-label="Commentaire"
           />
+          <input
+            className="fb-author"
+            value={authorName}
+            onChange={(event) => setAuthorName(event.target.value)}
+            onKeyDown={(event) => event.stopPropagation()}
+            placeholder="Ton prénom (optionnel)"
+            aria-label="Ton prénom"
+          />
           <div className="fb-row">
             <button type="button" className="fb-btn" onClick={closeDraft}>
               Annuler
             </button>
-            <button type="submit" className="fb-btn is-primary" disabled={!text.trim()}>
+            <button
+              type="submit"
+              className="fb-btn is-primary"
+              disabled={!text.trim()}
+            >
               Ajouter (Ctrl+Entrée)
             </button>
           </div>
@@ -408,12 +654,20 @@ function Overlay() {
         <section className="fb-panel" aria-label="Commentaires">
           <header className="fb-panel-head">
             <strong>Commentaires ({items.length})</strong>
-            <button type="button" className="fb-icon" onClick={() => setOpen(false)} aria-label="Fermer la liste">
+            <button
+              type="button"
+              className="fb-icon"
+              onClick={() => setOpen(false)}
+              aria-label="Fermer la liste"
+            >
               <X size={16} />
             </button>
           </header>
           {items.length === 0 ? (
-            <p className="fb-empty">Aucun commentaire. Active « Commenter » puis clique sur l&apos;élément à corriger.</p>
+            <p className="fb-empty">
+              Aucun commentaire. Active « Commenter » puis clique sur
+              l&apos;élément à corriger.
+            </p>
           ) : (
             <ol className="fb-list">
               {items.map((item, index) => (
@@ -422,11 +676,20 @@ function Overlay() {
                   <div>
                     <p>{item.text}</p>
                     <small>
+                      {item.kind
+                        ? `${item.kind}${item.label ? ` « ${item.label} »` : ""} · `
+                        : ""}
                       {item.path}
                       {item.slide ? ` · slide ${item.slide.index}` : ""}
+                      {item.author ? ` · ${item.author}` : ""}
                     </small>
                   </div>
-                  <button type="button" className="fb-icon" onClick={() => remove(item.id)} aria-label={`Supprimer le commentaire ${index + 1}`}>
+                  <button
+                    type="button"
+                    className="fb-icon"
+                    onClick={() => remove(item.id)}
+                    aria-label={`Supprimer le commentaire ${index + 1}`}
+                  >
                     <Trash2 size={14} />
                   </button>
                 </li>
@@ -441,26 +704,59 @@ function Overlay() {
         </section>
       )}
 
-      <div className="fb-bar" role="toolbar" aria-label="Retours sur le site">
-        <button
-          type="button"
-          className={`fb-btn${active ? " is-primary" : ""}`}
-          aria-pressed={active}
-          onClick={() => setActive((value) => !value)}
-          title="Alt+C"
-        >
-          <MessageSquarePlus size={16} />
-          {active ? "Cliquez sur un élément" : "Commenter"}
-        </button>
-        <button type="button" className="fb-btn" onClick={() => setOpen((value) => !value)} aria-expanded={open}>
-          <List size={16} />
-          {items.length}
-        </button>
-        <button type="button" className="fb-btn" onClick={copy} disabled={items.length === 0}>
-          {copied ? <Check size={16} /> : <ClipboardCopy size={16} />}
-          {copied ? "Copié" : "Copier les correctifs pour Claude"}
-        </button>
-      </div>
+      {mode === "locked" ? (
+        <form className="fb-bar fb-unlock" onSubmit={unlock}>
+          <input
+            type="password"
+            value={passcode}
+            onChange={(event) => setPasscode(event.target.value)}
+            onKeyDown={(event) => event.stopPropagation()}
+            placeholder="Code d'accès aux retours"
+            aria-label="Code d'accès aux retours"
+            autoComplete="off"
+          />
+          <button
+            type="submit"
+            className="fb-btn is-primary"
+            disabled={!passcode.trim()}
+          >
+            Entrer
+          </button>
+          {error && <span className="fb-error">{error}</span>}
+        </form>
+      ) : (
+        <div className="fb-bar" role="toolbar" aria-label="Retours sur le site">
+          {error && <span className="fb-error">{error}</span>}
+          <button
+            type="button"
+            className={`fb-btn${active ? " is-primary" : ""}`}
+            aria-pressed={active}
+            onClick={() => setActive((value) => !value)}
+            title="Alt+C"
+          >
+            <MessageSquarePlus size={16} />
+            {active ? "Cliquez sur un élément" : "Commenter"}
+          </button>
+          <button
+            type="button"
+            className="fb-btn"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+          >
+            <List size={16} />
+            {items.length}
+          </button>
+          <button
+            type="button"
+            className="fb-btn"
+            onClick={copy}
+            disabled={items.length === 0}
+          >
+            {copied ? <Check size={16} /> : <ClipboardCopy size={16} />}
+            {copied ? "Copié" : "Copier les correctifs pour Claude"}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

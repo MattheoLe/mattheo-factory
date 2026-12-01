@@ -118,3 +118,12 @@ Format : contexte → décision → conséquences. On ajoute, on ne réécrit pa
 - Nouveaux composants MDX : `<Live>` / `<Live off>` (contenu selon le mode) et `<Leaderboard />` (podium). Prop `prompt` pour la question affichée sur les téléphones.
 - Seul l'écran projeté ouvre et révèle les activités ; la vue présentateur affiche le code et « Nouveau code ».
 **Conséquences** : le site reste sans compte utilisateur ; une seule base hébergée, sans clé secrète côté site. Les QR codes ne marchent qu'une fois le site en ligne (`NEXT_PUBLIC_SITE_URL`). Le formateur crée lui-même les projets Supabase et Vercel (docs/LIVE.md). L'ancienne table `responses` d'ADR-010 est abandonnée.
+
+## ADR-017 — Retours de relecture partagés (surcouche de commentaires sur Vercel Blob)
+**Contexte** : le formateur relit le site directement dans le navigateur et veut des retours précis (« supprime ce bouton ») qui se collent dans un prompt, y compris à plusieurs relecteurs. La première version stockait tout dans le navigateur (`localStorage`), donc non partageable. ADR-001 exclut tout backend pour le contenu pédagogique.
+**Décision** :
+- La surcouche `components/feedback/FeedbackOverlay.tsx` couvre toute la plateforme (montée dans `app/layout.tsx`) : clic sur un élément, description lisible de la cible (« bouton "Supprimer" »), page, séquence, slide, étape, sélecteur, thème, taille de fenêtre, auteur. « Copier les correctifs pour Claude » produit un prompt Markdown.
+- **Stockage partagé dans Vercel Blob** via une route `app/api/feedback` : un fichier JSON par commentaire (`feedback/<horodatage>-<id>.json`), donc pas de conflit d'écriture ; lecture régulière toutes les 10 s.
+- **Protégée par un code d'accès partagé** (`FEEDBACK_KEY`, en-tête `x-feedback-key`) : sans ce code ou sans `BLOB_READ_WRITE_TOKEN`, la route répond 404 et la surcouche retombe sur `localStorage`. Le code est demandé une fois, puis mémorisé dans le navigateur.
+- Visible en dev, ou en production avec `NEXT_PUBLIC_FEEDBACK=1` (à retirer pour une session devant public).
+**Conséquences** : c'est la première route d'API active en production, strictement limitée à la relecture ; aucun compte, aucun contenu participant. Les fichiers Blob sont en accès public par URL non devinable : ne rien écrire de confidentiel dans un commentaire. Supprimer les commentaires les supprime pour tous.
