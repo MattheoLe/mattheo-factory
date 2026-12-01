@@ -1,6 +1,12 @@
 # PROGRESS.md — Avancement
 
-_Dernière mise à jour : 11/11/2026_
+_Dernière mise à jour : 01/12/2026_
+
+## 🔄 En cours — Écosystème Collectivités (branche `collectivites-cadrage`)
+- [x] Questionnaire de cadrage (24 questions) et plan proposé : `docs/COLLECTIVITES.md` (v0, **à valider**)
+- [ ] Valider le plan, trancher les questions ouvertes (financement des élus, public agents, marque)
+- [ ] Fiche programme + storyboard du socle N1 (7 h)
+- [ ] Formation `ia-elus-socle` (variante de `ia-generative-v2`), PDF récap, page de ressources
 
 ## ✅ Fait
 - Docs de pilotage initiales (CLAUDE.md, DA, PRD v0.1.1, TECH, DECISIONS, CATALOGUE)
