@@ -48,6 +48,9 @@ _Dernière mise à jour : 11/11/2026_
 - [ ] **E4 Animations** : entrées, ordre de révélation, transitions, aperçu
 - [ ] **E5 Formations** : création depuis le catalogue ; conversion du pilote au format canvas
 
+## ✅ Outil de relecture (30/11/2026)
+- [x] **Surcouche de commentaires** (`components/feedback/FeedbackOverlay.tsx`, `styles/feedback.css`) : bouton « Commenter » (ou `Alt+C`), survol et clic sur l'élément exact, commentaire enregistré avec page, séquence, slide, étape, sélecteur, texte, thème et taille de fenêtre ; épingles numérotées ; liste ; bouton **« Copier les correctifs pour Claude »** (prompt Markdown prêt à coller). Stockage local (`localStorage`), actif en dev ou avec `NEXT_PUBLIC_FEEDBACK=1`. Pas de backend (ADR-001).
+
 ## ⏸️ En pause
 - (Mode QR code repris par ADR-016)
 

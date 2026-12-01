@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FeedbackOverlay } from "@/components/feedback/FeedbackOverlay";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { inter, poppins } from "./fonts";
 import "./globals.css";
@@ -17,7 +18,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="fr" className={`${inter.variable} ${poppins.variable}`} suppressHydrationWarning>
       {/* suppressHydrationWarning: browser extensions add attributes to <body>. */}
       <body className="min-h-dvh" suppressHydrationWarning>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <FeedbackOverlay />
+        </ThemeProvider>
       </body>
     </html>
   );
