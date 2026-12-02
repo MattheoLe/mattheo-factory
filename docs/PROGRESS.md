@@ -118,3 +118,13 @@ Offre : formations de **7 h** (présentiel ou visio) pour élus, 3 niveaux (N1 b
 ## 💡 Idées pour plus tard
 - Récap envoyé aux participants après la session
 - Export PDF du support
+
+## ✅ V3 collectivités (02/12/2026) — voir `docs/PLAN-V3.md`
+- [x] Moteur : audience `elus`, collection `fiches`, DemoSheet, bascule direct/enregistré, vote de la salle, impression
+- [x] Contenu `elus-socle` : 18 modules, 17 fiches de démo
+- [x] Hub `/collectivites`, ligne catalogue, lien accueil ; build 59 pages, lint OK
+- [ ] Enregistrer les vidéos dans `public/demos/elus-socle/`
+- [ ] Déployer sur Vercel + variables Supabase pour le mode téléphone, test à 2–3 téléphones
+- [ ] Jeu « Humain ou IA ? » : fournir les médias ; choisir les outils musique/vidéo
+- [ ] Vérifier les faits (mémo `docs/collectivites/`) ; proposer PRD v0.5
+- [ ] En-tête mobile du hub : le bouton de thème déborde légèrement à 375 px

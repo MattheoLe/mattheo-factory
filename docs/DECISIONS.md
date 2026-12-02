@@ -127,3 +127,23 @@ Format : contexte → décision → conséquences. On ajoute, on ne réécrit pa
 - **Protégée par un code d'accès partagé** (`FEEDBACK_KEY`, en-tête `x-feedback-key`) : sans ce code ou sans `BLOB_READ_WRITE_TOKEN`, la route répond 404 et la surcouche retombe sur `localStorage`. Le code est demandé une fois, puis mémorisé dans le navigateur.
 - Visible en dev, ou en production avec `NEXT_PUBLIC_FEEDBACK=1` (à retirer pour une session devant public).
 **Conséquences** : c'est la première route d'API active en production, strictement limitée à la relecture ; aucun compte, aucun contenu participant. Les fichiers Blob sont en accès public par URL non devinable : ne rien écrire de confidentiel dans un commentaire. Supprimer les commentaires les supprime pour tous.
+
+## ADR-018 — Formation `elus-socle` : audience `elus`, parcours N1/N2/N3
+- Décision : nouvelle audience `elus` ; champ optionnel `parcours` (N1/N2/N3) sur les formations ; `kind` étendu à `demo` et `pause`. Modules quiz avec suffixe de lettre (02b, 03b, 13b).
+- Pourquoi : une journée de 7 h pour les élus, déclinée en trois niveaux, sans casser les formations existantes.
+
+## ADR-019 — Fiche de démo : une source, projection + impression
+- Décision : collection Velite `fiches` ; `<DemoSheet id>` rend deux slides (« La démo », « On regarde ») ; plan B et script en notes ; pages `/formations/[slug]/fiches` pour l'impression (version formateur / participants).
+- Principe : le formateur pilote, un élu dicte, la salle vote. Aucune IA dans les mains du public.
+
+## ADR-020 — Démo en direct ⇄ enregistrée
+- Décision : état `demo-mode` (global `all` + surcharge par fiche), touche D et bouton dans la barre présentateur. Vidéos hors Git (`public/demos/<formation>/`), placeholder si absente.
+
+## ADR-021 — Vote de la salle pour choisir un cas
+- Décision : `DemoVote` (sondage `demo-choice:<id>`) et `ChoiceGate` qui n'affiche que la démo choisie ; consultatif, un choix vide montre tout.
+
+## ADR-022 — Impression via `@media print`
+- Décision : `styles/print.css` redéfinit les tokens depuis les variables de palette (clair, sans aplat orange) ; pas de couleur en dur.
+
+## ADR-023 — Hub `/collectivites`
+- Décision : page d'entrée V3 (principe, parcours N1/N2/N3, journée matin/après-midi, délégations dans `lib/collectivites.ts`, formats salle/visio), lien depuis l'accueil et ligne « Collectivités » du catalogue.
