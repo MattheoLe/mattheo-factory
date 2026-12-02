@@ -17,8 +17,8 @@ export function DemoSheet({ id, formation = "elus-socle" }: { id: string; format
   return (
     <>
       <Slide kicker={`Démo · ${fiche.tool} · ${fiche.duration} min`}>
-        <h2 className="s-title">{fiche.title}</h2>
-        <p className="s-lead">{fiche.objective}</p>
+        <h2 className="s-title demo-title">{fiche.title}</h2>
+        <p className="s-lead demo-lead">{fiche.objective}</p>
         <DemoStage id={fiche.id} formation={formation} video={fiche.video}>
           <div className="demo-grid">
             <ol className="demo-steps">

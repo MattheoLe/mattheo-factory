@@ -239,3 +239,39 @@
 .presenter-notes-body .demo-prompt-label {
   font-size: 0.75em;
 }
+
+/* Compact headings so a full sheet fits one 16:9 slide */
+.slide-body:has(> .demo-stage) {
+  justify-content: flex-start;
+  gap: 1.2cqw;
+  padding-top: 4.5cqw;
+}
+
+.demo-title {
+  font-size: 3.4cqw;
+  line-height: 1;
+}
+
+.demo-lead {
+  font-size: 1.8cqw;
+  max-width: 80%;
+}
+
+.slide-body:has(> .demo-stage) .demo-stage {
+  margin-top: 0;
+  gap: 1cqw;
+}
+
+.slide-body:has(> .demo-stage) .demo-steps > li {
+  font-size: 1.85cqw;
+  padding-top: 0.5cqw;
+  padding-bottom: 0.5cqw;
+}
+
+.slide-body:has(> .demo-stage) .demo-prompt-text {
+  font-size: 1.4cqw;
+}
+
+.demo-question .s-title {
+  font-size: 3.2cqw;
+}

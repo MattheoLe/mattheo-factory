@@ -128,6 +128,16 @@ export function Catalogue({ formations }: { formations: CatalogueFormation[] }) 
           )}
         </section>
 
+        <Row title="Collectivités">
+          {formations
+            .filter((formation) => formation.tags.includes("collectivites"))
+            .map((formation) => (
+              <li key={formation.slug}>
+                <Tile formation={formation} {...tileProps} />
+              </li>
+            ))}
+        </Row>
+
         {PILLARS.map((pillar) => (
           <Row key={pillar.key} title={pillar.label}>
             {formations
