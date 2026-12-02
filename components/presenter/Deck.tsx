@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Clapperboard,
   ChevronLeft,
   ChevronRight,
   Eye,
@@ -19,7 +20,8 @@ import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { useDialog } from "@/components/ui/useDialog";
 import { idleSession } from "@/lib/live";
 import { LABELS, parseSessionConfig } from "@/lib/session";
-import { SessionProvider, type SessionContextValue } from "./SessionContext";
+import { useDemoMode } from "@/components/demo/useDemoMode";
+import { SessionProvider, useSession, type SessionContextValue } from "./SessionContext";
 import { clearDeckStore, useDeckStore } from "./useDeckStore";
 
 type DeckProps = {
@@ -190,7 +192,7 @@ export function Deck({ deckId, title, formats, children }: DeckProps) {
           break;
         case " ":
         case "Enter":
-          if (onButton) return;
+          if (onButton || event.target instanceof HTMLVideoElement) return;
           next();
           break;
         case "ArrowLeft":
@@ -247,6 +249,30 @@ export function Deck({ deckId, title, formats, children }: DeckProps) {
     router,
     configureHref,
   ]);
+
+  // Copy buttons (`[data-copy]`) work through one delegated listener, so they also work in the
+  // cloned presenter notes (demo sheets, ADR-019).
+  useEffect(() => {
+    async function onClick(event: MouseEvent) {
+      const button = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-copy]") : null;
+      if (!button) return;
+      const text = button.getAttribute("data-copy") ?? "";
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+      button.setAttribute("data-copied", "");
+      window.setTimeout(() => button.removeAttribute("data-copied"), 1800);
+    }
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   const progress = slideCount > 0 ? ((current + 1) / slideCount) * 100 : 0;
   const counter = `${slideCount > 0 ? current + 1 : 0} / ${slideCount}`;
@@ -384,6 +410,7 @@ function PresenterPanel({
         </div>
         <Clock startedAt={startedAt} onRestart={onRestartClock} />
         <LiveStatus />
+        <DemoModeSwitch />
         <div className="flex items-center gap-2">
           <button type="button" className="presenter-button" onClick={onPrevious} aria-label="Précédente">
             <ChevronLeft size={18} aria-hidden="true" />
@@ -430,6 +457,24 @@ function Clock({ startedAt, onRestart }: { startedAt: number | null; onRestart: 
         {minutes}:{seconds}
       </span>
       <span className="text-xs text-text-muted">{startedAt === null ? "démarre à la 1re avance" : "écoulé"}</span>
+    </button>
+  );
+}
+
+/** Presenter bar: every demo live or every demo recorded, in one click (ADR-020). */
+function DemoModeSwitch() {
+  const { deckId } = useSession();
+  const { all, setAll } = useDemoMode(deckId);
+  return (
+    <button
+      type="button"
+      className="presenter-button"
+      aria-pressed={all === "video"}
+      onClick={() => setAll(all === "video" ? "direct" : "video")}
+      title="Toutes les démos : en direct ou enregistrées"
+    >
+      <Clapperboard size={18} aria-hidden="true" />
+      <span>{all === "video" ? "Démos : enregistrées" : "Démos : en direct"}</span>
     </button>
   );
 }

@@ -1,0 +1,31 @@
+---
+title: Choisir un véhicule sans être expert
+order: 13
+duration: 12
+tool: Assistant IA (texte)
+objective: Demander à l'IA les bons critères plutôt que « le bon bus », et préparer les questions pour le vendeur.
+steps:
+  - "Le formateur rappelle : on ne demande pas le bon bus, on demande les bons critères."
+  - "Un élu dicte le contexte : budget, usages, recharge, permis."
+  - La salle repère ce que l'IA ne peut pas affirmer.
+  - On demande les 8 questions à poser au vendeur.
+prompts:
+  - label: Les critères
+    text: |
+      Rôle : Tu es un conseiller neutre, pédagogue, qui explique l'automobile à quelqu'un qui n'y connaît rien. Tu ne vends rien.
+      Contexte : Une commune de 3 400 habitants veut acheter un mini-bus. Budget maximum : 45 000 euros (assurance et entretien en plus). Usages : sorties du centre de loisirs (10 à 12 enfants et 2 animateurs), voyages des aînés, déplacements d'une école de musique avec instruments. Environ 8 000 km par an, surtout de courts trajets. Le garage municipal n'a pas de borne de recharge. Aucun agent n'a de permis pour un gros véhicule.
+      Tâche : Compare (1) neuf ou occasion ; (2) électrique, hybride, diesel ou essence ; (3) 9 places ou 12 places. Pour chaque choix, donne les avantages, les inconvénients et un critère simple pour décider. Dis clairement ce que tu ne peux pas affirmer. Ne cite aucun prix ni modèle précis sans écrire « à vérifier ».
+      Format : un tableau comparatif, puis une recommandation prudente en 3 phrases, puis la liste des points que je dois vérifier moi-même.
+      Ton : simple, honnête, sans jargon.
+  - label: Les questions au vendeur
+    text: |
+      Écris les 8 questions les plus importantes à poser au vendeur, en mots simples, pour ne pas se faire piéger. Pour chacune, ajoute une phrase « Pourquoi je la pose ».
+observe:
+  - L'IA a-t-elle dit « à vérifier » là où elle ne sait pas (permis, prix, aides) ?
+  - La recommandation est-elle prudente ou trop sûre d'elle ?
+question: Quel point vérifieriez-vous vous-même avant d'acheter, et où ?
+planB: Tableau attendu imprimé ; vérifier le permis sur un site officiel (fait à vérifier la veille).
+video: vehicule-criteres.mp4
+---
+
+Contraintes fictives de la commune de Valmont-sur-Aure. Les règles de permis sont à vérifier sur un site officiel avant toute affirmation en salle.

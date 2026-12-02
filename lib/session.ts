@@ -1,7 +1,7 @@
 /** Session configuration carried by the URL (ADR-003, CONTENT_MODEL.md §6). */
 
 export const LEVELS = ["decouverte", "intermediaire", "expert"] as const;
-export const AUDIENCES = ["jeunes", "actifs", "managers", "dirigeants", "seniors", "tech"] as const;
+export const AUDIENCES = ["jeunes", "actifs", "managers", "dirigeants", "seniors", "tech", "elus"] as const;
 export const FORMATS = ["1h", "2h", "demi-journee", "journee"] as const;
 
 export type Level = (typeof LEVELS)[number];
@@ -17,6 +17,7 @@ export const LABELS = {
     dirigeants: "Dirigeants",
     seniors: "Seniors",
     tech: "Profils tech",
+    elus: "Élus",
   },
   format: { "1h": "1 h", "2h": "2 h", "demi-journee": "Demi-journée", journee: "Journée" },
 } as const satisfies {

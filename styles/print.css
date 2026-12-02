@@ -1,0 +1,233 @@
+/*
+ * Printable demo sheets (ADR-022). Page /formations/<slug>/fiches/<fiche>.
+ * Screen look = sheet on a surface; print look = A4, white, tokens redefined below.
+ */
+
+.sheet-page {
+  min-height: 100dvh;
+  background-color: var(--bg);
+}
+
+.sheet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+}
+
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sheet-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sheet-button:hover,
+.sheet-button[aria-current="true"] {
+  border-color: var(--primary);
+}
+
+.sheet-button[aria-current="true"] {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.sheet {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 54rem;
+  margin: 0 auto 4rem;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background-color: var(--surface);
+  line-height: 1.5;
+}
+
+.sheet h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.sheet h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.sheet-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.sheet-steps {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+
+.sheet-list {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.sheet-section {
+  display: grid;
+  gap: 0.5rem;
+  break-inside: avoid;
+}
+
+.sheet-trainer {
+  padding: 1rem 1.25rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.75rem;
+}
+
+.sheet[data-version="eleve"] .sheet-trainer {
+  display: none;
+}
+
+.sheet-prompt {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background-color: var(--bg);
+  white-space: pre-line;
+  font-size: 0.95rem;
+}
+
+.sheet-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Fictional data is MDX written for slides: bring it back to page typography. */
+.sheet-data .s-title,
+.sheet-data .s-subtitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sheet-data .s-lead,
+.sheet-data .s-text,
+.sheet-data .s-list {
+  max-width: none;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.sheet-data .s-list {
+  gap: 0.35rem;
+}
+
+.sheet-data table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.sheet-data th,
+.sheet-data td {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  /* Force the light theme from tokens (never hard-coded values) */
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: var(--c-white);
+    --surface: var(--c-white);
+    --surface-2: var(--c-white);
+    --border: var(--c-frost);
+    --text: var(--c-night);
+    --text-muted: var(--c-night);
+    --primary: var(--c-night);
+    --on-primary: var(--c-white);
+    --link: var(--c-night);
+  }
+
+  body {
+    background: none;
+    font-size: 11pt;
+  }
+
+  .sheet-bar,
+  .sheet-actions {
+    display: none !important;
+  }
+
+  .sheet-page {
+    min-height: 0;
+    background: none;
+  }
+
+  .sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .sheet-section,
+  .sheet-prompt,
+  .sheet-steps > li {
+    break-inside: avoid;
+  }
+
+  .sheet-data {
+    break-before: page;
+  }
+
+  /* A stray Ctrl+P on a session: one slide per page instead of an unreadable screen */
+  .deck-track .slide {
+    position: static;
+    break-after: page;
+  }
+
+  .deck-hud,
+  .deck-progress,
+  .demo-switch,
+  .demo-copy {
+    display: none !important;
+  }
+}

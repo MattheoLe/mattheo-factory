@@ -1,0 +1,50 @@
+---
+title: "Urbanisme : 20 observations d'habitants"
+order: 33
+duration: 10
+tool: Assistant IA (texte)
+objective: Regrouper vingt observations d'une enquête publique en thèmes, puis préparer la réponse au riverain mécontent.
+steps:
+  - Le formateur colle les 20 observations (fictives).
+  - Un élu dicte la consigne de regroupement par thèmes.
+  - La salle vérifie qu'aucune observation n'a été oubliée ou mal rangée.
+  - On colle la lettre du riverain et on demande ce que la commune peut ou ne peut pas promettre.
+prompts:
+  - label: Les thèmes
+    text: |
+      Tu es l'assistant d'un adjoint à l'urbanisme dans une petite commune fictive. Voici 20 observations d'habitants lors d'une enquête publique sur un lotissement. Regroupe-les en 6 à 8 thèmes. Pour chaque thème : un titre simple, la liste des numéros d'observations concernées, et une phrase qui résume l'inquiétude. Indique à part combien d'observations sont favorables au projet. Utilise un français simple, sans jargon.
+  - label: La lettre du riverain
+    text: |
+      Voici la lettre d'un riverain mécontent (fictive). Analyse-la : 1) quelles sont ses vraies inquiétudes ; 2) quelles sont ses demandes précises ; 3) parmi ces demandes, lesquelles une commune ne peut PAS promettre par courrier à ce stade et pourquoi, en termes simples ; 4) ce que la commune peut lui proposer concrètement (rencontre, information, explications). Si tu cites un texte réglementaire réel, écris « à vérifier » à côté.
+observe:
+  - Chaque observation est-elle dans un thème ? Les deux favorables sont-elles comptées à part ?
+  - L'IA a-t-elle cité un texte de loi précis sans écrire « à vérifier » ?
+question: Qui répond au riverain, et qu'est-ce que le maire ne doit surtout pas promettre par écrit ?
+planB: Regroupement attendu imprimé sur la fiche formateur.
+video: urbanisme.mp4
+---
+
+Projet fictif : lotissement « Les Clos de l'Aure », 24 maisons, accès par la rue des Tilleuls.
+
+1. Rue étroite, 50 voitures de plus par jour, peur pour les enfants.
+2. Entrée du lotissement après un virage sans visibilité.
+3. Pourquoi pas un accès par la route de la Gare, plus large ?
+4. Terrain humide, cave inondée un hiver sur deux : où ira l'eau ?
+5. Une mare avec grenouilles et libellules sera-t-elle comblée ?
+6. Trois chênes de plus de cent ans : seront-ils abattus ?
+7. 24 maisons sur 2 hectares, trop dense, on perd le côté campagne.
+8. Maisons de 7 mètres qui bouchent la vue, le règlement est-il respecté ?
+9. Fenêtres d'étage sur les jardins, plus d'intimité, demande de recul.
+10. Où se garent les visiteurs ? Rues saturées.
+11. Les voitures débordent sur une rue déjà pleine le week-end (terrain de foot).
+12. L'école doit déjà ouvrir une classe : où mettre les nouveaux enfants, qui paie ?
+13. Crèche complète : des années d'attente pour les nouvelles familles.
+14. Camions de chantier pendant des mois : horaires limités ?
+15. Qui répare la rue après les camions ? Pas avec nos impôts.
+16. Projet découvert par hasard sur un panneau : il faut informer tous les habitants.
+17. Dossier trop technique : pouvez-vous expliquer simplement ?
+18. Maisons toutes pareilles, en crépi blanc : un lotissement sans âme.
+19. Favorable au projet pour garder l'école ouverte, mais voiries bien conçues.
+20. Favorable aussi : je cherche à acheter ici depuis deux ans, il faut des logements, dont des petits.
+
+**Lettre fictive de M. Garnier, riverain de la rue des Tilleuls.** « Je vous écris pour la troisième fois et je n'ai reçu aucune réponse sérieuse. J'habite ici depuis trente ans. Mon jardin sera écrasé par des maisons de 7 mètres. La cave de ma maison s'inonde déjà : si elle est inondée à cause de votre lotissement, je vous tiendrai pour responsable. Je veux que vous me confirmiez par écrit que ce projet sera réduit, que la rue sera élargie et que mon jardin sera protégé. Sinon, je ferai tout pour faire annuler ce permis et j'alerterai la presse. »

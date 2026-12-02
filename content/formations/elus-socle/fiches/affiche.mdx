@@ -1,0 +1,30 @@
+---
+title: Une affiche pour la fête du village
+order: 40
+duration: 12
+tool: Assistant IA (texte et image)
+objective: Fabriquer l'image et le texte d'une affiche, en n'acceptant que les informations qu'on a données.
+steps:
+  - "Le formateur rappelle la charte : couleurs et logo de la commune (le logo n'est jamais dessiné par l'IA)."
+  - Un élu dicte la demande de texte, avec le programme fourni.
+  - La salle relit chaque horaire et chaque prix.
+  - On associe l'image de la fiche précédente et on demande les trois formats.
+prompts:
+  - label: Le texte
+    text: |
+      Tu es l'assistant de communication de la mairie de Valmont-sur-Aure (3 400 habitants). Écris le texte d'une affiche pour la fête d'été. Donne : 1) un titre de 5 mots maximum, 2) une accroche d'une phrase, 3) le programme en 5 lignes courtes, 4) les mentions pratiques. Utilise UNIQUEMENT les informations ci-dessous, n'invente aucun horaire, aucun prix, aucun lieu. Si une information manque, écris « [à compléter] ». Français simple, ton chaleureux, phrases courtes.
+      Informations : samedi 26 juin 2027, Place des Tilleuls et salle des fêtes. 10 h marché des producteurs ; 12 h 30 repas champêtre sur inscription (12 € adulte, 6 € enfant) ; 15 h jeux enfants et tournoi de pétanque ; 18 h concert de la fanfare ; 22 h 30 feu d'artifice. Entrée libre, buvette sur place. Repli à la salle des fêtes en cas de pluie.
+  - label: Les formats
+    text: |
+      À partir de cette image et de ce texte, propose trois versions : 1) une affiche A3 en portrait avec le titre en grand, 2) un post carré pour les réseaux avec seulement le titre, la date et le lieu, 3) un bandeau horizontal avec uniquement le titre et la date. Garde les mêmes couleurs. Ne rajoute aucun texte autre que celui que je fournis.
+observe:
+  - Un horaire, un prix ou un lieu a-t-il été modifié ou ajouté ?
+  - Les mentions obligatoires sont-elles là, dont « visuel généré avec l'aide d'une IA » ?
+question: Qui relit chaque chiffre de l'affiche avant l'impression ?
+planB: Affiche déjà préparée, projetée en plein écran.
+video: affiche.mp4
+---
+
+**Fête d'été de Valmont-sur-Aure (fictive).** Samedi 26 juin 2027, Place des Tilleuls et salle des fêtes. 10 h marché des producteurs ; 12 h 30 repas champêtre sur inscription (12 € adulte, 6 € enfant) ; 15 h jeux d'enfants et tournoi de pétanque ; 18 h concert de la fanfare ; 22 h 30 feu d'artifice. Entrée libre, buvette sur place. Associations présentes : Les Joyeux Boulistes, la Fanfare de l'Aure, le Comité des fêtes, Les Petits Tilleuls.
+
+Charte graphique : bleu rivière dominant, jaune soleil en accent, blanc cassé en fond, lettres rondes et lisibles. Logo : un tilleul stylisé dans un cercle bleu, fourni par le formateur.

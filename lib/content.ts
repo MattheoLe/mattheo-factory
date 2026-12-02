@@ -1,7 +1,7 @@
 import "server-only";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { formations, modules } from "#site/content";
+import { fiches, formations, modules } from "#site/content";
 import { isCanvasModule, type CanvasSlide } from "@/lib/canvas/model";
 
 export type Formation = (typeof formations)[number];
@@ -91,4 +91,24 @@ export function getFormationSlugs() {
   return formations
     .filter((formation) => getModules(formation.slug).length > 0)
     .map((formation) => formation.slug);
+}
+
+export type Fiche = (typeof fiches)[number];
+
+/** Demo sheets of a formation, in `order` (ADR-019). */
+export function getFiches(formation: string): Fiche[] {
+  return fiches.filter((fiche) => fiche.formation === formation).sort((a, b) => a.order - b.order);
+}
+
+export function getFiche(formation: string, id: string) {
+  return fiches.find((fiche) => fiche.formation === formation && fiche.id === id);
+}
+
+/** Static params for the sheet pages. */
+export function fichesParams() {
+  return fiches.map((fiche) => ({ slug: fiche.formation, fiche: fiche.id }));
+}
+
+export function ficheFormationSlugs() {
+  return [...new Set(fiches.map((fiche) => fiche.formation))];
 }
