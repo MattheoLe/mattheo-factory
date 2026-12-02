@@ -128,3 +128,4 @@ Offre : formations de **7 h** (présentiel ou visio) pour élus, 3 niveaux (N1 b
 - [ ] Jeu « Humain ou IA ? » : fournir les médias ; choisir les outils musique/vidéo
 - [ ] Vérifier les faits (mémo `docs/collectivites/`) ; proposer PRD v0.5
 - [ ] En-tête mobile du hub : le bouton de thème déborde légèrement à 375 px
+- [x] Sécurité (02/12/2026) : Next.js 16.4.3 → 16.5.0 (+ eslint-config-next), alerte SecurityFatalError disparue ; build et lint OK
