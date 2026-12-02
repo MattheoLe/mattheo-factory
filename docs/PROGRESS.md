@@ -13,6 +13,7 @@ Offre : formations de **7 h** (présentiel ou visio) pour élus, 3 niveaux (N1 b
 - [ ] Relecture critique du dossier (regard « responsable qualité de l'organisme »)
 - [ ] Relire les kits et fiches : contenu généré, non relu ; plusieurs faits « à vérifier » (permis minibus, connexions des assistants, dates des appareils, indicateurs de la certification qualité, financement des élus)
 - [ ] Trancher : première session via l'organisme ou en direct ; tarifs et modèle de collaboration ; agents hors périmètre ou non ; rangée « Collectivités » dans le catalogue
+- [x] **Plan V3 du hub collectivités** : `docs/PLAN-V3.md` (état des lieux, architecture, 9 étapes, ADR-018 à 023, risques, 15 questions). **À valider avant tout code.**
 - [ ] Phase 2 : support projeté (deck) et contenu `elus-socle` sur la plateforme (spec : `cas/_integration-plateforme.md`, 27 à 36 h estimées), fausses données, visuels et logos
 - [ ] Ouvrir les ADR : parcours à trois niveaux, adaptation seniors, nomenclature `elus-` ; ajouter la clé de public `elus` ; corriger CATALOGUE.md et CONTENT_MODEL.md
 
