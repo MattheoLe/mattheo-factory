@@ -1,0 +1,34 @@
+{
+  "s1-bienvenue": {
+    "file": "voice/s1-bienvenue.wav",
+    "seconds": 22.8
+  },
+  "s2-regle": {
+    "file": "voice/s2-regle.wav",
+    "seconds": 23.44
+  },
+  "s3-matin": {
+    "file": "voice/s3-matin.wav",
+    "seconds": 23.24
+  },
+  "s4-rates": {
+    "file": "voice/s4-rates.wav",
+    "seconds": 19.63
+  },
+  "s5-conseil": {
+    "file": "voice/s5-conseil.wav",
+    "seconds": 23.65
+  },
+  "s6-tour": {
+    "file": "voice/s6-tour.wav",
+    "seconds": 20.47
+  },
+  "s7-retenir": {
+    "file": "voice/s7-retenir.wav",
+    "seconds": 16.27
+  },
+  "s8-cta": {
+    "file": "voice/s8-cta.wav",
+    "seconds": 7.9
+  }
+}

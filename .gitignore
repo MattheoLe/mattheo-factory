@@ -47,3 +47,9 @@ next-env.d.ts
 # editor temp files
 *.json.tmp
 !.env.example
+
+# video project (generated files, secrets)
+/video/node_modules
+/video/out
+/video/public/voice
+/video/.env

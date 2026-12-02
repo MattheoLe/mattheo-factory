@@ -1,0 +1,80 @@
+{
+  "title": "Bienvenue dans la formation « L'IA pour les collectivités »",
+  "fps": 30,
+  "leadSeconds": 0.5,
+  "tailSeconds": 0.8,
+  "scenes": [
+    {
+      "id": "s1-bienvenue",
+      "supertitle": "BIENVENUE",
+      "title": "L'IA pour les collectivités.",
+      "beats": ["Dans les journaux", "Au conseil", "À la maison", "Par où commencer ?"],
+      "shots": ["IA-01"],
+      "text": "Bienvenue dans la formation « L'IA pour les collectivités ». Vous en entendez parler partout. Dans les journaux, au conseil, à la maison. Et peut-être vous demandez-vous par où commencer. Bonne nouvelle : c'est exactement pour ça que nous sommes là. Voici votre journée.",
+      "tts": "Bienvenue dans la formation « L'I.A. pour les collectivités ». Vous en entendez parler partout. Dans les journaux, au conseil, à la maison. Et peut-être vous demandez-vous par où commencer. Bonne nouvelle : c'est exactement pour ça que nous sommes là. Voici votre journée."
+    },
+    {
+      "id": "s2-regle",
+      "supertitle": "LA RÈGLE",
+      "title": "Vous ne tapez rien.",
+      "beats": ["Le formateur tient la machine", "Un volontaire dicte", "La salle vote", "7 heures · salle ou visio"],
+      "shots": ["IA-02", "IA-03", "C-01"],
+      "text": "Une règle d'abord. Ici, vous ne tapez rien. Le formateur tient la machine, projetée au tableau. Un volontaire la pilote, simplement en parlant. Et vous, vous commentez, vous questionnez, vous votez. Sept heures, en salle ou en visio, avec le même programme.",
+      "tts": "Une règle d'abord. Ici, vous ne tapez rien. Le formateur tient la machine, projetée au tableau. Un volontaire la pilote, simplement en parlant. Et vous, vous commentez, vous questionnez, vous votez. Sept heures, en salle ou en visio, avec le même programme."
+    },
+    {
+      "id": "s3-matin",
+      "supertitle": "LE MATIN · COMPRENDRE",
+      "title": "Des mots simples.",
+      "beats": ["Chatbot", "IA générative", "Agent", "Comment ça marche, en images", "Quiz sur téléphone"],
+      "shots": ["C-02", "C-03"],
+      "text": "Le matin, on comprend. C'est quoi, une IA ? Chatbot, IA générative, agent : on met enfin des mots simples sur tout ça. Comment ça fonctionne, expliqué en images. Et régulièrement, un quiz sur votre téléphone, pour vérifier que personne ne reste en route.",
+      "tts": "Le matin, on comprend. C'est quoi, une I.A. ? Chatbot, I.A. générative, agent : on met enfin des mots simples sur tout ça. Comment ça fonctionne, expliqué en images. Et régulièrement, un quiz sur votre téléphone, pour vérifier que personne ne reste en route."
+    },
+    {
+      "id": "s4-rates",
+      "supertitle": "LE MATIN · VOIR ET DOUTER",
+      "title": "On montre aussi les ratés.",
+      "beats": ["Texte", "Image", "Voix", "Musique", "Vidéo", "Où elle se trompe"],
+      "shots": ["C-04", "IA-07"],
+      "text": "Puis vous voyez ce qu'elle sait faire : écrire, dessiner, parler, composer, créer de la vidéo, en direct. Et surtout, vous voyez où elle se trompe. Les ratés sont montrés. On apprend à les repérer, pour ne pas se faire avoir.",
+      "tts": "Puis vous voyez ce qu'elle sait faire : écrire, dessiner, parler, composer, créer de la vidéo, en direct. Et surtout, vous voyez où elle se trompe. Les ratés sont montrés. On apprend à les repérer, pour ne pas se faire avoir."
+    },
+    {
+      "id": "s5-conseil",
+      "supertitle": "L'APRÈS-MIDI · CAS EN DIRECT",
+      "title": "Un conseil, de A à Z.",
+      "beats": ["Résumé", "Décisions", "Tâches", "Cahier des charges", "Comparatif", "Cas fictif"],
+      "shots": ["IA-04", "C-05", "IA-05"],
+      "text": "L'après-midi, on passe aux cas concrets. Imaginez : un conseil municipal est enregistré. L'IA en tire un résumé, les décisions, les tâches à répartir. Puis le conseil décide d'acheter un véhicule : l'IA vous pose les bonnes questions et prépare un cahier des charges et un comparatif.",
+      "tts": "L'après-midi, on passe aux cas concrets. Imaginez : un conseil municipal est enregistré. L'I.A. en tire un résumé, les décisions, les tâches à répartir. Puis le conseil décide d'acheter un véhicule : l'I.A. vous pose les bonnes questions et prépare un cahier des charges et un comparatif."
+    },
+    {
+      "id": "s6-tour",
+      "supertitle": "L'APRÈS-MIDI · LE TOUR",
+      "title": "Du discours aux arnaques.",
+      "beats": ["Un discours", "5 cas express", "Affiche · musique · vidéo", "Voix clonée", "3 règles d'or"],
+      "shots": ["IA-06"],
+      "text": "Vous testez un discours qui vous ressemble. Vous faites le tour des métiers de la mairie, en cinq cas express. Vous créez une affiche, une musique, une vidéo. Et vous apprenez à déjouer les arnaques, y compris la voix clonée, avec trois règles d'or sur les données.",
+      "tts": "Vous testez un discours qui vous ressemble. Vous faites le tour des métiers de la mairie, en cinq cas express. Vous créez une affiche, une musique, une vidéo. Et vous apprenez à déjouer les arnaques, y compris la voix clonée, avec trois règles d'or sur les données."
+    },
+    {
+      "id": "s7-retenir",
+      "supertitle": "CE QUE VOUS RETENEZ",
+      "title": "Une habitude, dès lundi.",
+      "beats": ["N1 · L'IA au quotidien", "N2 · Une formation par délégation", "N3 · Référent IA de la collectivité"],
+      "shots": ["C-06", "IA-08"],
+      "text": "Vous repartez avec une habitude : une méthode simple, à refaire seul dès lundi. Et si l'envie vous prend d'aller plus loin, deux autres niveaux existent : une formation par délégation, puis référent IA de la collectivité.",
+      "tts": "Vous repartez avec une habitude : une méthode simple, à refaire seul dès lundi. Et si l'envie vous prend d'aller plus loin, deux autres niveaux existent : une formation par délégation, puis référent I.A. de la collectivité."
+    },
+    {
+      "id": "s8-cta",
+      "supertitle": "ON COMMENCE ?",
+      "title": "Building things.",
+      "beats": ["[contact à compléter]"],
+      "shots": [],
+      "text": "Alors, prêt à commencer ? Les coordonnées sont à l'écran. À très bientôt.",
+      "tts": "Alors, prêt à commencer ? Les coordonnées sont à l'écran. À très bientôt."
+    }
+  ]
+}

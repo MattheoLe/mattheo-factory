@@ -1,4 +1,6 @@
-# Assets — vidéo de présentation « IA pour les élus »
+# Assets — teaser « Bienvenue dans la formation »
+
+> **v2 (02/12/2026)** : le teaser est en POV et mélange motion design, captures de la plateforme et visuels IA réalistes. Les listes détaillées sont dans `storyboard.md` (plans IA-01 à IA-08, captures C-01 à C-06) et `prompts-ia.md` (prompts de génération). Les voix sont d'abord des voix Windows gratuites (brouillon), puis ElevenLabs. Les tableaux ci-dessous restent valables pour le motion, les icônes et l'audio ; la section « Images générées » est remplacée par `prompts-ia.md`.
 
 Légende d'état : **À produire** (je le fabrique en code/SVG) · **À fournir** (par le formateur) · **À choisir** (décision ou sélection à faire) · **À générer** (image IA) · **Fait** (déjà dans le dépôt).
 Règle : pas de bitmap pour les éléments de DA (CSS/SVG, voir `DA.md` §3). Aucune couleur en dur : tokens de `styles/tokens.css`.
@@ -54,7 +56,8 @@ La vidéo **ne montre pas de vraie capture d'outil d'IA** ni de données réelle
 ## 6. Audio
 | Asset | Source | État |
 |---|---|---|
-| Voix off (8 scènes) | ElevenLabs, texte de `voix-off.md` | À produire, voir `technique.md` |
+| Voix off brouillon (8 scènes) | Voix Windows Hortense, `npm run voices` | Fait (provisoire, non versionné) |
+| Voix off finale (8 scènes) | ElevenLabs, texte de `voix-off.md` | À produire, clé à fournir |
 | Choix de la voix (féminine ou masculine, posée, chaleureuse) ; **pas de clonage de la voix du formateur sauf accord explicite** | ElevenLabs | À choisir |
 | Musique de fond : instrumentale, calme puis plus entraînante, environ 3 min, sans voix, **licence à vérifier avant tout usage commercial** | Bibliothèque libre de droits (par exemple le catalogue audio de YouTube ou une bibliothèque payante à licence claire) ; ne rien retenir sans lire la licence | À choisir |
 | Effets sonores (pop, clic, ding, bloc, tic de crayon, ping, murmure de salle) | Bibliothèque libre de droits ou génération | À choisir |

@@ -1,74 +1,56 @@
-# Voix off — vidéo de présentation « IA pour les élus »
+# Voix off — teaser « Bienvenue dans la formation »
 
-Texte à lire à voix haute, en français. Voix posée, chaleureuse, sans emphase.
-Rythme cible : environ 130 mots par minute. Environ 277 mots (comptage vérifié), soit 2 min 8 de lecture continue et environ 2 min 30 avec les pauses (plafond : 380 mots).
+Version 2 (POV : la voix parle **au participant**, « vous »). Source unique : `video/src/script.json` (champs `text` affiché et `tts` lu). Ce fichier en est la version lisible ; en cas d'écart, `script.json` fait foi.
 
-**Légende pour la synthèse vocale**
-- `[pause courte]` ≈ 0,4 s · `[pause]` ≈ 0,8 s · `[pause longue]` ≈ 1,5 s (changement de scène)
-- `(intention)` : consigne de jeu, **à ne pas lire**
-- Les balises sont à retirer ou à convertir (`<break time="0.8s"/>`) avant l'envoi à ElevenLabs.
+**304 mots** (plafond 380). Voix Windows « Hortense » en brouillon : 157 s de voix, soit **2 min 48** de vidéo avec les respirations. Avec ElevenLabs, la durée sera recalculée automatiquement (`npm run voices`).
 
-Les indications entre crochets et parenthèses ne comptent pas dans les mots.
+Légende : `[pause]` ≈ 0,8 s, `[pause courte]` ≈ 0,4 s, `(intention)` à ne pas lire. En synthèse, « IA » est écrit « I.A. » dans le champ `tts` pour une bonne prononciation.
 
 ---
 
-## Scène 1 — Le problème
-(intention : complice, un peu amusé, on s'adresse à un élu)
+## 1 — Bienvenue
+(intention : accueillante, souriante, comme à la porte de la salle)
 
-L'intelligence artificielle, vous en entendez parler partout. [pause courte] Dans les journaux, au conseil, à la maison. [pause] Mais par où commencer ? [pause courte] Que faut-il craindre ? Qu'en attendre, concrètement ?
+Bienvenue dans la formation « L'IA pour les collectivités ». [pause] Vous en entendez parler partout. Dans les journaux, au conseil, à la maison. Et peut-être vous demandez-vous par où commencer. [pause courte] Bonne nouvelle : c'est exactement pour ça que nous sommes là. Voici votre journée.
 
-[pause longue]
+## 2 — La règle
+(intention : claire, un peu malicieuse sur « vous ne tapez rien »)
 
-## Scène 2 — La méthode
-(intention : posée, claire, le ton de l'évidence)
+Une règle d'abord. Ici, vous ne tapez rien. [pause courte] Le formateur tient la machine, projetée au tableau. Un volontaire la pilote, simplement en parlant. Et vous, vous commentez, vous questionnez, vous votez. [pause] Sept heures, en salle ou en visio, avec le même programme.
 
-Notre réponse tient en une journée de sept heures. [pause courte] Avec une règle simple : on ne met pas l'IA dans les mains de la salle. [pause] Le formateur tient la machine. Un élu volontaire la pilote, simplement en parlant. [pause courte] Et la salle commente, questionne… et vote.
+## 3 — Le matin : comprendre
+(intention : pédagogue, rassurante)
 
-[pause longue]
+Le matin, on comprend. C'est quoi, une IA ? [pause courte] Chatbot, IA générative, agent : on met enfin des mots simples sur tout ça. Comment ça fonctionne, expliqué en images. Et régulièrement, un quiz sur votre téléphone, pour vérifier que personne ne reste en route.
 
-## Scène 3 — Le matin : comprendre
-(intention : pédagogue, rassurant, léger sourire)
+## 4 — Voir et douter
+(intention : curieuse, puis plus grave à « où elle se trompe »)
 
-Le matin, on comprend. [pause courte] C'est quoi, une IA ? Quelle différence entre un chatbot, une IA générative et un agent ? Comment ça fonctionne, sans jargon, en images. [pause] Et à chaque étape, un quiz sur téléphone vérifie que tout le monde suit.
+Puis vous voyez ce qu'elle sait faire : écrire, dessiner, parler, composer, créer de la vidéo, en direct. [pause] Et surtout, vous voyez où elle se trompe. Les ratés sont montrés. On apprend à les repérer, pour ne pas se faire avoir.
 
-[pause longue]
+## 5 — L'après-midi : le conseil
+(intention : concrète, on raconte une histoire)
 
-## Scène 4 — Le matin : voir et douter
-(intention : curieuse, puis plus sérieuse sur la dernière phrase)
+L'après-midi, on passe aux cas concrets. Imaginez : un conseil municipal est enregistré. L'IA en tire un résumé, les décisions, les tâches à répartir. [pause] Puis le conseil décide d'acheter un véhicule : l'IA vous pose les bonnes questions et prépare un cahier des charges et un comparatif.
 
-Ensuite, on regarde ce qu'elle sait faire : écrire, dessiner, parler, composer, créer de la vidéo. En direct. [pause] Et surtout, on regarde où elle se trompe. [pause courte] Les ratés sont montrés, et on apprend à les repérer.
+## 6 — Le tour
+(intention : vive, puis sérieuse sur les arnaques, puis rassurante)
 
-[pause longue]
+Vous testez un discours qui vous ressemble. Vous faites le tour des métiers de la mairie, en cinq cas express. Vous créez une affiche, une musique, une vidéo. [pause] Et vous apprenez à déjouer les arnaques, y compris la voix clonée, avec trois règles d'or sur les données.
 
-## Scène 5 — L'après-midi : le conseil
-(intention : concrète, rythmée, on déroule une histoire)
-
-L'après-midi, place aux cas concrets. [pause courte] Un conseil municipal est enregistré. [pause courte] L'IA en tire un résumé, les décisions, la liste des tâches. [pause] Puis le conseil décide d'acheter un véhicule : l'IA pose les bonnes questions, et prépare un cahier des charges et un comparatif.
-
-[pause longue]
-
-## Scène 6 — L'après-midi : le reste du tour
-(intention : vive pour la première phrase, grave sur les arnaques, puis retour au rassurant)
-
-Un discours qui vous ressemble. Un tour des métiers de la mairie, en cinq cas express. Une affiche, une musique, une vidéo. [pause] Et un sujet sérieux : les arnaques, dont la voix clonée. [pause courte] Avec trois règles d'or sur les données.
-
-[pause longue]
-
-## Scène 7 — Ce qu'on retient, et la suite
+## 7 — Ce que vous retenez
 (intention : chaleureuse, conclusive)
 
-On repart avec une habitude : une méthode simple, à refaire seul dès lundi. [pause] Et pour aller plus loin, trois niveaux : de l'IA au quotidien, jusqu'au référent IA de la collectivité. [pause courte] En présentiel, ou en visio. Le même programme.
+Vous repartez avec une habitude : une méthode simple, à refaire seul dès lundi. [pause] Et si l'envie vous prend d'aller plus loin, deux autres niveaux existent : une formation par délégation, puis référent IA de la collectivité.
 
-[pause longue]
+## 8 — Appel à l'action
+(intention : sourire dans la voix)
 
-## Scène 8 — Appel à l'action
-(intention : sourire dans la voix, simple, sans vendre)
-
-Une journée pour comprendre, essayer, et décider. [pause courte] Les coordonnées sont à l'écran.
+Alors, prêt à commencer ? [pause courte] Les coordonnées sont à l'écran. À très bientôt.
 
 ---
 
-## Notes de production vocale
-- La mention du contact est **à l'écran** (`[contact à compléter]`) : la voix ne lit aucune adresse ni aucun numéro.
-- Prononciation : « IA » = « i-a » ; « chatbot » = « tchatte-botte ». Si la synthèse bute, écrire « tchat-botte » dans le texte envoyé (le texte affiché reste « chatbot »).
-- Aucun chiffre autre que « sept heures », « cinq cas » et « trois niveaux » : tous issus de `programme-valide.md`.
+## Notes
+- Le contact `[contact à compléter]` est **à l'écran uniquement**.
+- Chiffres cités, tous issus de `programme-valide.md` : sept heures, cinq cas express, trois règles d'or, trois niveaux (N1 déjà vécu, deux autres cités).
+- Phase brouillon : voix Windows gratuite, volontairement provisoire. Phase finale : voix ElevenLabs, un fichier par scène, mêmes textes.
