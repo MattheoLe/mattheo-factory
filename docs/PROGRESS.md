@@ -1,12 +1,20 @@
 # PROGRESS.md — Avancement
 
-_Dernière mise à jour : 01/12/2026_
+_Dernière mise à jour : 02/12/2026_
 
-## 🔄 En cours — Écosystème Collectivités (branche `collectivites-cadrage`)
-- [x] Questionnaire de cadrage (24 questions) et plan proposé : `docs/COLLECTIVITES.md` (v0, **à valider**)
-- [ ] Valider le plan, trancher les questions ouvertes (financement des élus, public agents, marque)
-- [ ] Fiche programme + storyboard du socle N1 (7 h)
-- [ ] Formation `ia-elus-socle` (variante de `ia-generative-v2`), PDF récap, page de ressources
+## 🔄 En cours — Écosystème Collectivités (branche `collectivites-cadrage`, PR #1)
+Offre : formations de **7 h** (présentiel ou visio) pour élus, 3 niveaux (N1 base, N2 par délégation, N3 référent), théorie puis pratique. Plan : `docs/COLLECTIVITES.md` (v1, **à valider**).
+- [x] Questionnaire de cadrage, plan v1, relecture par 12 experts
+- [x] Déroulé du N1 : `docs/formations/elus-socle/niveau-1.md`
+- [x] 9 kits de cas pratiques (commune fictive Valmont-sur-Aure), jeu « Humain ou IA ? » avec grille imprimable : `docs/formations/elus-socle/cas/`
+- [x] Dossier pour l'organisme : fiches programme N1, N2 (7 délégations), N3, référentiel de compétences, proposition commerciale, fond théorique du N1, évaluation et satisfaction : `docs/formations/elus-socle/offre/`
+- [x] Pages de synthèse (`docs/collectivites-programme.html`) ; deck et document de déroulé publiés comme artefacts
+- [ ] Mémo des faits à vérifier (`offre/memo-faits-a-verifier.md`) : agent encore en cours, fichier pas encore dans le dépôt
+- [ ] Relecture critique du dossier (regard « responsable qualité de l'organisme »)
+- [ ] Relire les kits et fiches : contenu généré, non relu ; plusieurs faits « à vérifier » (permis minibus, connexions des assistants, dates des appareils, indicateurs de la certification qualité, financement des élus)
+- [ ] Trancher : première session via l'organisme ou en direct ; tarifs et modèle de collaboration ; agents hors périmètre ou non ; rangée « Collectivités » dans le catalogue
+- [ ] Phase 2 : support projeté (deck) et contenu `elus-socle` sur la plateforme (spec : `cas/_integration-plateforme.md`, 27 à 36 h estimées), fausses données, visuels et logos
+- [ ] Ouvrir les ADR : parcours à trois niveaux, adaptation seniors, nomenclature `elus-` ; ajouter la clé de public `elus` ; corriger CATALOGUE.md et CONTENT_MODEL.md
 
 ## ✅ Fait
 - Docs de pilotage initiales (CLAUDE.md, DA, PRD v0.1.1, TECH, DECISIONS, CATALOGUE)
