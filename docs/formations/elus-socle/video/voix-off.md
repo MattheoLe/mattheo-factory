@@ -1,6 +1,6 @@
 # Voix off — teaser « Formation IA générative »
 
-**Version 3 (03/12/2026)**, teaser marketing court : **97 mots**, environ **32 s** de vidéo (plafond fixé par le formateur : 1 min 30). Source unique : `video/src/script.json` (champs `text` affiché et `tts` lu) ; en cas d'écart, `script.json` fait foi.
+**Version 3 (03/12/2026)**, teaser marketing court : **70 mots**, environ **32 s** de vidéo (plafond fixé par le formateur : 1 min 30). Source unique : `video/src/script.json` (champs `text` affiché et `tts` lu) ; en cas d'écart, `script.json` fait foi.
 
 Ton : posé mais rythmé, comme un futur participant qui se dit « c'est la formation qu'il me faut ». Voix Windows (Hortense) en brouillon, vitesse légèrement accélérée ; voix ElevenLabs ensuite.
 
