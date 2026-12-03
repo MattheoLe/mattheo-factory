@@ -1,147 +1,61 @@
 {
-  "title": "Bienvenue dans la formation « L'IA pour les collectivités »",
+  "title": "Teaser — Formation IA générative",
   "fps": 30,
-  "leadSeconds": 0.5,
-  "tailSeconds": 0.8,
+  "leadSeconds": 0.2,
+  "tailSeconds": 0.3,
   "scenes": [
     {
-      "id": "s1-bienvenue",
-      "supertitle": "BIENVENUE",
-      "title": "L'IA pour les collectivités.",
-      "beats": [
-        "Dans les journaux",
-        "Au conseil",
-        "À la maison",
-        "Par où commencer ?"
-      ],
-      "shots": [
-        "F3"
-      ],
-      "text": "Bienvenue dans la formation « L'IA pour les collectivités ». Vous en entendez parler partout. Dans les journaux, au conseil, à la maison. Et peut-être vous demandez-vous par où commencer. Bonne nouvelle : c'est exactement pour ça que nous sommes là. Voici votre journée.",
-      "tts": "Bienvenue dans la formation « L'I.A. pour les collectivités ». Vous en entendez parler partout. Dans les journaux, au conseil, à la maison. Et peut-être vous demandez-vous par où commencer. Bonne nouvelle : c'est exactement pour ça que nous sommes là. Voici votre journée.",
-      "fullBleed": true
+      "id": "t1-bienvenue",
+      "layout": "title",
+      "supertitle": "BIENVENUE DANS LA FORMATION",
+      "title": ["L'IA", "générative."],
+      "lines": [{ "text": "Animée par un expert", "cue": "Donnée par" }],
+      "shots": [],
+      "tailSeconds": 1.3,
+      "text": "Bienvenue dans la formation sur l'IA générative. Donnée par un expert.",
+      "tts": "Bienvenue dans la formation sur l'I.A. générative. Donnée par un expert."
     },
     {
-      "id": "s2-regle",
-      "supertitle": "LA RÈGLE",
-      "title": "Vous ne tapez rien.",
-      "beats": [
-        "Le formateur tient la machine",
-        "Un volontaire dicte",
-        "La salle vote",
-        "7 heures · salle ou visio"
+      "id": "t2-constat",
+      "layout": "bleed",
+      "supertitle": "LE CONSTAT",
+      "shots": ["C1"],
+      "lines": [
+        { "text": "Tout le monde en parle.", "cue": "Tout le monde en parle" },
+        { "text": "Tout le monde l'a déjà utilisée.", "cue": "Tout le monde l'a" },
+        { "text": "Personne ne sait vraiment ce que c'est.", "cue": "Mais personne", "accent": true }
       ],
-      "shots": [
-        "C2",
-        "A1",
-        "M-pres"
-      ],
-      "text": "Une règle d'abord. Ici, vous ne tapez rien. Le formateur tient la machine, projetée au tableau. Un volontaire la pilote, simplement en parlant. Et vous, vous commentez, vous questionnez, vous votez. Sept heures, en salle ou en visio, avec le même programme.",
-      "tts": "Une règle d'abord. Ici, vous ne tapez rien. Le formateur tient la machine, projetée au tableau. Un volontaire la pilote, simplement en parlant. Et vous, vous commentez, vous questionnez, vous votez. Sept heures, en salle ou en visio, avec le même programme."
+      "tailSeconds": 1.1,
+      "text": "Tout le monde en parle. Tout le monde l'a déjà utilisée. Mais personne ne sait vraiment ce que c'est.",
+      "tts": "Tout le monde en parle. Tout le monde l'a déjà utilisée. Mais personne ne sait vraiment ce que c'est."
     },
     {
-      "id": "s3-matin",
-      "supertitle": "LE MATIN · COMPRENDRE",
-      "title": "Des mots simples.",
-      "beats": [
-        "Chatbot",
-        "IA générative",
-        "Agent",
-        "Comment ça marche, en images",
-        "Quiz sur téléphone"
-      ],
-      "shots": [
-        "B2",
-        "M-nextword",
-        "M-quiz"
-      ],
-      "text": "Le matin, on comprend. C'est quoi, une IA ? Chatbot, IA générative, agent : on met enfin des mots simples sur tout ça. Comment ça fonctionne, expliqué en images. Et régulièrement, un quiz sur votre téléphone, pour vérifier que personne ne reste en route.",
-      "tts": "Le matin, on comprend. C'est quoi, une I.A. ? Chatbot, I.A. générative, agent : on met enfin des mots simples sur tout ça. Comment ça fonctionne, expliqué en images. Et régulièrement, un quiz sur votre téléphone, pour vérifier que personne ne reste en route."
-    },
-    {
-      "id": "s4-rates",
-      "supertitle": "LE MATIN · VOIR ET DOUTER",
-      "title": "On montre aussi les ratés.",
-      "beats": [
-        "Texte",
-        "Image",
-        "Voix",
-        "Musique",
-        "Vidéo",
-        "Où elle se trompe"
-      ],
-      "shots": [
-        "B1",
-        "M-error"
-      ],
-      "text": "Puis vous voyez ce qu'elle sait faire : écrire, dessiner, parler, composer, créer de la vidéo, en direct. Et surtout, vous voyez où elle se trompe. Les ratés sont montrés. On apprend à les repérer, pour ne pas se faire avoir.",
-      "tts": "Puis vous voyez ce qu'elle sait faire : écrire, dessiner, parler, composer, créer de la vidéo, en direct. Et surtout, vous voyez où elle se trompe. Les ratés sont montrés. On apprend à les repérer, pour ne pas se faire avoir."
-    },
-    {
-      "id": "s5-conseil",
-      "supertitle": "L'APRÈS-MIDI · CAS EN DIRECT",
-      "title": "Un conseil, de A à Z.",
-      "beats": [
-        "Résumé",
-        "Décisions",
-        "Tâches",
-        "Cahier des charges",
-        "Comparatif",
-        "Cas fictif"
-      ],
-      "shots": [
-        "C3",
-        "M-resume",
-        "D2",
-        "M-docs"
-      ],
-      "text": "L'après-midi, on passe aux cas concrets. Imaginez : un conseil municipal est enregistré. L'IA en tire un résumé, les décisions, les tâches à répartir. Puis le conseil décide d'acheter un véhicule : l'IA vous pose les bonnes questions et prépare un cahier des charges et un comparatif.",
-      "tts": "L'après-midi, on passe aux cas concrets. Imaginez : un conseil municipal est enregistré. L'I.A. en tire un résumé, les décisions, les tâches à répartir. Puis le conseil décide d'acheter un véhicule : l'I.A. vous pose les bonnes questions et prépare un cahier des charges et un comparatif."
-    },
-    {
-      "id": "s6-tour",
-      "supertitle": "L'APRÈS-MIDI · LE TOUR",
-      "title": "Du discours aux arnaques.",
-      "beats": [
-        "Un discours",
-        "5 cas express",
-        "Affiche · musique · vidéo",
-        "Voix clonée",
-        "3 règles d'or"
-      ],
-      "shots": [
-        "E1",
-        "M-voice"
-      ],
-      "text": "Vous testez un discours qui vous ressemble. Vous faites le tour des métiers de la mairie, en cinq cas express. Vous créez une affiche, une musique, une vidéo. Et vous apprenez à déjouer les arnaques, y compris la voix clonée, avec trois règles d'or sur les données.",
-      "tts": "Vous testez un discours qui vous ressemble. Vous faites le tour des métiers de la mairie, en cinq cas express. Vous créez une affiche, une musique, une vidéo. Et vous apprenez à déjouer les arnaques, y compris la voix clonée, avec trois règles d'or sur les données."
-    },
-    {
-      "id": "s7-retenir",
-      "supertitle": "CE QUE VOUS RETENEZ",
-      "title": "Une habitude, dès lundi.",
-      "beats": [
-        "N1 · L'IA au quotidien",
-        "N2 · Une formation par délégation",
-        "N3 · Référent IA de la collectivité"
-      ],
-      "shots": [
-        "F1",
-        "M-niveaux"
-      ],
-      "text": "Vous repartez avec une habitude : une méthode simple, à refaire seul dès lundi. Et si l'envie vous prend d'aller plus loin, deux autres niveaux existent : une formation par délégation, puis référent IA de la collectivité.",
-      "tts": "Vous repartez avec une habitude : une méthode simple, à refaire seul dès lundi. Et si l'envie vous prend d'aller plus loin, deux autres niveaux existent : une formation par délégation, puis référent I.A. de la collectivité."
-    },
-    {
-      "id": "s8-cta",
-      "supertitle": "ON COMMENCE ?",
-      "title": "Building things.",
-      "beats": [
-        "[contact à compléter]"
+      "id": "t3-programme",
+      "layout": "montage",
+      "supertitle": "DANS CETTE FORMATION, VOUS ALLEZ",
+      "items": [
+        { "word": "Comprendre ce que c'est.", "cue": "comprendre ce", "shot": "A1" },
+        { "word": "Voir ce qu'on peut faire.", "cue": "Voir ce", "shot": "B2" },
+        { "word": "La tester.", "cue": "La tester", "shot": "C2" },
+        { "word": "Savoir quand l'utiliser.", "cue": "Savoir quand", "shot": "F3" },
+        { "word": "Gagner du temps.", "cue": "Gagner du temps", "shot": "C3" },
+        { "word": "Être aidé dans votre mandat.", "cue": "Et vous faire", "shot": "F1", "accent": true }
       ],
       "shots": [],
-      "text": "Alors, prêt à commencer ? Les coordonnées sont à l'écran. À très bientôt.",
-      "tts": "Alors, prêt à commencer ? Les coordonnées sont à l'écran. À très bientôt."
+      "tailSeconds": 0.7,
+      "text": "Dans cette formation, vous allez comprendre ce que c'est. Voir ce qu'on peut faire aujourd'hui. La tester. Savoir quand elle est vraiment utile. Gagner du temps. Et vous faire aider dans votre mandat.",
+      "tts": "Dans cette formation, vous allez comprendre ce que c'est. Voir ce qu'on peut faire aujourd'hui. La tester. Savoir quand elle est vraiment utile. Gagner du temps. Et vous faire aider dans votre mandat."
+    },
+    {
+      "id": "t4-fin",
+      "layout": "end",
+      "supertitle": "ON COMMENCE ?",
+      "title": ["Building", "things."],
+      "lines": [{ "text": "[contact à compléter]", "cue": "Prêt" }],
+      "shots": [],
+      "tailSeconds": 2.4,
+      "text": "La formation IA générative. Prêt à commencer ?",
+      "tts": "La formation I.A. générative. Prêt à commencer ?"
     }
   ]
 }

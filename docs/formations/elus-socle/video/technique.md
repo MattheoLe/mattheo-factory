@@ -2,6 +2,9 @@
 
 Mise à jour v2 (02/12/2026). Le projet existe et rend : `video/` à la racine du dépôt (exclu de `tsconfig` et d'ESLint du site, `node_modules`, `out`, voix générées et `.env` ignorés par git).
 
+## État au 03/12/2026 : teaser V3 de 32 s
+Le teaser actuel est court et marketing (voir `scenario.md`). Le mixage `npm run mix` ajoute la voix, des effets synthétisés et une **musique de fond synthétisée** (`scripts/make-music.mjs`, réglable avec `MUSIC_GAIN`, baissée sous la voix par sidechain). Les chiffres de durée et de plans plus bas décrivent la V1 de 2 min 48 : à relire en conséquence.
+
 ## V1 (03/12/2026) : sans IA générative
 Décision du formateur : **aucune vidéo ni image générée par IA**. Plans = vidéos libres de droits **Pexels** (`video/stock.json`, `credits.md`) + maquettes motion (`video/src/Mocks.tsx`). Voix = Windows (Hortense) en attendant ElevenLabs. La clé `VIDEO_GEN_API_KEY` de `.env` n'est plus utile.
 

@@ -11,25 +11,7 @@ const calculate: CalculateMetadataFunction<TeaserProps> = ({ props }) => ({
 
 export const RemotionRoot = () => (
   <>
-    <Composition
-      id="Teaser"
-      component={Teaser}
-      width={1920}
-      height={1080}
-      fps={FPS}
-      durationInFrames={FPS * 170}
-      defaultProps={{ audio: true, subtitles: true }}
-      calculateMetadata={calculate}
-    />
-    <Composition
-      id="TeaserSilent"
-      component={Teaser}
-      width={1920}
-      height={1080}
-      fps={FPS}
-      durationInFrames={FPS * 170}
-      defaultProps={{ audio: false, subtitles: true }}
-      calculateMetadata={calculate}
-    />
+    <Composition id="Teaser" component={Teaser} width={1920} height={1080} fps={FPS} durationInFrames={FPS * 80} defaultProps={{ audio: true, subtitles: true }} calculateMetadata={calculate} />
+    <Composition id="TeaserSilent" component={Teaser} width={1920} height={1080} fps={FPS} durationInFrames={FPS * 80} defaultProps={{ audio: false, subtitles: true }} calculateMetadata={calculate} />
   </>
 );

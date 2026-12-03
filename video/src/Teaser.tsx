@@ -2,7 +2,6 @@ import "../../styles/tokens.css";
 import {
   AbsoluteFill,
   Audio,
-  Img,
   Loop,
   OffthreadVideo,
   Sequence,
@@ -16,17 +15,32 @@ import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import script from "./script.json";
 import durations from "./durations.json";
-import { media, shotLabels } from "./media";
-import { mocks } from "./Mocks";
 import stockDurations from "./stock-durations.json";
-import { sceneFrames } from "./timing";
+import { media } from "./media";
+import { mocks } from "./Mocks";
+import { cueSeconds, sceneFramesOf, voiceSeconds } from "./timing";
 
 const poppins = loadPoppins("normal", { weights: ["600", "800"], subsets: ["latin"] }).fontFamily;
 const inter = loadInter("normal", { weights: ["400", "500", "600"], subsets: ["latin"] }).fontFamily;
 
 export type TeaserProps = { audio: boolean; subtitles: boolean };
-type Scene = (typeof script.scenes)[number];
+
+type Line = { text: string; cue: string; accent?: boolean };
+type Item = { word: string; cue: string; shot: string; accent?: boolean };
+type Scene = {
+  id: string;
+  layout: "bleed" | "montage" | "title" | "end";
+  supertitle: string;
+  title?: string[];
+  lines?: Line[];
+  items?: Item[];
+  shots: string[];
+  tailSeconds?: number;
+  text: string;
+};
+const scenes = script.scenes as unknown as Scene[];
 const durationMap = durations as Record<string, { file: string; seconds: number } | undefined>;
+const FPS = script.fps;
 
 /* ------------------------------ brand pieces ------------------------------ */
 
@@ -42,8 +56,7 @@ const Background = () => (
   <AbsoluteFill style={{ background: "var(--bg)", overflow: "hidden" }}>
     <AbsoluteFill
       style={{
-        backgroundImage:
-          "linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px)",
+        backgroundImage: "linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px)",
         backgroundSize: "64px 64px",
       }}
     />
@@ -51,24 +64,30 @@ const Background = () => (
   </AbsoluteFill>
 );
 
-const Capsule = ({ text, delay, strong }: { text: string; delay: number; strong?: boolean }) => {
+const SuperTitle = ({ text }: { text: string }) => (
+  <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: inter, fontWeight: 600, fontSize: 26, letterSpacing: "0.25em", color: "var(--text-muted)" }}>
+    <span style={{ width: 14, height: 14, borderRadius: 999, background: "var(--accent)", boxShadow: "0 0 24px var(--signal-glow)" }} />
+    {text}
+  </div>
+);
+
+/** A big kinetic line that punches in at `at` seconds. */
+const Punch = ({ text, at, size = 128, accent }: { text: string; at: number; size?: number; accent?: boolean }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const p = spring({ frame: frame - delay, fps, config: { damping: 18, stiffness: 140 } });
+  const p = spring({ frame: frame - Math.round(at * fps), fps, config: { damping: 14, stiffness: 220, mass: 0.6 } });
   return (
     <div
       style={{
-        opacity: p,
-        transform: `translateY(${(1 - p) * 24}px)`,
-        fontFamily: inter,
-        fontWeight: 600,
-        fontSize: 28,
-        color: strong ? "var(--on-primary)" : "var(--text)",
-        background: strong ? "var(--primary)" : "var(--surface-2)",
-        border: "1px solid var(--border)",
-        borderRadius: 999,
-        padding: "8px 26px",
-        width: "fit-content",
+        opacity: interpolate(p, [0, 0.3], [0, 1], { extrapolateRight: "clamp" }),
+        transform: `translateY(${(1 - p) * 60}px) scale(${0.9 + 0.1 * p})`,
+        transformOrigin: "left center",
+        fontFamily: poppins,
+        fontWeight: 800,
+        fontSize: size,
+        letterSpacing: "-0.03em",
+        lineHeight: 0.98,
+        color: accent ? "var(--primary-soft)" : "var(--text)",
       }}
     >
       {text}
@@ -76,47 +95,63 @@ const Capsule = ({ text, delay, strong }: { text: string; delay: number; strong?
   );
 };
 
-/* --------------------------------- media ---------------------------------- */
-
-const MediaPanel = ({ shots, frames, full }: { shots: string[]; frames: number; full?: boolean }) => {
+const Capsule = ({ text, at }: { text: string; at: number }) => {
   const frame = useCurrentFrame();
-  const idx = Math.min(shots.length - 1, Math.floor((frame / frames) * shots.length));
-  const id = shots[idx] ?? "";
-  const m = media[id];
-  const fade = interpolate(frame % Math.max(1, Math.floor(frames / shots.length)), [0, 12], [0, 1], { extrapolateRight: "clamp" });
-  const box: React.CSSProperties = {
-    width: full ? 1920 : 800,
-    height: full ? 1080 : 540,
-    borderRadius: full ? 0 : 20,
-    overflow: "hidden",
-    border: "1px solid var(--border)",
-    background: "var(--surface)",
-    opacity: fade,
-    position: "relative",
-  };
-  const mock = mocks[id];
-  if (mock) return <div style={{ ...box, background: "var(--surface)" }}>{mock()}</div>;
-  if (m?.kind === "video") return <div style={box}><Loop durationInFrames={Math.max(30, Math.floor(((stockDurations as Record<string, number>)[id] ?? 10) * 30) - 2)}><OffthreadVideo src={staticFile(m.file)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /></Loop></div>;
-  if (m?.kind === "image") return <div style={box}><Img src={staticFile(m.file)} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>;
+  const { fps } = useVideoConfig();
+  const p = spring({ frame: frame - Math.round(at * fps), fps, config: { damping: 14, stiffness: 220, mass: 0.6 } });
   return (
-    <div style={{ ...box, background: "var(--surface-2)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 20, fontFamily: inter }}>
-      <div style={{ fontWeight: 600, fontSize: 28, letterSpacing: "0.25em", color: "var(--primary-soft)" }}>{id}</div>
-      <div style={{ fontSize: 34, color: "var(--text-muted)", textAlign: "center", maxWidth: 620 }}>{shotLabels[id] ?? "Média à insérer"}</div>
-      <div style={{ fontSize: 24, color: "var(--text-muted)" }}>À insérer · voir storyboard.md</div>
+    <div style={{ opacity: p, transform: `translateY(${(1 - p) * 30}px)`, fontFamily: inter, fontWeight: 600, fontSize: 44, color: "var(--text)", background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 999, padding: "14px 38px", width: "fit-content" }}>
+      {text}
     </div>
   );
 };
 
+/* --------------------------------- media ---------------------------------- */
+
+const Shot = ({ id, w = 860, h = 560 }: { id: string; w?: number; h?: number }) => {
+  const frame = useCurrentFrame();
+  const m = media[id];
+  const mock = mocks[id];
+  const zoom = 1 + frame * 0.0006; // slow push-in on stock footage
+  if (mock) {
+    return <div style={{ width: w, height: h, borderRadius: 20, overflow: "hidden", border: "1px solid var(--border)", background: "var(--surface)" }}>{mock()}</div>;
+  }
+  if (m?.kind === "video") {
+    const frames = Math.max(30, Math.floor(((stockDurations as Record<string, number>)[id] ?? 10) * FPS) - 2);
+    return (
+      <div style={{ width: 1920, height: 1080, overflow: "hidden" }}>
+        <div style={{ width: "100%", height: "100%", transform: `scale(${zoom})` }}>
+          <Loop durationInFrames={frames}>
+            <OffthreadVideo src={staticFile(m.file)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          </Loop>
+        </div>
+      </div>
+    );
+  }
+  return <div style={{ width: 1920, height: 1080, background: "var(--surface-2)" }} />;
+};
+
+/** Zoom punch: 1.09 right after a cue, decaying to 1 over ~10 frames. */
+const punchScale = (frame: number, cues: number[]): number => {
+  let last = -999;
+  for (const c of cues) if (frame >= c) last = Math.max(last, c);
+  return 1 + 0.09 * Math.exp(-(frame - last) / 4);
+};
+
+const Vignette = () => (
+  <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, transparent 45%, var(--bg) 100%)", opacity: 0.85 }} />
+);
+
 /* -------------------------------- subtitles ------------------------------- */
 
-const Subtitles = ({ scene, lead, seconds }: { scene: Scene; lead: number; seconds: number }) => {
+const Subtitles = ({ scene }: { scene: Scene }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const sentences = scene.text.split(/(?<=[.?!])\s+/);
+  const seconds = voiceSeconds(scene.id);
   const total = sentences.reduce((a, s) => a + s.length, 0);
-  let t = lead * fps;
+  let t = script.leadSeconds * FPS;
   const windows = sentences.map((s) => {
-    const len = (s.length / total) * seconds * fps;
+    const len = (s.length / total) * seconds * FPS;
     const w = { s, from: t, to: t + len };
     t += len;
     return w;
@@ -124,68 +159,143 @@ const Subtitles = ({ scene, lead, seconds }: { scene: Scene; lead: number; secon
   const cur = windows.find((w) => frame >= w.from && frame < w.to);
   if (!cur) return null;
   return (
-    <div style={{ position: "absolute", left: 160, right: 160, bottom: 70, display: "flex", justifyContent: "center" }}>
-      <div style={{ fontFamily: inter, fontWeight: 500, fontSize: 38, lineHeight: 1.3, textAlign: "center", color: "var(--text)", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: "14px 30px", maxWidth: 1500 }}>
+    <div style={{ position: "absolute", left: 160, right: 160, bottom: 60, display: "flex", justifyContent: "center" }}>
+      <div style={{ fontFamily: inter, fontWeight: 600, fontSize: 40, lineHeight: 1.25, textAlign: "center", color: "var(--text)", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: "12px 28px", maxWidth: 1500 }}>
         {cur.s}
       </div>
     </div>
   );
 };
 
-/* --------------------------------- scenes --------------------------------- */
+/* --------------------------------- layouts -------------------------------- */
+
+const Bleed = ({ scene }: { scene: Scene }) => {
+  const frame = useCurrentFrame();
+  const cues = (scene.lines ?? []).map((l) => Math.round(cueSeconds(scene, l.cue) * FPS));
+  return (
+  <>
+    <AbsoluteFill style={{ transform: `scale(${punchScale(frame, cues)})` }}>
+      <Shot id={scene.shots[0] ?? ""} />
+      <AbsoluteFill style={{ background: "var(--bg)", opacity: 0.58 }} />
+      <AbsoluteFill style={{ background: "var(--grad-deep)", opacity: 0.22 }} />
+    </AbsoluteFill>
+    <div style={{ position: "absolute", left: 120, top: 200, width: 1680, display: "flex", flexDirection: "column", gap: 18 }}>
+      <SuperTitle text={scene.supertitle} />
+      <div style={{ height: 6 }} />
+      {(scene.lines ?? []).map((l) => (
+        <Punch key={l.text} text={l.text} at={cueSeconds(scene, l.cue)} accent={l.accent} size={(scene.lines?.length ?? 0) > 2 ? 96 : 128} />
+      ))}
+    </div>
+    <Vignette />
+  </>
+  );
+};
+
+const Montage = ({ scene }: { scene: Scene }) => {
+  const frame = useCurrentFrame();
+  const items = scene.items ?? [];
+  const starts = items.map((it) => Math.round(cueSeconds(scene, it.cue) * FPS));
+  let idx = 0;
+  starts.forEach((s, i) => {
+    if (frame >= s) idx = i;
+  });
+  const it = items[idx];
+  const local = Math.max(0, frame - (starts[idx] ?? 0));
+  const flash = interpolate(local, [0, 6], [0.3, 0], { extrapolateRight: "clamp" });
+  const pop = spring({ frame: local, fps: FPS, config: { damping: 12, stiffness: 260, mass: 0.5 } });
+  if (!it) return null;
+  return (
+    <>
+      <AbsoluteFill key={it.shot} style={{ transform: `scale(${punchScale(frame, starts)})` }}>
+        <Shot id={it.shot} />
+        <AbsoluteFill style={{ background: "var(--bg)", opacity: 0.5 }} />
+        <AbsoluteFill style={{ background: "var(--grad-deep)", opacity: 0.25 }} />
+      </AbsoluteFill>
+      <div style={{ position: "absolute", left: 120, top: 250, width: 1500, display: "flex", flexDirection: "column", gap: 28 }}>
+        <SuperTitle text={scene.supertitle} />
+        <div
+          key={idx}
+          style={{
+            transform: `scale(${0.85 + 0.15 * pop}) translateX(${(1 - pop) * -50}px)`,
+            transformOrigin: "left center",
+            opacity: Math.min(1, pop * 2),
+            fontFamily: poppins,
+            fontWeight: 800,
+            fontSize: 140,
+            letterSpacing: "-0.03em",
+            lineHeight: 0.98,
+            color: it.accent ? "var(--primary-soft)" : "var(--text)",
+          }}
+        >
+          {it.word}
+        </div>
+        <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
+          {items.map((_, i) => (
+            <div key={i} style={{ width: i === idx ? 56 : 18, height: 8, borderRadius: 4, background: i <= idx ? "var(--primary-soft)" : "var(--border)" }} />
+          ))}
+        </div>
+      </div>
+      <Vignette />
+      <AbsoluteFill style={{ background: "var(--text)", opacity: flash, pointerEvents: "none" }} />
+    </>
+  );
+};
+
+const Title = ({ scene }: { scene: Scene }) => {
+  const frame = useCurrentFrame();
+  const sweep = interpolate(frame, [4, 26], [-30, 130], { extrapolateRight: "clamp" });
+  const enter = spring({ frame, fps: FPS, config: { damping: 14, stiffness: 160 } });
+  return (
+    <AbsoluteFill style={{ padding: "0 120px", justifyContent: "center", gap: 28 }}>
+      <AbsoluteFill style={{ background: `linear-gradient(100deg, transparent ${sweep - 18}%, var(--primary-soft) ${sweep}%, transparent ${sweep + 18}%)`, opacity: 0.22 }} />
+      <SuperTitle text={scene.supertitle} />
+      <div style={{ opacity: enter, transform: `scale(${0.92 + 0.08 * enter})`, transformOrigin: "left center", fontFamily: poppins, fontWeight: 800, fontSize: 190, letterSpacing: "-0.03em", lineHeight: 0.95 }}>
+        <div style={{ color: "var(--text)" }}>{scene.title?.[0]}</div>
+        <div style={{ background: "var(--grad-main)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", width: "fit-content" }}>{scene.title?.[1]}</div>
+      </div>
+      <div style={{ display: "flex", gap: 20, marginTop: 20 }}>
+        {(scene.lines ?? []).map((l) => (
+          <Capsule key={l.text} text={l.text} at={cueSeconds(scene, l.cue)} />
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const End = ({ scene }: { scene: Scene }) => {
+  const frame = useCurrentFrame();
+  const enter = spring({ frame, fps: FPS, config: { damping: 14, stiffness: 160 } });
+  const at = Math.round(cueSeconds(scene, "Prêt") * FPS);
+  const cap = interpolate(frame, [at, at + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 34 }}>
+      <div style={{ opacity: enter, transform: `scale(${0.9 + 0.1 * enter})` }}>
+        <Logotype size={190} />
+      </div>
+      <div style={{ fontFamily: inter, fontSize: 36, color: "var(--text-muted)" }}>Formation IA générative · Présentiel ou visio · 7 heures</div>
+      <div style={{ opacity: cap, fontFamily: inter, fontWeight: 600, fontSize: 40, color: "var(--on-primary)", background: "var(--primary)", borderRadius: 999, padding: "14px 44px" }}>
+        {scene.lines?.[0]?.text}
+      </div>
+      <div style={{ position: "absolute", bottom: 60, fontFamily: inter, fontSize: 24, color: "var(--text-muted)" }}>Images d'illustration (Pexels).</div>
+    </AbsoluteFill>
+  );
+};
 
 const SceneView = ({ scene, frames, subtitles }: { scene: Scene; frames: number; subtitles: boolean }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const seconds = durationMap[scene.id]?.seconds ?? 15;
-  const lead = script.leadSeconds;
-  const isLast = scene.shots.length === 0;
-  const enter = spring({ frame, fps, config: { damping: 20 } });
-  const out = interpolate(frame, [frames - 12, frames], [1, 0], { extrapolateLeft: "clamp" });
-  const step = (seconds * fps * 0.8) / Math.max(1, scene.beats.length);
-
+  const out = interpolate(frame, [frames - 4, frames], [1, 0], { extrapolateLeft: "clamp" });
   return (
     <AbsoluteFill style={{ opacity: out }}>
-      {scene.fullBleed ? (
-        <AbsoluteFill>
-          <MediaPanel shots={scene.shots} frames={frames} full />
-          <AbsoluteFill style={{ background: "var(--bg)", opacity: 0.62 }} />
-        </AbsoluteFill>
+      {scene.layout === "bleed" ? <Bleed scene={scene} /> : null}
+      {scene.layout === "montage" ? <Montage scene={scene} /> : null}
+      {scene.layout === "title" ? <Title scene={scene} /> : null}
+      {scene.layout === "end" ? <End scene={scene} /> : null}
+      {scene.layout !== "title" && scene.layout !== "end" ? (
+        <div style={{ position: "absolute", left: 120, top: 80 }}>
+          <Logotype size={34} />
+        </div>
       ) : null}
-      <div style={{ position: "absolute", left: 120, top: 80, display: "flex", alignItems: "center", gap: 16 }}>
-        <Logotype size={34} />
-      </div>
-      {isLast ? (
-        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 36 }}>
-          <div style={{ transform: `scale(${0.9 + 0.1 * enter})`, opacity: enter }}><Logotype size={170} /></div>
-          <div style={{ fontFamily: inter, fontSize: 34, color: "var(--text-muted)" }}>J'explore. J'imagine. Je construis.</div>
-          <Capsule text={scene.beats[0] ?? ""} delay={lead * fps + 20} strong />
-          <div style={{ position: "absolute", bottom: 190, fontFamily: inter, fontSize: 24, color: "var(--text-muted)" }}>Images d'illustration (Pexels), cas fictifs.</div>
-        </AbsoluteFill>
-      ) : (
-        <>
-          <div style={{ position: "absolute", left: 120, top: 220, width: 760, opacity: enter, transform: `translateX(${(1 - enter) * -40}px)` }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: inter, fontWeight: 600, fontSize: 24, letterSpacing: "0.25em", color: "var(--text-muted)" }}>
-              <span style={{ width: 14, height: 14, borderRadius: 999, background: "var(--accent)", boxShadow: "0 0 24px var(--signal-glow)" }} />
-              {scene.supertitle}
-            </div>
-            <div style={{ fontFamily: poppins, fontWeight: 800, fontSize: 92, letterSpacing: "-0.03em", lineHeight: 0.95, color: "var(--text)", marginTop: 30 }}>
-              {scene.title}
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 36 }}>
-              {scene.beats.map((b, i) => (
-                <Capsule key={b} text={b} delay={lead * fps + i * step} />
-              ))}
-            </div>
-          </div>
-          {scene.fullBleed ? null : (
-            <div style={{ position: "absolute", right: 120, top: 250 }}>
-              <MediaPanel shots={scene.shots} frames={frames} />
-            </div>
-          )}
-        </>
-      )}
-      {subtitles ? <Subtitles scene={scene} lead={lead} seconds={seconds} /> : null}
+      {subtitles && scene.layout !== "end" ? <Subtitles scene={scene} /> : null}
       <div style={{ position: "absolute", left: 0, bottom: 0, height: 6, width: `${(frame / frames) * 100}%`, background: "var(--grad-main)" }} />
     </AbsoluteFill>
   );
@@ -196,8 +306,8 @@ export const Teaser = ({ audio, subtitles }: TeaserProps) => {
   return (
     <AbsoluteFill data-theme="dark">
       <Background />
-      {script.scenes.map((scene) => {
-        const frames = sceneFrames(scene.id);
+      {scenes.map((scene) => {
+        const frames = sceneFramesOf(scene);
         const start = from;
         from += frames;
         const d = durationMap[scene.id];
@@ -205,7 +315,7 @@ export const Teaser = ({ audio, subtitles }: TeaserProps) => {
           <Sequence key={scene.id} from={start} durationInFrames={frames}>
             <SceneView scene={scene} frames={frames} subtitles={subtitles} />
             {audio && d ? (
-              <Sequence from={Math.round(script.leadSeconds * script.fps)}>
+              <Sequence from={Math.round(script.leadSeconds * FPS)}>
                 <Audio src={staticFile(d.file)} />
               </Sequence>
             ) : null}

@@ -46,7 +46,7 @@ function windowsVoice(text, file) {
 Add-Type -AssemblyName System.Speech
 $s = New-Object System.Speech.Synthesis.SpeechSynthesizer
 $s.SelectVoice('Microsoft Hortense Desktop')
-$s.Rate = -1
+$s.Rate = 2
 $s.SetOutputToWaveFile('${file.replace(/'/g, "''")}')
 $s.Speak([IO.File]::ReadAllText('${txt.replace(/'/g, "''")}', [Text.Encoding]::UTF8))
 $s.Dispose()`;

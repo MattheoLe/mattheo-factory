@@ -1,3 +1,5 @@
+> **Historique (V1, 2 min 48)** : ce storyboard décrit la version détaillée, remplacée le 03/12/2026 par le teaser de 32 s (voir `scenario.md`).
+
 # Storyboard — teaser « Bienvenue dans la formation »
 
 ## V1 (03/12/2026) : plans réellement utilisés
