@@ -1,0 +1,83 @@
+{
+  "license": "Pexels License (usage commercial autorisé, attribution non requise) — https://www.pexels.com/license/",
+  "clips": [
+    {
+      "key": "A1",
+      "pexelsId": 7999364,
+      "slug": "elderly-people-listening-to-a-young-man-explaining-7999364"
+    },
+    {
+      "key": "A2",
+      "pexelsId": 7648348,
+      "slug": "conference-room-7648348"
+    },
+    {
+      "key": "B1",
+      "pexelsId": 6951815,
+      "slug": "elderly-man-talking-at-the-podium-6951815"
+    },
+    {
+      "key": "B2",
+      "pexelsId": 7999351,
+      "slug": "a-man-teaching-elderly-people-how-to-use-computers-7999351"
+    },
+    {
+      "key": "B3",
+      "pexelsId": 37627301,
+      "slug": "audience-raising-hands-at-an-indoor-event-37627301",
+      "url": "https://videos.pexels.com/video-files/37627301/15948574_1920_1080_24fps.mp4"
+    },
+    {
+      "key": "C1",
+      "pexelsId": 4474358,
+      "slug": "inside-the-house-of-chambers-building-4474358"
+    },
+    {
+      "key": "C2",
+      "pexelsId": 6951897,
+      "slug": "people-having-a-meeting-in-a-conference-room-6951897"
+    },
+    {
+      "key": "C3",
+      "pexelsId": 6951391,
+      "slug": "a-conference-room-microphone-6951391"
+    },
+    {
+      "key": "C4",
+      "pexelsId": 6951601,
+      "slug": "man-speaking-in-conference-room-6951601"
+    },
+    {
+      "key": "D1",
+      "pexelsId": 10630296,
+      "slug": "city-architecture-with-town-hall-10630296"
+    },
+    {
+      "key": "D2",
+      "pexelsId": 3978612,
+      "slug": "a-man-washing-a-commuter-van-in-the-yard-3978612"
+    },
+    {
+      "key": "E1",
+      "pexelsId": 8530312,
+      "slug": "woman-getting-stressed-while-talking-on-the-phone-8530312",
+      "url": "https://videos.pexels.com/video-files/8530312/8530312-hd_2048_1080_25fps.mp4"
+    },
+    {
+      "key": "E2",
+      "pexelsId": 6183989,
+      "slug": "a-woman-receiving-a-phone-call-6183989",
+      "url": "https://videos.pexels.com/video-files/6183989/6183989-hd_2048_1080_25fps.mp4"
+    },
+    {
+      "key": "F1",
+      "pexelsId": 7953567,
+      "slug": "coworkers-discussing-in-the-hallway-7953567"
+    },
+    {
+      "key": "F3",
+      "pexelsId": 7648398,
+      "slug": "people-in-a-conference-7648398"
+    }
+  ]
+}

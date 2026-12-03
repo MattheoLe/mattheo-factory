@@ -1,0 +1,181 @@
+---
+title: À vous de demander
+kind: core
+duration: 18
+durations:
+  1h: 10
+  demi-journee: 30
+---
+
+<Slide layout="title" kicker="Atelier · À vous">
+
+<p className="s-title-xl">À vous<br />de demander<span className="text-accent">.</span></p>
+
+<p className="s-lead">Écrire une bonne demande, prédire la réponse, puis vérifier.</p>
+
+<Notes>
+
+**Le cœur pratique de la formation.** Progression : je montre → on fait ensemble avec une demande à trous → vous faites seuls.
+
+**Choisir le mode le jour même** (rapport `analyse/01-pedagogie.md` §3) :
+
+- **Papier** (toujours, en premier) : chacun écrit sa demande sur la carte-scénario.
+- **Délégué** (1 h, seniors, pas de réseau, politique d'entreprise stricte) : la salle dicte, tu tapes.
+- **Binôme sur un téléphone** (2 h, salle équipée) : les volontaires exécutent.
+- **Seul sur son téléphone** (demi-journée, public à l'aise).
+
+Règles : **aucune création de compte en séance**, cas **fictifs** uniquement, aucune donnée personnelle. Cartes à imprimer : `docs/formations/ia-generative/cartes-scenarios.md`.
+
+</Notes>
+
+</Slide>
+
+<Slide kicker="1 · Vague ou précis ?">
+
+# Comment faire un bon prompt
+
+<Columns>
+  <Card title="Demande vague">« Écris un mail à mon propriétaire. »</Card>
+  <Card title="Demande précise" step signal>« Écris un mail court et poli mais ferme à mon propriétaire pour signaler une fuite d'eau sous l'évier depuis lundi, et demander une intervention cette semaine. »</Card>
+</Columns>
+
+<Notes>
+
+**Exemple travaillé (3 min).** Définir le mot une fois : **un prompt, c'est la demande qu'on écrit à l'IA.** Taper les **deux** demandes en direct, côte à côte. Faire comparer : « Qu'est-ce qui a changé dans la réponse ? Qu'est-ce que j'ai ajouté ? »
+
+Faire remarquer : la deuxième réponse est utilisable telle quelle, la première demande trois allers-retours.
+
+</Notes>
+
+</Slide>
+
+<Slide kicker="2 · La recette">
+
+# Les 5 ingrédients d'un prompt
+
+<Columns>
+  <Card title="Je suis…" step>« Locataire, retraité, étudiant en BTS… »</Card>
+  <Card title="Je veux…" step>« Un mail, un plan, une explication, un tableau… »</Card>
+  <Card title="C'est pour…" step>« Mon propriétaire, mon fils de 15 ans, ma banque… »</Card>
+  <Card title="Format" step>« Court, en 5 points, en tableau, en 3 versions… »</Card>
+  <Card title="Ton" step signal>« Poli mais ferme, chaleureux, très simple… »</Card>
+</Columns>
+
+<Notes>
+
+Révéler ingrédient par ingrédient en les retrouvant dans la demande précise de la slide précédente.
+
+Astuce bonus à donner à l'oral : **« Pose-moi les questions qui te manquent avant de répondre. »** C'est la phrase qui transforme les résultats.
+
+</Notes>
+
+</Slide>
+
+<Slide kicker="3 · À vous, en binôme">
+
+# Votre mission
+
+<Audience not={["jeunes", "actifs", "managers", "dirigeants", "tech"]}>
+<Columns>
+  <Card title="Le courrier" step>Un courrier (fictif) de votre caisse de retraite : faites-vous expliquer quoi faire, et avant quand.</Card>
+  <Card title="Le voisin" step>Le voisin du dessus fait du bruit tard : un petit mot aimable mais clair à glisser dans sa boîte.</Card>
+  <Card title="L'anniversaire" step signal>Un goûter pour 8 enfants de 7 ans, budget 50 €, en appartement.</Card>
+</Columns>
+</Audience>
+
+<Audience is="jeunes">
+<Columns>
+  <Card title="L'entretien" step>Un entretien pour un job d'été en boulangerie : 5 questions d'entraînement, et vos réponses corrigées.</Card>
+  <Card title="La notion" step>Le taux d'intérêt expliqué simplement… puis vérifiez un élément ailleurs.</Card>
+  <Card title="Le voisin" step signal>Le voisin de la coloc fait du bruit tard : un message aimable mais clair.</Card>
+</Columns>
+</Audience>
+
+<Audience is={["actifs", "managers", "dirigeants", "tech"]}>
+<Columns>
+  <Card title="La réunion" step>Des notes en vrac (fournies) à transformer en compte rendu de 5 lignes, avec actions et responsables.</Card>
+  <Card title="Le mail délicat" step>Refuser poliment une demande d'un client important, sans le froisser.</Card>
+  <Card title="La notion" step signal>Une notion de votre métier expliquée à un nouvel arrivant… puis vérifiez un élément.</Card>
+</Columns>
+</Audience>
+
+<Notes>
+
+**Demande à trous (4 min, en binôme, sur la carte)** :
+Je suis ___ · Je veux ___ · C'est pour ___ · Format ___ · Ton ___
+
+Puis **la prédiction (1 min)** : « Qu'est-ce qu'elle va vous répondre, à votre avis ? » et « Qu'est-ce que vous vérifierez ? » C'est l'étape qui fait apprendre : on compare ensuite ce qu'on attendait à ce qu'on obtient.
+
+Chaque carte porte la mention : **« Cas fictif : n'utilisez aucune information réelle. »**
+
+</Notes>
+
+</Slide>
+
+<Slide kicker="4 · On essaie">
+
+# On teste vos prompts
+
+<Columns>
+  <Card title="Lisez" step>Un binôme lit son prompt à voix haute.</Card>
+  <Card title="Comparez" step>La réponse ressemble-t-elle à votre prédiction ?</Card>
+  <Card title="Améliorez" step signal>Un ingrédient en plus, et on relance : qu'est-ce qui change ?</Card>
+</Columns>
+
+<Notes>
+
+**Exécution (7 min en 2 h, 4 min en 1 h).**
+
+- **Mode délégué** : deux ou trois binômes lisent leur demande, tu la tapes telle quelle, la salle compare à sa prédiction.
+- **Mode binôme / téléphone** : les binômes équipés exécutent ; les autres suivent à l'écran.
+
+Relever à voix haute ce qui surprend (« plus long que prévu », « elle a inventé un horaire », « elle a posé une question »…) : on s'en sert au débrief et dans « Où elle se trompe ».
+
+</Notes>
+
+</Slide>
+
+<Format is="demi-journee">
+<Slide kicker="5 · Seul, cette fois">
+
+# À vous, seul
+
+<Columns>
+  <Card title="Mission vérif" step>Faites-vous expliquer une notion que vous connaissez bien. Trouvez une erreur ou une approximation.</Card>
+  <Card title="Mission tâche" step signal>Une tâche de votre semaine, réelle mais sans donnée personnelle : rédigez seul le prompt qui vous aiderait.</Card>
+</Columns>
+
+
+<Notes>
+
+**Guidage décroissant (12 min).** Plus de demande à trous : chacun rédige seul. Si quelqu'un sèche, proposer un cas de la page « L'IA au quotidien ».
+
+Passer dans les rangs. Repérer une **erreur trouvée** par un participant : elle ouvrira la séquence « Où elle se trompe ».
+
+</Notes>
+
+</Slide>
+</Format>
+
+<Slide kicker="Débrief">
+
+# Ce qui change la réponse
+
+<Points>
+
+- Ce qui a **changé la réponse** : le contexte, le format, le ton
+- Ce qu'elle a fait **sans qu'on demande** : inventer, rallonger, supposer
+- Ce qu'il faut **vérifier** : un chiffre, un horaire, un nom
+- Elle **pose des questions** si on le lui demande
+
+</Points>
+
+<Notes>
+
+**Débrief (3 à 5 min).** Faire formuler par la salle **avant** de révéler chaque point.
+
+Transition : « Vous avez vu qu'elle peut se tromper. Regardons pourquoi, et comment le repérer. »
+
+</Notes>
+
+</Slide>

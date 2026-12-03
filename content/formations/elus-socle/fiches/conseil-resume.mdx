@@ -1,0 +1,58 @@
+---
+title: Résumer la réunion du conseil
+order: 10
+duration: 10
+tool: Assistant IA (texte)
+objective: Transformer 40 minutes de réunion en 5 lignes, et vérifier que rien d'important n'a disparu.
+steps:
+  - Le formateur colle le compte rendu de la réunion (fictif).
+  - Un élu dicte la consigne à voix haute, avec le rôle et le format.
+  - Le formateur lance, la salle lit le résumé.
+  - "On compare avec le texte d'origine : la décision est-elle juste ?"
+prompts:
+  - label: La consigne
+    text: |
+      Rôle : Tu es l'assistant du directeur général des services d'une petite commune.
+      Contexte : Voici le compte rendu d'une réunion de pilotage à la mairie de Valmont-sur-Aure (3 400 habitants). Je n'ai pas le temps de tout relire.
+      Tâche : Résume cette réunion. Dis-moi quelle décision a été prise, et signale les points encore incertains.
+      Format : 5 puces maximum, puis une phrase « Décision prise » en gras.
+      Ton : clair, simple, sans jargon, bienveillant.
+observe:
+  - La décision est-elle exacte ? A-t-on gardé le nombre de places, le budget, la date limite ?
+  - Les sujets sans rapport (les ballons) ont-ils été écartés ?
+question: Auriez-vous osé envoyer ce résumé sans relire le texte d'origine ?
+planB: Capture du résumé attendu, ou lecture du résumé imprimé sur la fiche formateur.
+video: conseil-resume.mp4
+---
+
+Réunion fictive de pilotage, mairie de Valmont-sur-Aure, mardi, 14 h. Présents : Hélène Marchand (maire), Karim Benali (DGS), Paul Rivière (adjoint aux finances), Sophie Lenoir (adjointe à la culture), Josiane Pelletier (centre de loisirs), Gilles Maréchal (services techniques).
+
+**Hélène Marchand** : Un seul sujet aujourd'hui : le transport. Entre les sorties du centre de loisirs, les voyages des aînés et les déplacements de l'école de musique, on loue un car presque tous les mois. Chaque fois, c'est la course.
+
+**Josiane Pelletier** : Cet été j'ai dû annuler une sortie à la mer, faute de place. Il me faut de la place pour dix à douze enfants, plus deux animateurs.
+
+**Sophie Lenoir** : Pour le festival, on a transporté les musiciens avec trois voitures personnelles. Ce n'est pas très sérieux côté assurance.
+
+**Paul Rivière** : La location nous a coûté environ 9 000 euros sur l'année. J'ai prévu une enveloppe d'investissement de 45 000 euros maximum, mais il faut compter l'assurance et l'entretien. Et la toiture de la salle des fêtes passe avant tout.
+
+**Gilles Maréchal** : On a un garage municipal, mais pas de prise de recharge. Si on part sur de l'électrique, il faudra une borne : il faudrait un devis. Et il faut un agent qui conduise : personne n'a le permis pour un gros véhicule.
+
+**Hélène Marchand** : Karim, tu peux regarder ça ? Qui peut conduire, et avec quel permis ?
+
+**Karim Benali** : Je note. Je regarde aussi l'assurance, et les éventuelles aides ou subventions pour les véhicules propres, mais je ne suis pas sûr.
+
+**Paul Rivière** : Pour les subventions, il y a des dates limites. Il faudrait aller vite, avant la fin du mois.
+
+**Josiane Pelletier** : Petite question sans rapport : le centre de loisirs a besoin de deux nouveaux ballons.
+
+**Hélène Marchand** : On en parle après. Neuf places ou douze ? Neuf, c'est plus simple pour le permis, mais ça ne suffit pas pour le centre de loisirs.
+
+**Gilles Maréchal** : Neuf places, conducteur compris, c'est le permis ordinaire. Douze, il faut vérifier.
+
+**Paul Rivière** : Ce qui m'inquiète, c'est neuf ou occasion. Un véhicule d'occasion, c'est moins cher, mais les ennuis arrivent vite.
+
+**Hélène Marchand** : Qui est pour acheter un mini-bus plutôt que de continuer à louer ? Décision prise : la commune achète un mini-bus. Le choix précis sera fait par Karim d'ici trois semaines, avec l'avis de Gilles. Je veux un compte rendu clair et un mail à toute l'équipe dès demain.
+
+**Paul Rivière** : Et le vote au conseil municipal ? Il faut l'inscrire pour la séance du mois prochain, sinon le budget ne sera pas débloqué.
+
+**Hélène Marchand** : Karim, tu prépares ça aussi. Merci à tous.

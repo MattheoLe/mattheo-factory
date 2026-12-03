@@ -1,0 +1,35 @@
+---
+title: "Social : un courrier clair pour tous"
+order: 32
+duration: 10
+tool: Assistant IA (texte)
+objective: Réécrire un courrier administratif en français facile à lire, sans perdre l'information importante.
+steps:
+  - Le formateur colle le courrier jargonneux (fictif).
+  - Un élu dicte la consigne en français facile à lire.
+  - La salle lit les deux versions côte à côte.
+  - On demande une version SMS de trois lignes.
+prompts:
+  - label: Français facile à lire
+    text: |
+      Tu es un rédacteur public. Je suis adjointe aux solidarités dans une commune de 3 400 habitants. Voici un courrier administratif trop compliqué, destiné à des habitants âgés. Réécris-le en français facile à lire et à comprendre (FALC) : phrases courtes, une idée par phrase, mots simples, pas de jargon (explique « CCAS » en quelques mots), le plus important en premier (ce qu'il faut faire, avant quand, comment), des listes à puces, un titre clair, un ton chaleureux et respectueux. Date limite : [DATE]. Téléphone : [NUMÉRO]. Si une information manque, écris « à compléter » au lieu de l'inventer.
+  - label: Version SMS
+    text: |
+      Fais maintenant une version SMS de 3 lignes maximum, avec la date limite et le numéro à appeler.
+observe:
+  - Les informations clés (qui, quoi, avant quand) sont-elles toutes là ?
+  - L'IA a-t-elle inventé une date ou un numéro à la place de « à compléter » ?
+question: Qui relit ce courrier avant l'envoi, et le teste auprès d'un habitant ?
+planB: Version FALC attendue imprimée sur la fiche formateur.
+video: social.mp4
+---
+
+**Courrier fictif (à ne remplacer par aucun vrai courrier).** Objet : Modalités de recensement préalable en vue de l'activation éventuelle du dispositif d'accompagnement des personnes vulnérables en période de forte chaleur.
+
+Madame, Monsieur, conformément aux dispositions en vigueur (référence à vérifier), la Commune de Valmont-sur-Aure, par l'intermédiaire de son Centre communal d'action sociale (CCAS), procède à la constitution d'un registre nominatif des personnes dites « vulnérables » susceptibles de bénéficier, en cas de déclenchement du niveau d'alerte par les autorités préfectorales, d'un dispositif de veille et de contact proactif.
+
+À cette fin, il vous appartient, si vous remplissez les conditions d'éligibilité (âge, isolement, situation de handicap), de retourner le formulaire ci-joint, dûment complété et signé, accompagné des pièces justificatives requises, au plus tard à l'échéance indiquée en en-tête. Cette inscription revêt un caractère facultatif ; elle est subordonnée à votre consentement préalable et révocable à tout moment.
+
+Les informations collectées feront l'objet d'un traitement conforme à la réglementation relative à la protection des données personnelles. À défaut de réponse dans les délais impartis, votre inscription ne pourra être garantie. Pour toute difficulté, nous vous invitons à vous rapprocher de nos services durant les horaires d'ouverture.
+
+Veuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées. Hélène Marchand, Maire de Valmont-sur-Aure.

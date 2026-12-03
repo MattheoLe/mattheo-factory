@@ -1,0 +1,699 @@
+<title>Programme IA Élus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;800&display=swap">
+<style>
+/* Layout: one long scroll, big type for easy reading; bars show proportions, a ladder shows levels. */
+:root {
+  --c-night: #0b0f14; --c-white: #f7f8fa; --c-cobalt: #0057ff; --c-cyan: #7dd3fc; --c-orange: #ff6b00; --c-frost: #cbd5e1;
+  --bg: var(--c-white); --surface: #ffffff; --surface-2: #eef2f7; --border: var(--c-frost);
+  --text: var(--c-night); --text-muted: #4a5565; --primary: var(--c-cobalt); --accent: var(--c-orange);
+  --link: var(--c-cobalt);
+  --font-display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--c-night); --surface: #111823; --surface-2: #172131; --border: rgba(203,213,225,.18);
+    --text: var(--c-white); --text-muted: var(--c-frost); --link: var(--c-cyan); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: var(--c-night); --surface: #111823; --surface-2: #172131; --border: rgba(203,213,225,.18);
+  --text: var(--c-white); --text-muted: var(--c-frost); --link: var(--c-cyan); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: 19px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 80px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-weight: 800; font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -0.02em; }
+h2 { font-weight: 800; font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 8px; }
+h3 { font-weight: 600; font-size: 1.25rem; }
+p { margin: 0; }
+.muted { color: var(--text-muted); }
+.dot { color: var(--accent); }
+section { padding-block: 56px 8px; }
+.lead { font-size: 1.15rem; color: var(--text-muted); max-width: 62ch; margin-bottom: 28px; }
+
+/* top bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--border); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.bar .wrap { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding-block: 12px; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+button { font: inherit; font-weight: 600; font-size: 1rem; cursor: pointer; border-radius: 10px; padding: 10px 18px; border: 2px solid var(--text); background: var(--surface); color: var(--text); }
+button:hover { background: var(--surface-2); }
+button.on { background: var(--primary); color: var(--c-white); border-color: var(--primary); }
+button:focus-visible, [contenteditable]:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.status { font-size: .95rem; color: var(--text-muted); }
+
+/* hero */
+.hero { padding-block: 56px 16px; }
+.eyebrow { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; color: var(--text-muted); margin-bottom: 14px; }
+.hero h1 .dot { color: var(--accent); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 32px; }
+.fact { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.fact b { display: block; font-family: var(--font-display); font-size: 1.6rem; line-height: 1.1; margin-bottom: 4px; }
+.fact span { color: var(--text-muted); font-size: 1rem; }
+
+/* sequence colours */
+.k { --kbg: var(--c-cyan); --kfg: var(--c-night); }
+.k-accroche { --kbg: var(--c-cyan); --kfg: var(--c-night); }
+.k-comprendre { --kbg: var(--c-cobalt); --kfg: var(--c-white); }
+.k-demo { --kbg: color-mix(in srgb, var(--c-cobalt) 45%, var(--c-cyan)); --kfg: var(--c-night); }
+.k-conseil { --kbg: color-mix(in srgb, var(--c-cobalt) 25%, var(--c-cyan)); --kfg: var(--c-night); }
+.k-erreurs { --kbg: color-mix(in srgb, var(--c-orange) 40%, var(--c-white)); --kfg: var(--c-night); }
+.k-risques { --kbg: var(--c-orange); --kfg: var(--c-night); }
+.k-atelier { --kbg: var(--c-night); --kfg: var(--c-white); }
+.k-cloture { --kbg: var(--c-frost); --kfg: var(--c-night); }
+.k-pause { --kbg: transparent; --kfg: var(--text-muted); }
+
+/* legend + proportion bars */
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 26px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; font-size: .95rem; }
+.sw { width: 16px; height: 16px; border-radius: 4px; background: var(--kbg); border: 1px solid var(--border); display: inline-block; }
+.k-pause .sw { border-style: dashed; border-color: var(--text-muted); }
+.fmt { margin-bottom: 30px; }
+.fmt-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+.fmt-head .big { font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; line-height: 1; }
+.fmt-head .for { color: var(--text-muted); }
+.stack { display: flex; height: 72px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); gap: 2px; background: var(--bg); }
+.seg { flex: var(--m) 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; background: var(--kbg); color: var(--kfg); font-weight: 600; font-size: .95rem; }
+.seg.k-pause { border-left: 1px dashed var(--text-muted); border-right: 1px dashed var(--text-muted); }
+.seg small { font-size: .78rem; font-weight: 600; }
+.fmt-note { margin-top: 10px; color: var(--text-muted); }
+
+/* levels */
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: end; }
+.level { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.level.n1 { min-height: 200px; border-top: 8px solid var(--c-cyan); }
+.level.n2 { min-height: 260px; border-top: 8px solid var(--c-cobalt); }
+.level.n3 { min-height: 320px; border-top: 8px solid var(--c-orange); }
+.tag { align-self: flex-start; font-weight: 600; font-size: .85rem; padding: 4px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+.tag.now { background: var(--c-orange); border-color: var(--c-orange); color: var(--c-night); }
+.lvl-n { font-family: var(--font-display); font-weight: 800; font-size: 2rem; line-height: 1; }
+
+/* delegations */
+.waves { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.wave { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; min-width: 0; }
+.wave h3 { margin-bottom: 4px; }
+.wave ul { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.wave li { padding: 10px 14px; background: var(--surface-2); border-radius: 10px; }
+.wave.w2a { border-left: 8px solid var(--c-cobalt); }
+.wave.w2b { border-left: 8px solid var(--c-cyan); }
+.wave.w3 { border-left: 8px solid var(--c-frost); }
+
+/* timeline */
+.tl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.step { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: stretch; }
+.when { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; line-height: 1.1; padding-top: 18px; }
+.when small { display: block; font-family: var(--font-body); font-weight: 500; font-size: .9rem; color: var(--text-muted); }
+.card { background: var(--surface); border: 1px solid var(--border); border-left: 10px solid var(--kbg); border-radius: 14px; padding: 16px 20px; min-width: 0; }
+.k-pause.card, .k-pause .card { border-left-style: dashed; }
+.card h3 { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.card p { color: var(--text-muted); margin-top: 6px; }
+.chip { font-family: var(--font-body); font-weight: 600; font-size: .8rem; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+.chip.live { background: var(--c-orange); border-color: var(--c-orange); color: var(--c-night); }
+.lunch { text-align: center; padding: 14px; border: 2px dashed var(--border); border-radius: 14px; color: var(--text-muted); font-weight: 600; }
+
+/* recommendations */
+.recos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.reco { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.reco .tagline { font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.reco h3 { font-size: 1.2rem; }
+.reco p { color: var(--text-muted); }
+
+/* open questions */
+.todo { display: flex; flex-direction: column; gap: 12px; }
+.todo label { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; cursor: pointer; }
+.todo input { width: 26px; height: 26px; margin-top: 3px; accent-color: var(--c-cobalt); }
+.todo b { display: block; }
+.todo span { color: var(--text-muted); }
+
+.footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: .95rem; }
+.editing [contenteditable="true"]:hover { outline: 2px dashed var(--primary); outline-offset: 3px; }
+.editing-banner { display: none; background: var(--c-orange); color: var(--c-night); font-weight: 600; text-align: center; padding: 8px 16px; }
+.editing .editing-banner { display: block; }
+/* synthesis blocks */
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.toc a { font-weight: 600; font-size: .95rem; padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.toc a:hover { background: var(--surface-2); }
+.verdict { background: var(--c-night); color: var(--c-white); border-radius: 18px; padding: 28px 30px; border: 1px solid var(--border); }
+.verdict h3 { font-size: 1.6rem; margin-bottom: 10px; }
+.verdict p { color: var(--c-frost); }
+.verdict .dot { color: var(--c-orange); }
+.changes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px; }
+.chg { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.chg .from { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.chg .to { font-weight: 600; }
+.chg .why { font-size: .9rem; color: var(--text-muted); }
+.arrow { color: var(--accent); font-weight: 800; }
+.tbl { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-family: var(--font-display); font-size: .9rem; background: var(--surface-2); }
+tr:last-child td { border-bottom: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; min-width: 0; }
+.box h3 { margin-bottom: 8px; }
+.box ul { margin: 8px 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.box.mod { border-top: 8px solid var(--c-cobalt); }
+.sub { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; margin: 36px 0 14px; }
+.prompt { background: var(--surface-2); border-radius: 10px; padding: 10px 14px; font-size: .95rem; }
+.src { font-size: .85rem; color: var(--text-muted); margin-top: 14px; }
+.redline { border-left: 6px solid var(--accent); padding-left: 12px; margin-top: 10px; }
+.rule { display: flex; gap: 14px; align-items: flex-start; }
+.rule b.n { font-family: var(--font-display); font-size: 2.2rem; line-height: 1; color: var(--accent); }
+.conf { font-weight: 600; font-size: .8rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+.conf.ok { background: var(--c-cyan); color: var(--c-night); border-color: var(--c-cyan); }
+.conf.prob { background: color-mix(in srgb, var(--c-orange) 35%, var(--c-white)); color: var(--c-night); }
+.conf.chk { background: var(--c-orange); color: var(--c-night); border-color: var(--c-orange); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+@media (max-width: 560px) {
+  body { font-size: 18px; }
+  .step { grid-template-columns: 1fr; gap: 4px; }
+  .when { padding-top: 0; }
+  .when small { display: inline; margin-left: 8px; }
+  .seg small { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { button { transition: background .15s; } }
+</style>
+
+<div class="bar">
+  <div class="editing-banner" id="banner">Mode modification actif : clique sur n'importe quel texte pour le changer. Tout est enregistré sur cet appareil.</div>
+  <div class="wrap">
+    <div class="brand">Building things<span class="dot">.</span> &nbsp;·&nbsp; Programme Élus</div>
+    <div class="btns">
+      <span class="status" id="status" aria-live="polite"></span>
+      <button id="editBtn" type="button" aria-pressed="false">Modifier le texte</button>
+      <button id="resetBtn" type="button">Remettre à zéro</button>
+    </div>
+  </div>
+</div>
+
+<main id="doc">
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Formation IA pour les collectivités</p>
+    <h1>Former les élus à l'intelligence artificielle<span class="dot">.</span></h1>
+    <p class="lead" style="margin-top:20px">Une offre en 3 niveaux et 3 durées. Tu choisis la durée avec chaque mairie : 2 heures un samedi matin, une demi-journée ou la journée entière.</p>
+    <div class="facts">
+      <div class="fact"><b>Les élus</b><span>maires, adjoints, conseillers, plutôt seniors</span></div>
+      <div class="fact"><b>5 à 40</b><span>personnes par session</span></div>
+      <div class="fact"><b>Téléphone</b><span>feuille et stylo, sans matériel de la mairie</span></div>
+      <div class="fact"><b>Démo live</b><span>tu montres sur ta machine, ils essaient en binôme</span></div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Sommaire">
+    <a href="#synthese">Synthèse</a><a href="#formats">Durées</a><a href="#niveaux">Niveaux</a><a href="#metiers">Modules métier</a><a href="#journee">Journée 7 h</a><a href="#contenu">Contenu prêt</a><a href="#terrain">Terrain</a><a href="#cadre">Financement</a><a href="#projet">Planning</a><a href="#jourj">Jour J</a><a href="#qualite">Qualité</a><a href="#decider">À décider</a>
+  </nav>
+
+  <section id="synthese">
+    <h2>Synthèse des 12 experts</h2>
+    <p class="lead">Pédagogie seniors, finances, urbanisme, culture, social, métier d'élu, garde-fou cible, chef de projet, cohérence, outils, contenu et financement ont relu ton plan.</p>
+    <div class="verdict">
+      <h3>Le plan tient, mais il vise trop grand pour un premier mois<span class="dot">.</span></h3>
+      <p>Les experts convergent : commence par le 2 h, installe la confiance avant de parler des risques, et règle le cadre de financement avant de promettre quoi que ce soit.</p>
+    </div>
+    <div class="changes">
+      <div class="chg"><h3>1. Point d'entrée</h3><p class="from">Le 7 h seul en vague 1</p><p class="to"><span class="arrow">→</span> Le 2 h d'abord, puis le 4 h et le 7 h</p><p class="why">Des élus bénévoles ne libèrent pas une journée. Le samedi matin est le vrai point d'entrée.</p></div>
+      <div class="chg"><h3>2. Les risques</h3><p class="from">50 min après le déjeuner</p><p class="to"><span class="arrow">→</span> Fusionnés avec les règles d'or, plus courts, jamais en dernier</p><p class="why">Trop de peur avant la confiance. On termine sur une réussite concrète.</p></div>
+      <div class="chg"><h3>3. Les comptes</h3><p class="from">Pas prévus</p><p class="to"><span class="arrow">→</span> Créés avant la séance</p><p class="why">Mail une semaine avant, ou 15 min avec un coach en début de séance. Sinon tu perds du temps et la salle se décourage.</p></div>
+      <div class="chg"><h3>4. Le 7 h</h3><p class="from">Une seule journée dense</p><p class="to"><span class="arrow">→</span> Deux demi-journées si possible</p><p class="why">Matin : confiance et usages. Après-midi : jeu, puis risques, puis atelier. Après le déjeuner, pas d'exposé.</p></div>
+      <div class="chg"><h3>5. L'évaluation</h3><p class="from">Quiz sur téléphone, début et fin</p><p class="to"><span class="arrow">→</span> Fiche papier de 5 questions + échelle de confiance 1 à 5</p><p class="why">Le quiz sur petit écran fait l'effet d'un examen. Les fiches papier servent de preuve pour l'organisme.</p></div>
+      <div class="chg"><h3>6. Les noms</h3><p class="from">ia-elus-socle</p><p class="to"><span class="arrow">→</span> elus-socle, elus-finances, elus-urbanisme, elus-referent</p><p class="why">Le préfixe « ia- » est déjà pris. N1, N2, N3 restent des libellés d'affichage.</p></div>
+      <div class="chg"><h3>7. L'atelier « ma délégation »</h3><p class="from">Dans le N1 comme un acquis</p><p class="to"><span class="arrow">→</span> Une passerelle vers le N2, modèle de prompt à compléter</p><p class="why">Un débutant ne rédige pas seul un prompt métier le premier jour. On le guide pas à pas.</p></div>
+      <div class="chg"><h3>8. Le financement</h3><p class="from">Compte formation type CPF</p><p class="to"><span class="arrow">→</span> Droit à la formation des élus, via un organisme agréé</p><p class="why">En direct, la commune paie sur son budget. Voir la section Financement.</p></div>
+    </div>
+  </section>
+
+  <section id="formats">
+    <h2>Trois durées au choix</h2>
+    <p class="lead">Chaque durée est une formation complète : mêmes séquences, mais plus ou moins approfondies. La largeur des blocs montre le temps passé sur chaque séquence.</p>
+    <div class="legend" aria-label="Légende des couleurs">
+      <span class="k k-accroche"><i class="sw"></i>Accroche</span>
+      <span class="k k-comprendre"><i class="sw"></i>Comprendre l'IA</span>
+      <span class="k k-demo"><i class="sw"></i>Démo « Rédiger »</span>
+      <span class="k k-conseil"><i class="sw"></i>Préparer un conseil</span>
+      <span class="k k-erreurs"><i class="sw"></i>Où l'IA se trompe</span>
+      <span class="k k-risques"><i class="sw"></i>Arnaques et deepfakes</span>
+      <span class="k k-atelier"><i class="sw"></i>Atelier ma délégation</span>
+      <span class="k k-cloture"><i class="sw"></i>Récap, quiz, avis</span>
+      <span class="k k-pause"><i class="sw"></i>Pause</span>
+    </div>
+
+    <div class="fmt">
+      <div class="fmt-head"><span class="big">2 h</span><span class="for">Samedi matin · le déclic : comprendre, essayer, se méfier</span></div>
+      <div class="stack">
+        <div class="seg k k-accroche" style="--m:15">15<small>&nbsp;min</small></div>
+        <div class="seg k k-comprendre" style="--m:25">25<small>&nbsp;min</small></div>
+        <div class="seg k k-demo" style="--m:40">40<small>&nbsp;min</small></div>
+        <div class="seg k k-risques" style="--m:25">25<small>&nbsp;min</small></div>
+        <div class="seg k k-cloture" style="--m:15">15<small>&nbsp;min</small></div>
+      </div>
+      <p class="fmt-note">Une idée, un geste par séquence. Baromètre à main levée, pause de 10 min obligatoire à mi-parcours, fiche « 3 choses retenues » à la place du quiz. Le reste est dans le PDF récap.</p>
+    </div>
+
+    <div class="fmt">
+      <div class="fmt-head"><span class="big">4 h</span><span class="for">Demi-journée · on ajoute l'usage d'élu</span></div>
+      <div class="stack">
+        <div class="seg k k-accroche" style="--m:20">20</div>
+        <div class="seg k k-comprendre" style="--m:35">35</div>
+        <div class="seg k k-demo" style="--m:50">50</div>
+        <div class="seg k k-pause" style="--m:15">15</div>
+        <div class="seg k k-conseil" style="--m:45">45</div>
+        <div class="seg k k-erreurs" style="--m:20">20</div>
+        <div class="seg k k-risques" style="--m:30">30</div>
+        <div class="seg k k-cloture" style="--m:25">25</div>
+      </div>
+      <p class="fmt-note">Ajoute « Préparer un conseil municipal / comprendre un dossier » et les règles d'or sur les données.</p>
+    </div>
+
+    <div class="fmt">
+      <div class="fmt-head"><span class="big">7 h</span><span class="for">Journée · on travaille un cas réel de sa délégation</span></div>
+      <div class="stack">
+        <div class="seg k k-accroche" style="--m:25">25</div>
+        <div class="seg k k-comprendre" style="--m:50">50</div>
+        <div class="seg k k-demo" style="--m:60">60</div>
+        <div class="seg k k-pause" style="--m:15">15</div>
+        <div class="seg k k-conseil" style="--m:60">60</div>
+        <div class="seg k k-erreurs" style="--m:45">45</div>
+        <div class="seg k k-risques" style="--m:50">50</div>
+        <div class="seg k k-pause" style="--m:15">15</div>
+        <div class="seg k k-atelier" style="--m:50">50</div>
+        <div class="seg k k-cloture" style="--m:50">50</div>
+      </div>
+      <p class="fmt-note">Déjeuner non compté. Les pauses à la demande s'ajoutent si le groupe en a besoin.</p>
+    </div>
+  </section>
+
+  <section id="niveaux">
+    <h2>Trois niveaux, un parcours</h2>
+    <p class="lead">Le socle d'abord. Les modules par délégation viennent ensuite, quand tu connais les vrais besoins des élus.</p>
+    <div class="levels">
+      <div class="level n1">
+        <span class="tag now">À écrire en premier</span>
+        <div class="lvl-n">N1</div>
+        <h3>Découverte</h3>
+        <p class="muted">Le socle commun pour tous les élus : comprendre, essayer, se protéger. Disponible en 2 h, 4 h ou 7 h.</p>
+      </div>
+      <div class="level n2">
+        <span class="tag">Ensuite</span>
+        <div class="lvl-n">N2</div>
+        <h3>Pratique</h3>
+        <p class="muted">Un module par délégation (finances, culture, urbanisme...), construit sur des cas réels recueillis dans les premières sessions. De 3h30 à 7 h.</p>
+      </div>
+      <div class="level n3">
+        <span class="tag">Plus tard</span>
+        <div class="lvl-n">N3</div>
+        <h3>Maîtrise</h3>
+        <p class="muted">Devenir le référent IA de la collectivité : cadrer les usages, choisir les outils, piloter, former les équipes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="objectifs">
+    <h2>Ce que l'élu sait faire à la sortie</h2>
+    <p class="lead">Les objectifs de chaque niveau, avec le critère pour passer au suivant. Le garde-fou les a rédigés pour qu'on puisse les évaluer.</p>
+    <div class="tbl"><table>
+      <tr><th>Niveau</th><th>À la sortie, l'élu sait</th><th>Pour passer au suivant</th></tr>
+      <tr><td><b>N1 Découverte</b><br><span class="muted">Prérequis : un smartphone</span></td><td>Rédiger un prompt avec contexte et obtenir un brouillon utilisable.<br>Repérer une réponse fausse ou une arnaque parmi des exemples.<br>Citer les 3 règles d'or sur les données et les appliquer.</td><td>Réussir 70 % du test final et avoir produit seul un cas réel de sa délégation.</td></tr>
+      <tr><td><b>N2 Pratique</b><br><span class="muted">Prérequis : N1 vérifié</span></td><td>Décrire un cas métier dans un prompt structuré avec ses sources.<br>Vérifier et corriger un résultat sur un dossier réel.<br>Confier à l'IA une tâche récurrente de sa délégation.</td><td>Trois usages réguliers sur un mois, qu'il sait justifier.</td></tr>
+      <tr><td><b>N3 Maîtrise</b><br><span class="muted">Un référent désigné, pas tous les élus</span></td><td>Rédiger une charte d'usage.<br>Comparer deux outils selon des critères fixés.<br>Animer une séance de 30 min pour ses collègues.</td><td>Fin du parcours.</td></tr>
+    </table></div>
+  </section>
+
+  <section id="delegations">
+    <h2>Les délégations</h2>
+    <p class="lead">Une fois le socle en place, chaque délégation a son module. Les premières sessions te servent à recueillir leurs cas concrets.</p>
+    <div class="waves">
+      <div class="wave w2a">
+        <h3>Vague 2a</h3><p class="muted">Les quatre premières</p>
+        <ul><li>Finances et budget, dont la veille subventions</li><li>Urbanisme et aménagement</li><li>Culture, patrimoine, tourisme</li><li>Social, solidarités, seniors</li></ul>
+      </div>
+      <div class="wave w2b">
+        <h3>Vague 2b</h3><p class="muted">Dans un second temps</p>
+        <ul><li>Transition écologique, énergie, mobilités</li><li>Vie locale, communication, citoyenneté</li><li>RH, juridique, marchés publics</li></ul>
+      </div>
+      <div class="wave w3">
+        <h3>Plus tard</h3><p class="muted">Quand l'offre tourne</p>
+        <ul><li>Enfance, jeunesse, éducation, sport</li><li>Toutes les autres délégations</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="metiers">
+    <h2>Les 4 premiers modules métier</h2>
+    <p class="lead">Chaque module N2 a été esquissé par un expert du domaine. Ce sont des bases à valider avec de vrais élus avant de les figer.</p>
+    <div class="grid">
+      <div class="box mod"><h3>Finances et budget</h3>
+        <ul><li>Veille subventions et appels à projets</li><li>Résumer un règlement ou un budget en langage simple</li><li>Préparer le débat d'orientation budgétaire</li><li>Dix questions à poser avant un vote</li></ul>
+        <p class="redline"><b>Ligne rouge :</b> jamais de données nominatives (agents, aides, contribuables), ni de dossier de marché en cours.</p>
+        <p class="muted" style="margin-top:10px"><b>Exercice 50 min :</b> résumer un appel à projets fictif, poser 3 questions pour le débat, puis vérifier 3 affirmations sur une source officielle.</p>
+        <p class="muted" style="margin-top:6px"><b>Piège :</b> chiffres, taux et dotations inventés ou périmés.</p></div>
+      <div class="box mod"><h3>Urbanisme et aménagement</h3>
+        <ul><li>Lire un article de règlement du PLU</li><li>Synthétiser une enquête publique en 5 thèmes</li><li>Préparer une réunion de concertation</li><li>Répondre à un riverain mécontent sans engager la commune</li></ul>
+        <p class="redline"><b>Ligne rouge :</b> aucun nom, adresse ou parcelle de dossier de permis. Un courrier de l'IA n'a aucune valeur juridique.</p>
+        <p class="muted" style="margin-top:10px"><b>Exercice 50 min :</b> expliquer un extrait de règlement, répondre au riverain, regrouper 10 observations, repérer les inventions.</p>
+        <p class="muted" style="margin-top:6px"><b>Piège :</b> l'IA invente des articles et ignore le PLU local.</p></div>
+      <div class="box mod"><h3>Culture, patrimoine, tourisme</h3>
+        <ul><li>Programmation d'une saison culturelle</li><li>Communiqué et réseaux pour un événement</li><li>Dossier de subvention</li><li>Panneau de médiation en 80 mots</li></ul>
+        <p class="redline"><b>Ligne rouge :</b> droits d'auteur, images générées jamais présentées comme documentaires, fichiers d'adhérents.</p>
+        <p class="muted" style="margin-top:10px"><b>Moment fort :</b> « Vrai ou inventé ? » L'IA écrit la légende d'un monument fictif. Presque tout sonne juste, tout est faux.</p>
+        <p class="muted" style="margin-top:6px"><b>Piège :</b> dates, anecdotes et noms crédibles mais inventés.</p></div>
+      <div class="box mod"><h3>Social, solidarités, seniors</h3>
+        <ul><li>Courrier en français facile à lire (FALC)</li><li>Atelier numérique pour seniors</li><li>Trame d'un plan canicule à valider avec le CCAS</li><li>Compte rendu de réunion</li></ul>
+        <p class="redline"><b>Ligne rouge :</b> santé, handicap, situation financière ou familiale, listes de personnes fragiles. « Si je ne l'afficherais pas en salle du conseil, je ne le tape pas. »</p>
+        <p class="muted" style="margin-top:10px"><b>Exercice 50 min :</b> transformer un courrier jargonneux en version FALC, malvoyants, puis SMS.</p>
+        <p class="muted" style="margin-top:6px"><b>Alimente le module risques :</b> voix clonée du « petit-fils », faux agent de la mairie.</p></div>
+    </div>
+  </section>
+
+  <section id="journee">
+    <h2>La journée de 7 h, séquence par séquence</h2>
+    <p class="lead">Le déroulé détaillé. Les heures sont un cumul depuis le début de la journée. À toi de les caler sur l'horaire de la mairie.</p>
+    <ol class="tl">
+      <li class="step k k-accroche"><div class="when">0h00<small>25 min</small></div><div class="card"><h3>Accroche <span class="chip live">Sur téléphone</span></h3><p>Les mots de la salle, un baromètre « peur / curiosité ». Question clé : quelle tâche de votre mandat vous prend le plus de temps ? Les réponses servent à bâtir les modules par délégation.</p></div></li>
+      <li class="step k k-comprendre"><div class="when">0h25<small>50 min</small></div><div class="card"><h3>Comprendre l'IA sans jargon</h3><p>Ce qu'elle fait, ce qu'elle ne fait pas. Des images, aucun terme technique sans explication.</p></div></li>
+      <li class="step k k-demo"><div class="when">1h15<small>60 min</small></div><div class="card"><h3>Démo « Rédiger » <span class="chip live">Démo live</span> <span class="chip">Binôme</span></h3><p>Un discours, des vœux, un communiqué, la réponse à un administré. Tu montres en direct, puis chacun essaie sur son téléphone à deux.</p></div></li>
+      <li class="step k k-pause"><div class="when">2h15<small>15 min</small></div><div class="card"><h3>Pause</h3></div></li>
+      <li class="step k k-conseil"><div class="when">2h30<small>60 min</small></div><div class="card"><h3>Préparer un conseil, comprendre un dossier <span class="chip live">Démo live</span></h3><p>Résumer un document, préparer un ordre du jour, se faire expliquer un sujet technique en 10 minutes.</p></div></li>
+      <li><div class="lunch">Déjeuner</div></li>
+      <li class="step k k-erreurs"><div class="when">3h30<small>45 min</small></div><div class="card"><h3>Où l'IA se trompe, et 3 règles d'or</h3><p>Les erreurs sûres d'elles. Trois règles simples sur les données : ce qu'on ne colle jamais dans un outil d'IA.</p></div></li>
+      <li class="step k k-risques"><div class="when">4h15<small>50 min</small></div><div class="card"><h3>Arnaques, deepfakes, hameçonnage <span class="chip">Quiz « Humain ou IA ? »</span></h3><p>Les pièges qui visent les élus, avec des exemples réels. Un module complet, très concret.</p></div></li>
+      <li class="step k k-pause"><div class="when">5h05<small>15 min</small></div><div class="card"><h3>Pause</h3></div></li>
+      <li class="step k k-atelier"><div class="when">5h20<small>50 min</small></div><div class="card"><h3>Atelier « ma délégation » <span class="chip">Binôme</span></h3><p>Chacun travaille un cas réel de son mandat : par exemple la veille subventions pour les finances.</p></div></li>
+      <li class="step k k-cloture"><div class="when">6h10<small>50 min</small></div><div class="card"><h3>Récap, miroir, quiz, avis <span class="chip live">Sur téléphone</span></h3><p>On reprend la question du début pour mesurer ce qui a changé. Mise en action pour la semaine, quiz final, avis. La dernière question reste affichée à la sortie.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="contenu">
+    <h2>Contenu prêt à l'emploi pour le socle</h2>
+    <p class="lead">Tous les exemples sont fictifs. Adapte-les au terrain avant de projeter.</p>
+
+    <h3 class="sub">La démo « Rédiger » en 6 gestes</h3>
+    <div class="grid">
+      <div class="box"><b>1. Le mauvais prompt</b><p class="muted">« Écris les vœux du maire. » Résultat plat. « L'IA ne lit pas dans les pensées. »</p></div>
+      <div class="box"><b>2. On lui donne un rôle</b><p class="muted">« Tu es chargé de communication d'une mairie. »</p></div>
+      <div class="box"><b>3. Le contexte</b><p class="muted">Commune de 3 000 habitants, valeurs : proximité, solidarité.</p></div>
+      <div class="box"><b>4. La tâche et le format</b><p class="muted">150 mots, 3 paragraphes, une ouverture chaleureuse.</p></div>
+      <div class="box"><b>5. Le ton, puis on discute</b><p class="muted">« Sobre, humain. » Puis : « Plus court. » Comme avec un collaborateur.</p></div>
+      <div class="box"><b>6. La relecture</b><p class="muted">Tu surlignes noms, dates, chiffres à vérifier. <b>« L'IA propose, vous signez. »</b></p></div>
+    </div>
+    <p class="fmt-note">Trois cas à jouer : les vœux, un communiqué à partir de 3 faits donnés par la salle, la réponse à un administré mécontent.</p>
+
+    <h3 class="sub">Les 3 règles d'or sur les données</h3>
+    <div class="grid">
+      <div class="box rule"><b class="n">1</b><p>Je ne colle jamais le nom, l'adresse ou la situation d'un habitant dans une IA gratuite.</p></div>
+      <div class="box rule"><b class="n">2</b><p>J'anonymise d'abord (« Monsieur X », « la rue Y »), puis je demande.</p></div>
+      <div class="box rule"><b class="n">3</b><p>Ce qui est confidentiel ou pas encore public reste en dehors de l'IA.</p></div>
+    </div>
+
+    <h3 class="sub">Un gabarit de prompt, 8 modèles</h3>
+    <p class="muted" style="margin-bottom:12px">Gabarit : <b>Rôle · Contexte · Tâche · Format · Ton</b></p>
+    <div class="grid">
+      <div class="prompt"><b>Vœux</b><br>Tu es chargé de communication d'une mairie. Contexte : [commune, année]. Rédige des vœux de 150 mots, 3 paragraphes, ton chaleureux et sobre.</div>
+      <div class="prompt"><b>Communiqué</b><br>Tu es attaché de presse. Voici les faits : [liste]. N'ajoute aucune information. Communiqué de 10 lignes, ton neutre.</div>
+      <div class="prompt"><b>Réponse à un administré</b><br>Tu es secrétaire de mairie. Courrier : [texte sans nom]. Réponds poliment, reconnais la gêne, ne promets rien de précis. 12 lignes.</div>
+      <div class="prompt"><b>Discours d'inauguration</b><br>Tu es rédacteur de discours. Contexte : [lieu, objet]. 3 minutes à l'oral, phrases courtes, une touche d'humour discret.</div>
+      <div class="prompt"><b>Résumer un dossier</b><br>Résume ce texte en 10 lignes, puis liste 3 points de vigilance et 3 questions à poser.</div>
+      <div class="prompt"><b>Ordre du jour</b><br>Voici les sujets du conseil : [liste]. Propose un ordre du jour avec la durée de chaque point, en tableau.</div>
+      <div class="prompt"><b>Expliquer un sujet technique</b><br>Explique-moi [sujet] comme à un élu non spécialiste, en 10 lignes, avec un exemple et un lexique de 5 mots.</div>
+      <div class="prompt"><b>Réunion publique</b><br>Anticipe les 8 questions difficiles d'habitants sur [projet] et propose une réponse courte et honnête à chacune.</div>
+    </div>
+
+    <h3 class="sub">« Humain ou IA ? » : 6 éléments à préparer</h3>
+    <div class="chips">
+      <span class="chip">Extrait de vœux</span><span class="chip">Photo de place de village générée</span><span class="chip">Réponse à un administré</span><span class="chip">Photo de réunion réelle</span><span class="chip">Voix de maire clonée</span><span class="chip">Article de presse résumé</span>
+    </div>
+    <p class="fmt-note">Vote par cartons vert et rouge, puis révélation. Tu comptes les erreurs de la salle. Conclusion : « Même vous, vous vous êtes trompés. C'est pour ça qu'on vérifie. »</p>
+
+    <h3 class="sub">Quiz final : 8 questions</h3>
+    <div class="tbl"><table>
+      <tr><th>Question</th><th>Bonne réponse</th></tr>
+      <tr><td>L'IA générative sert surtout à…</td><td>Produire du texte à partir de consignes</td></tr>
+      <tr><td>Un prompt, c'est…</td><td>La consigne donnée à l'IA</td></tr>
+      <tr><td>L'IA peut-elle se tromper ?</td><td>Oui, et avec aplomb</td></tr>
+      <tr><td>Avant de publier un texte de l'IA…</td><td>Je relis et je vérifie</td></tr>
+      <tr><td>Puis-je coller un courrier nominatif d'habitant ?</td><td>Non, je retire les noms et données personnelles</td></tr>
+      <tr><td>Un message avec la voix du maire demande un virement urgent</td><td>Je raccroche et je rappelle sur un numéro connu</td></tr>
+      <tr><td>Une photo spectaculaire circule</td><td>Je cherche la source avant de partager</td></tr>
+      <tr><td>Pour de meilleures réponses…</td><td>Je donne rôle, contexte, format et ton</td></tr>
+    </table></div>
+
+    <h3 class="sub">Accroche et ouverture</h3>
+    <div class="grid">
+      <div class="box"><b>Au début</b><p class="muted">« Quand je pense à l'IA, je pense à… » (5 mots libres). Puis : <b>« Quelle tâche de votre mandat vous prend le plus de temps ? »</b></p></div>
+      <div class="box"><b>À la fin</b><p class="muted"><b>« Quelle tâche de votre mandat allez-vous confier à l'IA dès cette semaine ? »</b> La question reste affichée à la sortie.</p></div>
+    </div>
+  </section>
+
+  <section id="terrain">
+    <h2>Ce que dit le terrain</h2>
+    <p class="lead">L'expert du métier d'élu a vérifié que le plan colle à la vie réelle d'une mairie.</p>
+    <div class="tbl"><table>
+      <tr><th>Ce que dit l'élu</th><th>Ta réponse courte</th></tr>
+      <tr><td>« On va nous remplacer. »</td><td>L'IA rédige, vous décidez et vous signez. Elle ne connaît ni votre commune ni vos administrés.</td></tr>
+      <tr><td>« C'est interdit. »</td><td>Non, mais il y a des règles de prudence. D'où les 3 règles d'or.</td></tr>
+      <tr><td>« On va se faire pirater. »</td><td>C'est justement le rôle du module sur les arnaques.</td></tr>
+      <tr><td>« Je suis trop vieux. »</td><td>Vous savez envoyer un SMS, vous savez demander à l'IA. Démo d'abord, essai à deux.</td></tr>
+      <tr><td>« Les agents vont mal le prendre. »</td><td>C'est un outil pour eux aussi. À en parler avec le DGS.</td></tr>
+      <tr><td>« Ça invente des choses. »</td><td>C'est vrai, d'où le module « où l'IA se trompe ». On relit toujours.</td></tr>
+      <tr><td>« Que dira la presse ou l'opposition ? »</td><td>Un usage assumé et relu, jamais présenté comme pensé par la machine.</td></tr>
+    </table></div>
+
+    <h3 class="sub">Les 10 usages les plus utiles, du plus facile au plus exigeant</h3>
+    <div class="chips">
+      <span class="chip">Courriers et réponses aux administrés</span><span class="chip">Discours, vœux, mots d'accueil</span><span class="chip">Résumer un dossier avant le conseil</span><span class="chip">Communiqués et bulletin municipal</span><span class="chip">Comprendre un sujet technique</span><span class="chip">Préparer ses questions de commission</span><span class="chip">Compte rendu de réunion</span><span class="chip">Veille subventions</span><span class="chip">Réponses types aux courriers récurrents</span><span class="chip">Documents en français facile à lire</span>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+      <div class="box"><h3>À éviter de dire</h3><ul><li>« Conforme RGPD, sans risque »</li><li>Que l'IA rédige les délibérations ou les arrêtés</li><li>« Économies de postes »</li><li>Que les subventions se trouvent toutes seules</li><li>Du jargon anglais (prompt, LLM) sans l'expliquer</li></ul></div>
+      <div class="box"><h3>Pour convaincre une mairie</h3><ul><li>Parle au maire et au DGS ou à la secrétaire de mairie</li><li>Montre une démo de 20 min</li><li>Insiste : gain de temps, protection contre les arnaques, outils gratuits</li><li>Propose une session intercommunale pour remplir la salle</li><li>Un 2 h à une association d'élus, puis le 4 h ou le 7 h</li></ul></div>
+      <div class="box"><h3>Contraintes réelles</h3><ul><li>Les conseillers sont bénévoles : peu de temps</li><li>Évite les horaires de conseil, de commission et de permanence</li><li>Prévois des arrivées tardives et des départs anticipés</li><li>Le samedi matin est souvent pris par mariages et permanences</li></ul></div>
+    </div>
+    <p class="src">Mots à utiliser dans les exemples : conseil municipal, ordre du jour, délibération, commission, administrés, DGS, vœux, bulletin municipal, riverain mécontent. Évite les situations de métropole pour une commune de 800 habitants.</p>
+  </section>
+
+  <section id="cadre">
+    <h2>Financement et cadre de formation</h2>
+    <p class="lead">L'expert a vérifié sur le web. Les pastilles disent le niveau de confiance. Ce point conditionne la facturation : demande-le à ton organisme avant la première session.</p>
+    <div class="tbl"><table>
+      <tr><th>Fait</th><th>Confiance</th></tr>
+      <tr><td>Le droit à la formation des élus est distinct du compte personnel de formation. Il est financé par 1 % des indemnités, géré par la Caisse des dépôts, et se demande via « Mon Compte Élu ».</td><td><span class="conf ok">Certain</span></td></tr>
+      <tr><td>Seuls les organismes <b>agréés</b> peuvent être financés. Agrément de 2 ans, puis renouvelé par périodes de 4 ans.</td><td><span class="conf ok">Certain</span></td></tr>
+      <tr><td>Le compte personnel de formation ne s'applique pas à un élu en tant qu'élu.</td><td><span class="conf prob">Probable</span></td></tr>
+      <tr><td>Un arrêté de septembre 2026 relèverait le droit annuel à 600 € à partir du 1er décembre 2026.</td><td><span class="conf prob">Probable, à vérifier</span></td></tr>
+      <tr><td>La commune peut aussi payer sur son budget de formation des élus.</td><td><span class="conf prob">Probable</span></td></tr>
+      <tr><td>Aucune durée minimale trouvée : un 2 h serait a priori finançable.</td><td><span class="conf chk">À vérifier</span></td></tr>
+    </table></div>
+
+    <h3 class="sub">En direct ou via l'organisme ?</h3>
+    <div class="grid">
+      <div class="box"><h3>En direct avec la mairie</h3><ul><li>La commune paie sur son budget, pas de financement par le droit des élus</li><li>Tu factures comme prestataire. TVA : à vérifier selon ton statut</li><li>Sous le seuil de dispense de marché, un devis suffit (à revérifier)</li><li>Une convention de formation est attendue</li></ul></div>
+      <div class="box"><h3>Via l'organisme agréé</h3><ul><li>Financement possible par le droit des élus</li><li>L'agrément et la certification qualité sont les siens</li><li>Il prend une marge et te facture en sous-traitance</li><li>C'est lui qui gère émargement, évaluations, attestations</li></ul></div>
+    </div>
+
+    <h3 class="sub">À demander à l'organisme</h3>
+    <div class="grid">
+      <div class="box"><ul><li>Son agrément est-il valide et couvre-t-il l'IA ?</li><li>Quel taux horaire est pris en charge ?</li><li>Un 2 h ou un 4 h est-il finançable ?</li></ul></div>
+      <div class="box"><ul><li>Quel contrat de sous-traitance, quel délai de paiement ?</li><li>Qui est propriétaire des supports ? Peux-tu les réutiliser ?</li><li>Quel gabarit de fiche programme et quel délai de validation ?</li></ul></div>
+    </div>
+
+    <h3 class="sub">Fiche programme : les rubriques obligatoires</h3>
+    <div class="chips">
+      <span class="chip">Public</span><span class="chip">Prérequis</span><span class="chip">Objectifs</span><span class="chip">Durée</span><span class="chip">Modalités et délais d'accès</span><span class="chip">Tarifs</span><span class="chip">Méthodes</span><span class="chip">Évaluation</span><span class="chip">Contacts</span><span class="chip">Accessibilité handicap</span>
+    </div>
+    <p class="src">Sources consultées par l'expert : maire-info.com, collectivites-locales.gouv.fr, acteurspublics.fr, banquedesterritoires.fr, guide de lecture Qualiopi. Je n'ai pas relu moi-même l'arrêté ni les textes.</p>
+  </section>
+
+  <section id="projet">
+    <h2>Planning sur 4 semaines</h2>
+    <p class="lead">Première session visée : samedi 2 ou 3 janvier 2027. Le périmètre est limité au 2 h.</p>
+    <div class="tbl"><table>
+      <tr><th>Semaine</th><th>Jalons</th></tr>
+      <tr><td><b>1 · 1 au 7 déc.</b></td><td>Messages envoyés. 3 décisions tranchées. Fiche programme v0. <code>elus-socle</code> dupliqué. Déroulé du 2 h minute par minute.</td></tr>
+      <tr><td><b>2 · 8 au 14 déc.</b></td><td>Date du samedi verrouillée. Support du 2 h complet. Mise en ligne. Question « tâche la plus chronophage » ajoutée.</td></tr>
+      <tr><td><b>3 · 15 au 21 déc.</b></td><td>PDF récap et page de ressources. Test sur 2 ou 3 téléphones. Première répétition chronométrée, seul.</td></tr>
+      <tr><td><b>4 · 22 au 31 déc.</b></td><td>Répétition devant un proche senior. Kit papier et plan B. Logistique confirmée à J-3. <b>Aucun nouveau contenu après le 28.</b></td></tr>
+    </table></div>
+
+    <h3 class="sub">Les 8 risques</h3>
+    <div class="tbl"><table>
+      <tr><th>Risque</th><th>Probabilité</th><th>Parade</th></tr>
+      <tr><td>Pas de réponse avant les fêtes</td><td>Haute</td><td>Relance à J+3, deux dates en janvier</td></tr>
+      <tr><td>Cadre administratif flou</td><td>Haute</td><td>Premier 2 h en direct, organisme pour la suite</td></tr>
+      <tr><td>Support pas prêt</td><td>Moyenne</td><td>Périmètre limité au 2 h, contenu gelé le 28/12</td></tr>
+      <tr><td>Wi-Fi défaillant</td><td>Moyenne</td><td>Partage de connexion, captures et vidéos de secours</td></tr>
+      <tr><td>Seniors perdus sur téléphone</td><td>Moyenne</td><td>Binômes, démo avant essai, un geste par séquence</td></tr>
+      <tr><td>QR ou quiz non testés</td><td>Moyenne</td><td>Test en semaine 3, repli papier</td></tr>
+      <tr><td>Fatigue, tu es seul pendant les fêtes</td><td>Moyenne</td><td>Aucun nouveau chantier (N2, éditeur)</td></tr>
+      <tr><td>Démo IA qui rate</td><td>Moyenne</td><td>Prompts testés la veille, chiffres vérifiés</td></tr>
+    </table></div>
+
+    <div class="grid" style="margin-top:20px">
+      <div class="box"><h3>Claude peut faire seul</h3><ul><li>Dupliquer et adapter le contenu en <code>elus-socle</code></li><li>Storyboard minute par minute</li><li>Fiche programme</li><li>PDF récap, glossaire, page de ressources</li><li>Brouillons de mails et checklists</li></ul></div>
+      <div class="box"><h3>Toi seul</h3><ul><li>Envoyer les messages, négocier la date</li><li>Appeler l'organisme</li><li>Valider le fond, le ton, les anecdotes</li><li>Tester sur de vrais téléphones</li><li>Répéter à voix haute, chronométré, deux fois</li></ul></div>
+    </div>
+  </section>
+
+  <section id="jourj">
+    <h2>Le jour J</h2>
+    <div class="grid">
+      <div class="box"><h3>Matériel en présentiel</h3><ul><li>Portable chargé, chargeur, rallonge</li><li>Adaptateurs HDMI et USB-C, câble de rechange</li><li>Télécommande de présentation</li><li>Partage de connexion du téléphone en secours</li><li>Projecteur testé la veille</li></ul></div>
+      <div class="box"><h3>Plan B sans internet</h3><ul><li>Site lancé en local</li><li>Captures et vidéos des démos déjà enregistrées</li><li>Mode salle : main levée, saisie à la main</li><li>Code à 6 caractères écrit en grand si le QR ne marche pas</li></ul></div>
+      <div class="box"><h3>Comptes et écran</h3><ul><li>Comptes des outils d'IA créés d'avance, connexion testée le matin</li><li>Profil de navigateur propre, notifications coupées</li><li>Aucune vraie donnée d'administré à l'écran</li></ul></div>
+      <div class="box"><h3>En distanciel</h3><ul><li>L'outil de visio du client, un autre en secours</li><li>Partage d'une seule fenêtre, avec le son</li><li>Prompt du jour affiché en grand et collé dans le chat</li><li>Pause toutes les 45 min, un numéro pour dépanner</li><li>Test de connexion de 15 min la veille</li></ul></div>
+      <div class="box"><h3>Ordre des outils en démo</h3><ul><li>ChatGPT d'abord, le plus connu</li><li>Claude ensuite, bon rédacteur</li><li>Gemini enfin</li><li>Même prompt sur les trois : ils divergent, ils se trompent</li></ul><p class="src">Limites des versions gratuites et offres : à revérifier la veille.</p></div>
+      <div class="box"><h3>Pour les seniors</h3><ul><li>Police agrandie et luminosité haute sur les téléphones</li><li>Un seul outil, un seul QR par séquence</li><li>Slides sans animation, 24 pt minimum</li><li>Une fiche A4 par séquence, avec 3 prompts à copier</li></ul></div>
+    </div>
+
+    <h3 class="sub">5 jeux adaptés</h3>
+    <div class="chips">
+      <span class="chip">Vrai ou faux IA (cartons vert et rouge)</span><span class="chip">Le prompt à trous</span><span class="chip">Concours du meilleur discours</span><span class="chip">Chasse à l'erreur au stylo</span><span class="chip">Le maire, l'IA et l'arnaqueur (jeu de rôle)</span>
+    </div>
+  </section>
+
+  <section id="qualite">
+    <h2>Contrôle qualité</h2>
+    <div class="grid">
+      <div class="box"><h3>10 questions avant de livrer une formation</h3><ul>
+        <li>L'objectif commence-t-il par un verbe évaluable ?</li>
+        <li>Un débutant réussit-il chaque exercice avec son seul téléphone ?</li>
+        <li>Une idée et un geste par séquence ?</li>
+        <li>La démo précède-t-elle toujours l'essai ?</li>
+        <li>Le jargon est-il absent ou expliqué ?</li>
+        <li>Un cas réel d'élu est-il utilisé ?</li>
+        <li>Y a-t-il une version avancée pour les habitués ?</li>
+        <li>Le temps de création de compte est-il prévu ?</li>
+        <li>L'évaluation début et fin est-elle comparable ?</li>
+        <li>Un support permet-il de refaire seul après la séance ?</li></ul></div>
+      <div class="box"><h3>Charte de cohérence en 8 règles</h3><ul>
+        <li>Titre court, sans jargon, slug avec préfixe de famille</li>
+        <li>Vouvoiement, ton rassurant et concret</li>
+        <li>Chaque durée est complète, somme des modules à 5 min près</li>
+        <li>Niveaux techniques : decouverte, intermediaire, expert</li>
+        <li>Gabarit : accroche, corps, récap, miroir, action, quiz, avis, ouverture</li>
+        <li>Notes de l'orateur sur chaque slide, avec minutage et plan B</li>
+        <li>Quiz de 10 questions, dont 5 identiques début et fin</li>
+        <li>Chiffres sourcés et datés, contenu en français</li></ul></div>
+    </div>
+    <p class="src">Incohérences à corriger dans les docs : la clé de public <code>elus</code> n'existe pas encore, la durée de référence du « 4 h » n'est écrite nulle part, la V2 actuelle dure environ 2h27 (pas 3h09), et deux formations sont marquées « pilote ». Les formations « bientôt » (stratégie, responsable, embarquer son équipe) alimenteront le N3.</p>
+  </section>
+
+  <section id="recommandations">
+    <h2>Mes recommandations</h2>
+    <p class="lead">Les choix que je te propose, à valider ou à changer.</p>
+    <div class="recos">
+      <div class="reco"><span class="tagline">Public senior</span><h3>Démo d'abord, essai ensuite</h3><p>Tu montres une fois en direct, puis chacun essaie en binôme. Personne n'est seul devant l'écran.</p></div>
+      <div class="reco"><span class="tagline">Public senior</span><h3>Une idée par slide, gros texte</h3><p>Peu d'animations, fort contraste, zéro jargon. Un glossaire d'une page dans le PDF de fin.</p></div>
+      <div class="reco"><span class="tagline">Vente</span><h3>Le 2 h comme porte d'entrée</h3><p>Facile à accepter un samedi matin. Il mène ensuite au 4 h, au 7 h puis aux modules par délégation.</p></div>
+      <div class="reco"><span class="tagline">Contenu</span><h3>Recueillir les besoins en séance</h3><p>La question de l'accroche, posée sur téléphone, alimente les modules par délégation sans enquête à part.</p></div>
+      <div class="reco"><span class="tagline">Cadre</span><h3>Trois règles d'or, pas de cours de droit</h3><p>Ce qu'on ne colle jamais dans un outil, qui reste responsable, comment vérifier. Un module juridique reste possible au N3.</p></div>
+      <div class="reco"><span class="tagline">Livrables</span><h3>PDF récap et page de ressources</h3><p>Un document de fin avec les bonnes astuces et les prompts qui marchent, et une page accessible par QR code.</p></div>
+      <div class="reco"><span class="tagline">Outils</span><h3>ChatGPT, Claude, Gemini en démo</h3><p>Des outils gratuits, montrés sur ta machine. Reste neutre : la mairie peut avoir son propre outil.</p></div>
+      <div class="reco"><span class="tagline">Évaluation</span><h3>Quiz début et fin, avis à chaud</h3><p>Utile si tu passes par un organisme agréé : tu mesures la progression avec les outils que tu as déjà.</p></div>
+    </div>
+  </section>
+
+  <section id="decider">
+    <h2>À décider</h2>
+    <p class="lead">Coche ce qui est réglé.</p>
+    <div class="todo">
+      <label><input type="checkbox" id="d1"><div><b>Première session : en direct ou via l'organisme ?</b><span>En direct, la commune paie sur son budget. Via l'organisme, le droit des élus peut financer. Les deux changent la facturation.</span></div></label>
+      <label><input type="checkbox" id="d2"><div><b>Valider le 2 h comme première offre</b><span>Les experts le recommandent. Le 4 h et le 7 h viennent ensuite.</span></div></label>
+      <label><input type="checkbox" id="d3"><div><b>Un samedi cible et une date de repli</b><span>Janvier, après les fêtes si les messages restent sans réponse.</span></div></label>
+      <label><input type="checkbox" id="d4"><div><b>Offre gratuite pour rôder, ou payante ?</b><span>Un premier 2 h gratuit, c'est un témoignage et un test réel.</span></div></label>
+      <label><input type="checkbox" id="d5"><div><b>Un relecteur senior pour la répétition générale</b><span>Un proche qui n'est pas à l'aise avec le numérique.</span></div></label>
+      <label><input type="checkbox" id="d6"><div><b>Valider les noms : elus-socle, elus-finances…</b><span>Et la clé de public : <code>elus</code> seul, ou <code>elus</code> + <code>seniors</code> pour l'adaptation.</span></div></label>
+      <label><input type="checkbox" id="d7"><div><b>Les agents : hors périmètre ou plus tard ?</b><span>Et une rangée « Collectivités » dans le catalogue public, ou un accès réservé ?</span></div></label>
+      <label><input type="checkbox" id="d8"><div><b>Les messages à Jenanot et à Stéphane sont-ils partis ?</b><span>Quel format ont-ils choisi ?</span></div></label>
+    </div>
+  </section>
+
+  <section id="suite">
+    <h2>La suite</h2>
+    <div class="levels" style="align-items:stretch">
+      <div class="level" style="min-height:0"><h3>Fiche programme</h3><p class="muted">Objectifs, prérequis, durée, méthodes et évaluation, pour l'organisme.</p></div>
+      <div class="level" style="min-height:0"><h3>Storyboard du 2 h</h3><p class="muted">Minute par minute, car c'est le format que tu proposeras en premier.</p></div>
+      <div class="level" style="min-height:0"><h3>Formation « elus-socle »</h3><p class="muted">Copie adaptée de la V2 actuelle, sans toucher à l'original.</p></div>
+    </div>
+  </section>
+
+  <p class="footer">Document de travail · version 2 du 01/12/2026, après relecture par 12 experts · plan complet dans docs/COLLECTIVITES.md</p>
+</div>
+</main>
+
+<script>
+(function () {
+  var KEY = "programme-elus-v2";
+  var doc = document.getElementById("doc");
+  var editBtn = document.getElementById("editBtn");
+  var resetBtn = document.getElementById("resetBtn");
+  var statusEl = document.getElementById("status");
+  var original = doc.innerHTML;
+  var timer = null;
+
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); return true; } catch (e) { return false; } }
+  function clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
+
+  function say(t) { statusEl.textContent = t; }
+
+  function cleanHtml() {
+    var c = doc.cloneNode(true);
+    c.removeAttribute("contenteditable");
+    return c.innerHTML;
+  }
+
+  function syncChecks() {
+    // checkbox state is a property, so write it to the attribute before saving
+    doc.querySelectorAll('input[type="checkbox"]').forEach(function (i) {
+      if (i.checked) i.setAttribute("checked", ""); else i.removeAttribute("checked");
+    });
+  }
+
+  function save() {
+    syncChecks();
+    var ok = set(cleanHtml());
+    say(ok ? "Enregistré" : "Enregistrement impossible sur cet appareil");
+  }
+  function scheduleSave() { clearTimeout(timer); timer = setTimeout(save, 400); }
+
+  var saved = get();
+  if (saved) { doc.innerHTML = saved; say("Tes modifications sont chargées"); }
+
+  doc.addEventListener("input", scheduleSave);
+  doc.addEventListener("change", scheduleSave);
+
+  editBtn.addEventListener("click", function () {
+    var on = doc.getAttribute("contenteditable") !== "true";
+    if (on) { doc.setAttribute("contenteditable", "true"); } else { doc.removeAttribute("contenteditable"); save(); }
+    document.documentElement.classList.toggle("editing", on);
+    document.body.classList.toggle("editing", on);
+    editBtn.classList.toggle("on", on);
+    editBtn.setAttribute("aria-pressed", String(on));
+    editBtn.textContent = on ? "Terminer" : "Modifier le texte";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (resetBtn.dataset.armed === "1") {
+      clear(); doc.innerHTML = original; resetBtn.dataset.armed = ""; resetBtn.textContent = "Remettre à zéro";
+      doc.removeAttribute("contenteditable"); editBtn.classList.remove("on"); editBtn.textContent = "Modifier le texte";
+      document.body.classList.remove("editing"); say("Version d'origine rétablie");
+    } else {
+      resetBtn.dataset.armed = "1"; resetBtn.textContent = "Confirmer : tout effacer ?";
+      setTimeout(function () { resetBtn.dataset.armed = ""; resetBtn.textContent = "Remettre à zéro"; }, 4000);
+    }
+  });
+})();
+</script>

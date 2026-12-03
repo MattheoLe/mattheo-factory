@@ -1,0 +1,259 @@
+{
+  "title": "L'IA au quotidien, pas à pas",
+  "intro": "Douze situations de la vie de tous les jours où une IA générative peut vous aider. Pour chacune : les étapes, la demande à copier, l'outil gratuit, et surtout ce qu'il faut vérifier.",
+  "updated": "novembre 2026",
+  "reflexes": [
+    { "title": "Masquer", "text": "Avant d'envoyer un document ou une photo : cachez nom, adresse, numéro de sécurité sociale, numéro de compte, visages." },
+    { "title": "Vérifier", "text": "Ce qui compte (un montant, une date, un horaire, un droit) se vérifie sur le site officiel, pas dans la réponse de l'IA." },
+    { "title": "Décider", "text": "L'IA propose. C'est vous qui signez, achetez, envoyez. Elle peut se tromper avec beaucoup d'assurance." }
+  ],
+  "tools": [
+    { "name": "ChatGPT", "url": "https://chatgpt.com", "note": "OpenAI. Gratuit avec limites, publicité dans l'offre gratuite." },
+    { "name": "Gemini", "url": "https://gemini.google.com", "note": "Google. Gratuit avec limites, très bon pour les images et la caméra en direct." },
+    { "name": "Claude", "url": "https://claude.ai", "note": "Anthropic. Gratuit avec limites, à l'aise avec les longs documents." },
+    { "name": "Mistral", "url": "https://chat.mistral.ai", "note": "Assistant français de Mistral AI. Gratuit avec limites." },
+    { "name": "Copilot", "url": "https://copilot.microsoft.com", "note": "Microsoft. Gratuit, intégré à Windows et Edge." },
+    { "name": "Perplexity", "url": "https://www.perplexity.ai", "note": "Moteur de réponses qui cite ses sources." }
+  ],
+  "cases": [
+    {
+      "id": "salon",
+      "theme": "Maison",
+      "title": "Voir son salon repeint avant les travaux",
+      "situation": "Vous hésitez entre deux couleurs de mur et un nouveau canapé. Vous voulez voir le résultat avant d'acheter.",
+      "steps": [
+        "Prenez la pièce en photo, de jour, sans personne ni papier visible.",
+        "Ouvrez Gemini ou ChatGPT et ajoutez la photo.",
+        "Copiez la demande ci-dessous en l'adaptant à vos envies.",
+        "Demandez une variante : « même image, murs en terracotta ».",
+        "Comparez les versions, puis mesurez vraiment avant d'acheter."
+      ],
+      "prompt": "Voici une photo de mon salon. Garde exactement la même pièce : fenêtres, porte, sol et cadrage. Peins les murs en vert sauge mat, remplace le canapé par un canapé en lin beige et ajoute une bibliothèque en bois clair sur le mur de gauche. Rendu photo réaliste, lumière naturelle.",
+      "tools": ["Gemini", "ChatGPT"],
+      "verify": "Les proportions sont approximatives (le canapé « rentre » toujours) et les couleurs à l'écran ne sont pas les vraies. Mesurez, et demandez un échantillon de peinture.",
+      "resources": [
+        { "label": "France Rénov' : aides et conseillers pour les travaux", "url": "https://france-renov.gouv.fr" }
+      ]
+    },
+    {
+      "id": "week-end",
+      "theme": "Voyage",
+      "title": "Préparer un week-end sur mesure",
+      "situation": "Trois jours dans une ville que vous ne connaissez pas, avec un budget et des envies précises.",
+      "steps": [
+        "Notez vos contraintes : dates, qui part, budget par jour, rythme, centres d'intérêt.",
+        "Collez la demande dans un assistant qui fait des recherches sur le web (Gemini, ChatGPT, Perplexity).",
+        "Demandez les sources de chaque lieu.",
+        "Ouvrez au moins deux sources pour vérifier horaires et prix.",
+        "Réservez uniquement sur les sites officiels."
+      ],
+      "prompt": "Prépare-moi 3 jours à Lisbonne fin mars avec deux ados de 14 et 16 ans qui aiment la street food et le skate. Budget : 150 € par jour pour nous quatre, hors logement. Rythme tranquille, 2 visites par jour maximum. Pour chaque jour : matin, midi, après-midi, soir, avec le quartier, le prix approximatif et un plan B s'il pleut. Donne tes sources.",
+      "tools": ["Gemini", "ChatGPT", "Perplexity"],
+      "verify": "Horaires, jours de fermeture et prix sont souvent faux ou périmés, et des lieux peuvent être inventés. Vérifiez sur le site du lieu.",
+      "resources": [
+        { "label": "Conseils aux voyageurs (ministère des Affaires étrangères)", "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/" }
+      ]
+    },
+    {
+      "id": "sms-arnaque",
+      "theme": "Sécurité",
+      "title": "Savoir si un SMS est une arnaque",
+      "situation": "Un SMS « votre colis est bloqué, payez 1,99 € » ou un message de votre « banque » vous paraît bizarre.",
+      "steps": [
+        "Ne cliquez sur aucun lien.",
+        "Faites une capture d'écran du message.",
+        "Ajoutez la capture dans un assistant avec la demande ci-dessous.",
+        "Quelle que soit la réponse : passez par l'appli ou le site officiel du transporteur ou de la banque.",
+        "Signalez le SMS en le transférant au 33700."
+      ],
+      "prompt": "Voici une capture d'écran d'un SMS que j'ai reçu. Est-ce que ça ressemble à une arnaque ? Liste les indices un par un et dis-moi ce que je dois faire, et ne pas faire.",
+      "tools": ["ChatGPT", "Gemini", "Claude", "Mistral"],
+      "verify": "L'IA peut se tromper dans les deux sens, y compris vous rassurer à tort. La règle reste : on ne clique jamais, on passe par le site officiel.",
+      "resources": [
+        { "label": "33700 : signaler un SMS ou un appel frauduleux", "url": "https://www.33700.fr" },
+        { "label": "Cybermalveillance.gouv.fr : aide aux victimes", "url": "https://www.cybermalveillance.gouv.fr" },
+        { "label": "17Cyber : diagnostic et orientation", "url": "https://17cyber.gouv.fr" }
+      ]
+    },
+    {
+      "id": "comparer-produit",
+      "theme": "Achats",
+      "title": "Comparer un produit avant d'acheter",
+      "situation": "Trois cents modèles d'aspirateurs, des avis contradictoires, des comparatifs sponsorisés.",
+      "steps": [
+        "Décrivez votre besoin réel : logement, usage, budget.",
+        "Demandez-lui de vous poser d'abord les questions qui lui manquent.",
+        "Demandez un tableau comparatif avec sources.",
+        "Croisez avec un test indépendant et l'indice de réparabilité.",
+        "Comparez le prix réel chez plusieurs vendeurs."
+      ],
+      "prompt": "Je cherche un aspirateur balai pour un appartement de 60 m² avec parquet et un chat qui perd ses poils. Budget maximum 300 €. Avant de proposer, pose-moi les questions qui te manquent. Puis compare 3 modèles dans un tableau : autonomie, bruit, poids, prix de la batterie de rechange, réparabilité. Donne tes sources et signale les liens sponsorisés.",
+      "tools": ["ChatGPT", "Gemini", "Perplexity"],
+      "verify": "Publicités et liens affiliés, prix périmés, modèles qui n'existent plus. L'IA n'est pas un test indépendant.",
+      "resources": [
+        { "label": "Que Choisir : tests indépendants", "url": "https://www.quechoisir.org" },
+        { "label": "Longue vie aux objets (ADEME) : réparer, durabilité", "url": "https://longuevieauxobjets.ademe.fr" },
+        { "label": "SignalConso : signaler un problème avec un vendeur", "url": "https://signal.conso.gouv.fr" }
+      ]
+    },
+    {
+      "id": "fiche-de-paie",
+      "theme": "Argent",
+      "title": "Comprendre sa fiche de paie",
+      "situation": "Brut, net, net imposable, cotisations : on ne comprend pas la moitié des lignes.",
+      "steps": [
+        "Masquez nom, adresse et numéro de sécurité sociale (ou recopiez seulement les lignes).",
+        "Ajoutez la photo ou le PDF dans un assistant.",
+        "Copiez la demande ci-dessous.",
+        "Posez vos questions de suivi sur les lignes qui vous intriguent.",
+        "En cas de doute sur un montant, adressez-vous au service RH."
+      ],
+      "prompt": "Voici ma fiche de paie (informations personnelles masquées). Explique-moi en mots simples : 1) la différence entre brut, net à payer et net imposable ; 2) les 5 lignes de cotisations les plus importantes et à quoi elles servent ; 3) mes congés payés restants. Termine par 3 points à vérifier chaque mois.",
+      "tools": ["ChatGPT", "Claude", "Gemini"],
+      "verify": "Les calculs et les taux peuvent être faux. Ne contestez jamais votre paie sur la seule base de l'IA.",
+      "resources": [
+        { "label": "Code du travail numérique : vos droits", "url": "https://code.travail.gouv.fr" },
+        { "label": "Service-public.fr : le bulletin de paie", "url": "https://www.service-public.fr" }
+      ]
+    },
+    {
+      "id": "courrier",
+      "theme": "Démarches",
+      "title": "Comprendre un courrier administratif",
+      "situation": "Un courrier de la CAF, des impôts ou de votre caisse de retraite, plein de jargon, avec une date limite.",
+      "steps": [
+        "Masquez vos identifiants (numéro d'allocataire, fiscal, de sécurité sociale).",
+        "Photographiez ou copiez le texte du courrier.",
+        "Demandez un résumé et la liste des actions à faire.",
+        "Vérifiez la date limite et la démarche sur le site de l'organisme.",
+        "Faites la démarche depuis votre espace personnel officiel."
+      ],
+      "prompt": "Voici un courrier administratif que je ne comprends pas (informations personnelles masquées). Résume-le en 3 phrases simples, puis liste ce que je dois faire, avant quelle date, et les documents à préparer. Si quelque chose n'est pas clair dans le courrier, dis-le.",
+      "tools": ["ChatGPT", "Claude", "Mistral", "Copilot"],
+      "verify": "Une date ou un montant mal lu peut coûter cher. La source qui fait foi : le courrier lui-même et le site de l'organisme.",
+      "resources": [
+        { "label": "Service-public.fr", "url": "https://www.service-public.fr" },
+        { "label": "CAF", "url": "https://www.caf.fr" },
+        { "label": "Impots.gouv.fr", "url": "https://www.impots.gouv.fr" },
+        { "label": "Mes droits sociaux : simulateur d'aides", "url": "https://www.mesdroitssociaux.gouv.fr" }
+      ]
+    },
+    {
+      "id": "devis",
+      "theme": "Maison",
+      "title": "Comparer deux devis d'artisans",
+      "situation": "Deux devis pour la salle de bains, 4 000 € d'écart et des lignes incompréhensibles.",
+      "steps": [
+        "Masquez noms et adresses sur les deux devis.",
+        "Ajoutez les deux documents dans un assistant.",
+        "Demandez l'explication ligne par ligne et un tableau comparatif.",
+        "Récupérez la liste des questions à poser aux artisans.",
+        "Vérifiez les aides et l'assurance décennale de l'artisan."
+      ],
+      "prompt": "Je te donne deux devis pour la rénovation d'une salle de bains (noms masqués). 1) Explique chaque ligne en mots simples. 2) Fais un tableau comparatif poste par poste. 3) Repère ce qui est dans un devis et absent de l'autre. 4) Liste 5 questions à poser aux artisans avant de signer. Si tu donnes un avis sur le prix, dis clairement que c'est une estimation.",
+      "tools": ["ChatGPT", "Claude", "Gemini"],
+      "verify": "Les prix du marché et les aides (TVA réduite, MaPrimeRénov') sont souvent approximatifs. Ne signez pas sur la seule base de l'IA.",
+      "resources": [
+        { "label": "France Rénov' : aides et conseillers", "url": "https://france-renov.gouv.fr" },
+        { "label": "Service-public.fr : le devis de travaux", "url": "https://www.service-public.fr" }
+      ]
+    },
+    {
+      "id": "menu-etranger",
+      "theme": "Voyage",
+      "title": "Comprendre un menu en langue étrangère",
+      "situation": "Au restaurant à l'étranger, un menu illisible, et des allergies dans la famille.",
+      "steps": [
+        "Photographiez le menu.",
+        "Ajoutez la photo dans un assistant, ou utilisez Google Lens pour une traduction instantanée.",
+        "Demandez la traduction, une explication de chaque plat et les allergènes probables.",
+        "Pour une allergie : faites rédiger une carte d'allergie dans la langue locale.",
+        "Montrez cette carte au serveur et confirmez avec lui."
+      ],
+      "prompt": "Traduis ce menu en français. Pour chaque plat, explique ce que c'est en une phrase, indique s'il contient probablement du porc, des fruits de mer ou des arachides, et recommande 3 plats pour quelqu'un qui n'aime pas le piquant.",
+      "tools": ["Gemini", "ChatGPT", "Google Lens"],
+      "verify": "Pour une allergie, ne vous fiez jamais à l'IA seule : les recettes varient d'un restaurant à l'autre. Confirmez avec le serveur.",
+      "resources": [
+        { "label": "Google Lens", "url": "https://lens.google" }
+      ]
+    },
+    {
+      "id": "budget",
+      "theme": "Argent",
+      "title": "Faire son budget du mois",
+      "situation": "Vous voulez savoir où part votre argent, sans tableur compliqué.",
+      "steps": [
+        "Listez vos dépenses du mois par catégorie (sans numéro de compte ni relevé brut).",
+        "Collez la liste dans un assistant avec la demande ci-dessous.",
+        "Demandez un tableau et trois pistes d'économies.",
+        "Vérifiez les totaux vous-même : l'IA calcule parfois mal.",
+        "Comparez avec les outils officiels d'éducation financière."
+      ],
+      "prompt": "Voici mes dépenses du mois par catégorie (montants approximatifs). Fais-moi un tableau avec le total par catégorie et la part de chacune dans mon budget. Puis propose 3 pistes d'économies réalistes, sans me juger. Mon revenu mensuel net est d'environ [montant] €.",
+      "tools": ["ChatGPT", "Claude", "Gemini", "Copilot"],
+      "verify": "Ne collez jamais un relevé bancaire complet. Refaites les totaux : les erreurs de calcul existent. Aucun conseil de placement ne doit venir d'une IA.",
+      "resources": [
+        { "label": "Mes questions d'argent (Banque de France)", "url": "https://www.mesquestionsdargent.fr" },
+        { "label": "AMF : listes noires des placements frauduleux", "url": "https://www.amf-france.org" }
+      ]
+    },
+    {
+      "id": "chanson",
+      "theme": "Loisirs",
+      "title": "Créer une chanson pour un anniversaire",
+      "situation": "Les 80 ans de mamie samedi : une chanson personnalisée, paroles et musique.",
+      "steps": [
+        "Notez trois ou quatre détails sur la personne : passions, famille, souvenirs.",
+        "Ouvrez Suno (quelques crédits gratuits par jour).",
+        "Décrivez le style et les détails avec la demande ci-dessous.",
+        "Écoutez les deux versions proposées et gardez la meilleure.",
+        "Présentez-la comme une création faite avec une IA."
+      ],
+      "prompt": "Une chanson joyeuse façon guinguette, avec de l'accordéon, pour les 80 ans de Jacqueline : elle adore son jardin, ses 6 petits-enfants, le Tour de France et les mots croisés. Refrain facile à chanter tous ensemble.",
+      "tools": ["Suno"],
+      "verify": "Lisez les conditions d'utilisation (usage privé ou public). N'imitez jamais la voix d'un artiste ou d'un proche sans son accord : c'est puni par la loi.",
+      "resources": [
+        { "label": "Suno", "url": "https://suno.com" }
+      ]
+    },
+    {
+      "id": "rendez-vous-medical",
+      "theme": "Santé",
+      "title": "Préparer un rendez-vous médical",
+      "situation": "Vous voulez arriver chez le médecin avec vos questions et ne rien oublier.",
+      "steps": [
+        "Ne donnez ni nom, ni numéro de sécurité sociale, ni document médical complet.",
+        "Décrivez la situation en quelques lignes, de façon générale.",
+        "Demandez une liste de questions à poser, pas un diagnostic.",
+        "Imprimez ou notez la liste pour le rendez-vous.",
+        "La seule réponse qui compte est celle du professionnel de santé."
+      ],
+      "prompt": "J'ai rendez-vous chez mon médecin pour des douleurs au genou depuis deux mois, surtout dans les escaliers. Aide-moi à préparer ce rendez-vous : quelles informations noter avant (depuis quand, quand ça fait mal…) et quelles questions lui poser. Ne fais pas de diagnostic.",
+      "tools": ["ChatGPT", "Claude", "Gemini", "Mistral"],
+      "verify": "L'IA n'est pas médecin. En cas d'urgence, appelez le 15. Vos données de santé sont sensibles : ne les confiez pas à un assistant en ligne.",
+      "resources": [
+        { "label": "Ameli : santé et démarches", "url": "https://www.ameli.fr" },
+        { "label": "CNIL : protéger ses données", "url": "https://www.cnil.fr" }
+      ]
+    },
+    {
+      "id": "devoirs",
+      "theme": "Famille",
+      "title": "Aider aux devoirs, sans tricher",
+      "situation": "Votre enfant bloque sur un exercice, et vous ne vous souvenez plus de la méthode.",
+      "steps": [
+        "Demandez une explication, pas la réponse.",
+        "Faites expliquer la notion avec un exemple différent de l'exercice.",
+        "Demandez un exercice similaire pour s'entraîner.",
+        "Laissez l'enfant faire l'exercice lui-même.",
+        "Vérifiez avec le cours ou le manuel."
+      ],
+      "prompt": "Mon fils de 12 ans bloque sur un exercice de fractions. Ne donne pas la réponse de son exercice. Explique-lui la méthode simplement avec un autre exemple, puis propose-lui un exercice similaire et attends sa réponse avant de corriger.",
+      "tools": ["ChatGPT", "Gemini", "Claude"],
+      "verify": "Les explications peuvent différer de la méthode vue en classe, et il arrive qu'elle se trompe en maths. Le cours du professeur fait foi.",
+      "resources": [
+        { "label": "Lumni : ressources éducatives gratuites", "url": "https://www.lumni.fr" }
+      ]
+    }
+  ]
+}

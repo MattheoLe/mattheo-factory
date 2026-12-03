@@ -1,0 +1,61 @@
+{
+  "title": "Teaser — Formation IA générative",
+  "fps": 30,
+  "leadSeconds": 0.2,
+  "tailSeconds": 0.3,
+  "scenes": [
+    {
+      "id": "t1-bienvenue",
+      "layout": "title",
+      "supertitle": "BIENVENUE DANS LA FORMATION",
+      "title": ["L'IA", "générative."],
+      "lines": [{ "text": "Animée par un expert", "cue": "Donnée par" }],
+      "shots": [],
+      "tailSeconds": 1.3,
+      "text": "Bienvenue dans la formation sur l'IA générative. Donnée par un expert.",
+      "tts": "Bienvenue dans la formation sur l'I.A. générative. Donnée par un expert."
+    },
+    {
+      "id": "t2-constat",
+      "layout": "bleed",
+      "supertitle": "LE CONSTAT",
+      "shots": ["C1"],
+      "lines": [
+        { "text": "Tout le monde en parle.", "cue": "Tout le monde en parle" },
+        { "text": "Tout le monde l'a déjà utilisée.", "cue": "Tout le monde l'a" },
+        { "text": "Personne ne sait vraiment ce que c'est.", "cue": "Mais personne", "accent": true }
+      ],
+      "tailSeconds": 1.1,
+      "text": "Tout le monde en parle. Tout le monde l'a déjà utilisée. Mais personne ne sait vraiment ce que c'est.",
+      "tts": "Tout le monde en parle. Tout le monde l'a déjà utilisée. Mais personne ne sait vraiment ce que c'est."
+    },
+    {
+      "id": "t3-programme",
+      "layout": "montage",
+      "supertitle": "DANS CETTE FORMATION, VOUS ALLEZ",
+      "items": [
+        { "word": "Comprendre ce que c'est.", "cue": "comprendre ce", "shot": "A1" },
+        { "word": "Voir ce qu'on peut faire.", "cue": "Voir ce", "shot": "B2" },
+        { "word": "La tester.", "cue": "La tester", "shot": "C2" },
+        { "word": "Savoir quand l'utiliser.", "cue": "Savoir quand", "shot": "F3" },
+        { "word": "Gagner du temps.", "cue": "Gagner du temps", "shot": "C3" },
+        { "word": "Être aidé dans votre mandat.", "cue": "Et vous faire", "shot": "F1", "accent": true }
+      ],
+      "shots": [],
+      "tailSeconds": 0.7,
+      "text": "Dans cette formation, vous allez comprendre ce que c'est. Voir ce qu'on peut faire aujourd'hui. La tester. Savoir quand elle est vraiment utile. Gagner du temps. Et vous faire aider dans votre mandat.",
+      "tts": "Dans cette formation, vous allez comprendre ce que c'est. Voir ce qu'on peut faire aujourd'hui. La tester. Savoir quand elle est vraiment utile. Gagner du temps. Et vous faire aider dans votre mandat."
+    },
+    {
+      "id": "t4-fin",
+      "layout": "end",
+      "supertitle": "ON COMMENCE ?",
+      "title": ["Building", "things."],
+      "lines": [{ "text": "[contact à compléter]", "cue": "Prêt" }],
+      "shots": [],
+      "tailSeconds": 2.4,
+      "text": "La formation IA générative. Prêt à commencer ?",
+      "tts": "La formation I.A. générative. Prêt à commencer ?"
+    }
+  ]
+}

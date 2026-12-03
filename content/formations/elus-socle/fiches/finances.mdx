@@ -1,0 +1,37 @@
+---
+title: "Finances : lire un règlement de subvention"
+order: 30
+duration: 10
+tool: Assistant IA (texte)
+objective: Faire résumer un règlement d'appel à projets, puis vérifier si notre projet y entre.
+steps:
+  - Le formateur colle le règlement (fictif).
+  - Un élu dicte la consigne de résumé.
+  - On colle la fiche du projet d'école et on demande si elle est éligible.
+  - La salle repère les erreurs de dates et de montants.
+prompts:
+  - label: Le résumé
+    text: |
+      Voici le règlement d'un appel à projets (fictif, pour un exercice). Résume-le pour un élu pressé en 10 lignes maximum. Donne : qui peut candidater, ce qui est financé, le taux et le plafond, la date limite, les pièces à fournir, et les critères de sélection avec leurs points. Cite l'article où tu as trouvé chaque information. Si une information est absente ou contradictoire, dis-le clairement.
+  - label: L'éligibilité
+    text: |
+      Voici la fiche de notre projet de rénovation d'école. Compare-la au règlement ci-dessus. Fais un tableau à trois colonnes : « Condition du règlement », « Ce que dit notre fiche », « Verdict (OK, à vérifier, problème) ». Termine par la liste des pièces qu'il nous manque. Ne devine rien : si l'information manque dans la fiche, écris « non précisé ».
+observe:
+  - "Le règlement contient deux dates limites différentes : l'IA l'a-t-elle signalé ?"
+  - "Le diagnostic de l'école a 3 ans : l'IA a-t-elle relevé le problème ?"
+question: Qui doit vérifier la date limite avant d'envoyer le dossier ?
+planB: Résumé et tableau attendus imprimés sur la fiche formateur.
+video: finances.mp4
+---
+
+**Règlement fictif — Appel à projets « Écoles durables Aure-et-Vallées » (Syndicat des Vallées de l'Aure, fictif).**
+
+- Article 2 : communes de moins de 5 000 habitants du territoire. Écoles privées non éligibles.
+- Article 3 : isolation, chauffage, ventilation, accessibilité. Gain d'énergie d'au moins 30 %, justifié par un diagnostic de moins de deux ans. Mobilier et décoration non retenus.
+- Article 4 : subvention de 40 % du coût hors taxes, plafond de 100 000 € par commune. Total des aides publiques limité à 80 % du coût hors taxes.
+- Article 5 : dossier à déposer au plus tard le 15 mars 2027 à 17 h. Aucun travail avant l'accusé de réception du dossier complet.
+- Article 6 : délibération du conseil, diagnostic énergétique, devis, plan de financement signé, fiche projet, engagement de calendrier.
+- Article 7 : critères sur 100 points : gain d'énergie 40, accessibilité 20, association des parents et enseignants 15, plan de financement 15, calendrier 10.
+- Encadré « Pour retenir » (erreur volontaire) : dossier à envoyer avant le 15 avril 2027.
+
+**Fiche projet fictive — Rénovation de l'école Jean-des-Prés.** École élémentaire de 6 classes, 140 élèves, années 1970. Travaux : isolation, chaudière, ventilation, rampe et sanitaires adaptés. Coût : travaux 420 000 € HT, études 60 000 € HT, total 480 000 € HT. Gain d'énergie annoncé : 35 % (diagnostic réalisé il y a 3 ans). Concertation : une réunion avec les parents en janvier, enseignants pas encore consultés. Dépôt visé en février 2027, travaux à l'été 2027.

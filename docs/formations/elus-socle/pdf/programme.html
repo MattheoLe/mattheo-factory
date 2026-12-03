@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formation IA pour les élus locaux — Programme · Building things.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Source du PDF « programme-formation-ia-elus.pdf ».
+  Couleurs : uniquement les tokens de styles/tokens.css (ADR-007). Version claire (impression).
+  Polices : Poppins (titres) et Inter (texte), fichiers locaux dans ./fonts (licence OFL).
+  Génération : voir README en fin de fichier (commande Chrome sans tête).
+-->
+<link rel="stylesheet" href="../../../../styles/tokens.css">
+<style>
+  @font-face { font-family: "Inter"; font-weight: 400; src: url("fonts/Inter-400.ttf") format("truetype"); }
+  @font-face { font-family: "Inter"; font-weight: 500; src: url("fonts/Inter-500.ttf") format("truetype"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url("fonts/Inter-600.ttf") format("truetype"); }
+  @font-face { font-family: "Poppins"; font-weight: 600; src: url("fonts/Poppins-600.ttf") format("truetype"); }
+  @font-face { font-family: "Poppins"; font-weight: 800; src: url("fonts/Poppins-800.ttf") format("truetype"); }
+
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Inter", sans-serif; font-size: 10.5pt; line-height: 1.5;
+  }
+
+  .page {
+    position: relative; width: 210mm; height: 297mm; overflow: hidden;
+    padding: 20mm 18mm 18mm; background: var(--bg);
+    break-after: page; page-break-after: always;
+  }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+
+  /* ---------- Typographie ---------- */
+  h1, h2, h3 { font-family: "Poppins", sans-serif; margin: 0; color: var(--text); word-spacing: 0.08em; }
+  h1 { font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; font-size: 38pt; }
+  h2 { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; font-size: 22pt; }
+  h3 { font-weight: 600; font-size: 12pt; line-height: 1.25; letter-spacing: -0.01em; }
+  p { margin: 0 0 2.5mm; }
+  .muted { color: var(--text-muted); }
+  .eyebrow {
+    font-weight: 600; font-size: 8pt; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--primary); display: flex; align-items: center; gap: 3mm; margin-bottom: 3mm;
+  }
+  .eyebrow::after { content: ""; width: 40px; height: 2px; background: var(--primary); }
+
+  /* ---------- Logotype ---------- */
+  .logo { font-family: "Poppins", sans-serif; font-weight: 800; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; }
+  .logo .things {
+    background: var(--grad-main); -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+  .logo .dot { color: var(--accent); }
+
+  /* ---------- En-tête / pied ---------- */
+  .runhead { position: absolute; top: 9mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; align-items: baseline; font-size: 8pt; color: var(--text-muted); }
+  .runhead .logo { font-size: 11pt; color: var(--text); }
+  .runfoot { position: absolute; bottom: 8mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 2.5mm; }
+
+  /* ---------- Cartes, tags ---------- */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 5mm 5.5mm; }
+  .card.soft { background: var(--surface-2); }
+  .grid { display: grid; gap: 4mm; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: 1fr 1fr 1fr; }
+  .tag { display: inline-block; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 0.6mm 3mm; font-size: 8pt; font-weight: 600; color: var(--text); }
+  .tag.solid { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .tbd { background: var(--surface-2); border-bottom: 1.5px dashed var(--primary); padding: 0 1.2mm; border-radius: 2px; font-weight: 500; }
+  .signal { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--accent); box-shadow: 0 0 3mm var(--signal-glow); vertical-align: middle; flex: none; }
+
+  /* ---------- Tableaux ---------- */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 9.5pt; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+  th { text-align: left; font-weight: 600; font-size: 8pt; letter-spacing: 0.12em; text-transform: uppercase; background: var(--primary); color: var(--on-primary); padding: 2.2mm 3.5mm; }
+  td { padding: 1.9mm 3.5mm; border-top: 1px solid var(--border); vertical-align: top; }
+  td.t { font-weight: 600; white-space: nowrap; width: 17mm; font-variant-numeric: tabular-nums; }
+  td.d { white-space: nowrap; width: 20mm; color: var(--text-muted); text-align: right; }
+  tr.pause td { background: var(--surface-2); color: var(--text-muted); font-style: italic; }
+  .quiz { font-weight: 600; font-size: 7.5pt; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary); margin-left: 1.5mm; }
+
+  /* ---------- Page 1 : couverture ---------- */
+  .cover { padding: 0; background: var(--bg); }
+  .cover .halo { position: absolute; width: 190mm; height: 190mm; right: -70mm; top: -55mm; background: var(--halo); filter: blur(10px); }
+  .cover .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 10mm 10mm; -webkit-mask-image: linear-gradient(180deg, var(--mask) 0%, transparent 70%); mask-image: linear-gradient(180deg, var(--mask) 0%, transparent 70%); }
+  .cover svg.curves { position: absolute; left: 0; top: 0; width: 210mm; height: 297mm; }
+  .cover .inner { position: absolute; left: 20mm; right: 20mm; top: 26mm; bottom: 20mm; display: flex; flex-direction: column; }
+  .cover .logo-xl { font-size: 30pt; line-height: 0.98; }
+  .cover .logo-xl span.l { display: block; }
+  .cover .promise { margin-top: 3mm; font-size: 11pt; color: var(--text-muted); font-weight: 500; }
+  .cover .title { margin-top: auto; }
+  .cover h1 .hl { display: block; font-size: 22pt; font-weight: 800; margin-top: 4mm; letter-spacing: -0.02em; line-height: 1.12; }
+  .cover .tags { margin-top: 8mm; display: flex; gap: 2.5mm; flex-wrap: wrap; }
+  .cover .for { margin-top: 12mm; padding-top: 5mm; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-end; font-size: 9.5pt; }
+  .cover .for b { font-weight: 600; }
+  .cover .pillars { font-size: 8pt; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 600; color: var(--text-muted); }
+
+  /* ---------- Contenus ---------- */
+  .lead { font-size: 12pt; line-height: 1.45; font-weight: 500; max-width: 150mm; }
+  .stack > * + * { margin-top: 3.5mm; }
+  .check { list-style: none; padding: 0; margin: 0; }
+  .check li { position: relative; padding-left: 6.5mm; margin-bottom: 1.8mm; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--primary); }
+  .num { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 17pt; color: var(--primary); letter-spacing: -0.03em; line-height: 1; }
+
+  /* Principe : trois étapes reliées */
+  .flow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; position: relative; }
+  .flow .step { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 4.5mm 4.5mm 4mm; margin: 0 2.5mm; }
+  .flow .step:first-child { margin-left: 0; } .flow .step:last-child { margin-right: 0; }
+  .flow .k { font-size: 8pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); display: flex; align-items: center; gap: 2mm; margin-bottom: 1.5mm; }
+  .flow h3 { margin-bottom: 1.5mm; }
+  .flow p { font-size: 9.5pt; margin: 0; }
+  .principle { background: var(--grad-deep); color: var(--on-primary); border-radius: 18px; padding: 6mm 7mm; margin-bottom: 4mm; }
+  .principle .q { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 15pt; letter-spacing: -0.02em; line-height: 1.15; color: var(--on-primary); }
+  .principle .q em { font-style: normal; }
+  .principle .sub { font-size: 9.5pt; margin: 2mm 0 0; color: var(--on-primary); opacity: .9; }
+
+  /* Barre théorie / pratique */
+  .mini { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; margin-top: 5mm; font-size: 9pt; line-height: 1.4; color: var(--text-muted); }
+  .mini b { color: var(--text); font-weight: 600; }
+  .bar { display: grid; grid-template-columns: 1fr 1fr; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+  .bar > div { padding: 4mm 5mm; background: var(--surface); }
+  .bar > div + div { background: var(--surface-2); border-left: 1px solid var(--border); }
+  .bar .h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1mm; }
+  .bar small { font-size: 8.5pt; color: var(--text-muted); font-weight: 600; }
+
+  /* Niveaux */
+  .level { display: grid; grid-template-columns: 27mm 1fr; gap: 5mm; align-items: start; }
+  .level .badge { background: var(--primary); color: var(--on-primary); border-radius: 14px; font-family: "Poppins", sans-serif; font-weight: 800; font-size: 20pt; letter-spacing: -0.03em; text-align: center; padding: 3.5mm 0 3mm; line-height: 1; }
+  .level .badge small { display: block; font-family: "Inter", sans-serif; font-weight: 600; font-size: 6.5pt; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 1.5mm; white-space: nowrap; }
+  .level h3 { margin-bottom: 1mm; }
+  .level p { margin: 0; font-size: 10pt; }
+  .level.card { padding: 4mm 5mm; }
+  .deleg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+  .deleg h4 { font-family: "Inter", sans-serif; font-size: 8pt; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin: 0 0 2.5mm; color: var(--primary); }
+  .deleg ul { list-style: none; padding: 0; margin: 0; }
+  .deleg li { padding: 1.8mm 0; border-top: 1px solid var(--border); font-size: 9.5pt; line-height: 1.35; }
+  .deleg li small { display: block; color: var(--text-muted); font-size: 8.5pt; }
+
+  .kv { width: 100%; }
+  .kv td:first-child { font-weight: 600; width: 38mm; background: var(--surface-2); }
+
+  .final { background: var(--grad-deep); color: var(--on-primary); border-radius: 18px; padding: 7mm 8mm; position: relative; overflow: hidden; }
+  .final h2 { color: var(--on-primary); font-size: 17pt; }
+  .final p { color: var(--on-primary); margin: 2mm 0 0; }
+  .final .tbd { background: var(--surface); color: var(--text); border-bottom-color: var(--primary-soft); }
+</style>
+</head>
+<body>
+
+<!-- ============================ 1. COUVERTURE ============================ -->
+<section class="page cover">
+  <div class="halo"></div>
+  <div class="grid-bg"></div>
+  <svg class="curves" viewBox="0 0 210 297" fill="none" aria-hidden="true">
+    <path d="M-10 120 C 60 60, 120 190, 230 110" stroke="var(--line-1)" stroke-width="0.35"/>
+    <path d="M-10 140 C 70 90, 130 200, 230 135" stroke="var(--line-2)" stroke-width="0.35"/>
+    <path d="M-10 100 C 50 40, 130 160, 230 85" stroke="var(--line-1)" stroke-width="0.25" stroke-dasharray="1.2 1.6"/>
+    <path d="M150 20 l1.6 5.4 5.4 1.6 -5.4 1.6 -1.6 5.4 -1.6 -5.4 -5.4 -1.6 5.4 -1.6z" fill="var(--star)"/>
+  </svg>
+  <div class="inner">
+    <div>
+      <div class="logo logo-xl"><span class="l">Building</span><span class="l"><span class="things">things</span><span class="dot">.</span></span></div>
+      <div class="promise">J'explore. J'imagine. Je construis.</div>
+    </div>
+
+    <div class="title">
+      <div class="eyebrow">Programme de formation</div>
+      <h1>L'intelligence artificielle<span class="hl">pour les élus locaux</span></h1>
+      <div class="tags">
+        <span class="tag solid">7 h</span>
+        <span class="tag">Présentiel ou visio</span>
+        <span class="tag">5 à 40 élus</span>
+        <span class="tag">Théorie puis pratique</span>
+      </div>
+      <div class="for">
+        <div>
+          <div class="muted" style="font-size:8pt;letter-spacing:.14em;text-transform:uppercase;font-weight:600;">Proposé à</div>
+          <b class="tbd">[nom de l'organisme de formation]</b>
+        </div>
+        <div style="text-align:right">
+          <div class="muted" style="font-size:8pt;letter-spacing:.14em;text-transform:uppercase;font-weight:600;">Par</div>
+          <b class="tbd">[nom du formateur]</b>, consultant en innovation et IA
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 2. FORMATEUR + FORMATION ============================ -->
+<section class="page">
+  <div class="runhead"><span class="logo">Building <span class="things">things</span><span class="dot">.</span></span><span>Formation IA pour les élus locaux</span></div>
+
+  <div class="eyebrow" style="margin-top:6mm">Le formateur</div>
+  <h2>Un consultant en innovation et IA, qui forme en montrant.</h2>
+  <p class="lead muted" style="margin-top:4mm">Je conçois et j'anime des formations où l'on voit l'IA faire, se tromper, puis on apprend à la contrôler. Pas de jargon, pas de promesse magique.</p>
+
+  <table class="kv" style="margin-top:3mm">
+    <tr><td>Nom</td><td><span class="tbd">[à compléter]</span></td></tr>
+    <tr><td>Métier</td><td>Consultant en innovation et IA</td></tr>
+    <tr><td>Parcours</td><td><span class="tbd">[à compléter : années d'expérience, grandes étapes]</span></td></tr>
+    <tr><td>Références</td><td><span class="tbd">[à compléter]</span></td></tr>
+    <tr><td>Clients accompagnés</td><td><span class="tbd">[à compléter : seulement ceux que vous pouvez citer]</span></td></tr>
+    <tr><td>Formations déjà animées</td><td><span class="tbd">[à compléter]</span></td></tr>
+    <tr><td>Diplômes, certifications</td><td><span class="tbd">[à compléter]</span></td></tr>
+  </table>
+
+  <div class="eyebrow" style="margin-top:12mm">La formation</div>
+  <h2>Des élus qui décident de sujets d'IA, sans cadre pour le faire.</h2>
+
+  <div class="grid g2" style="margin-top:6mm">
+    <div class="card">
+      <h3>À qui</h3>
+      <p style="margin-top:2mm">Aux élus locaux : maires, adjoints, conseillers. Surtout des personnes débutantes, souvent seniors, qui ont essayé un outil d'IA une fois ou jamais. Aucune compétence technique n'est demandée.</p>
+    </div>
+    <div class="card">
+      <h3>Pourquoi</h3>
+      <p style="margin-top:2mm">L'IA touche déjà les outils des services, les données des habitants, les marchés publics et la communication. Beaucoup d'élus l'utilisent sans cadre, ou n'osent pas s'y mettre.</p>
+    </div>
+  </div>
+
+  <div class="card soft" style="margin-top:4mm">
+    <h3>L'objectif de la journée</h3>
+    <p style="margin-top:2mm;margin-bottom:0">Qu'un élu sache, en mots simples, ce que l'IA fait et ne fait pas, qu'il garde la main sur ses décisions et qu'il reconnaisse les erreurs et les arnaques.</p>
+  </div>
+
+  <div class="runfoot"><span>Programme de formation · IA pour les élus</span><span>2 / 6</span></div>
+</section>
+
+<!-- ============================ 3. CE QU'ON FAIT ============================ -->
+<section class="page">
+  <div class="runhead"><span class="logo">Building <span class="things">things</span><span class="dot">.</span></span><span>Formation IA pour les élus locaux</span></div>
+
+  <div class="eyebrow" style="margin-top:6mm">Ce qu'on y fait</div>
+  <h2>On ne met pas l'IA dans les mains des participants. On la montre, ensemble.</h2>
+
+  <div class="principle" style="margin-top:5mm">
+    <div class="q">Le formateur pilote. Un élu dicte. La salle vote.</div>
+    <p class="sub">La machine reste entre les mains du formateur, projetée au tableau. Personne n'est mis en difficulté devant un outil inconnu.</p>
+  </div>
+
+  <div class="flow">
+    <div class="step"><div class="k">1</div><h3>Le formateur pilote</h3><p>Il tient l'outil, projeté à l'écran, et montre en direct (ou en préenregistré en plan B).</p></div>
+    <div class="step"><div class="k">2</div><h3>Un élu dicte</h3><p>Un volontaire dit à voix haute ce qu'il veut demander à l'IA. Les mots sont les siens.</p></div>
+    <div class="step"><div class="k"><span class="signal"></span> 3</div><h3>La salle vote</h3><p>Chacun commente, pose ses questions et tranche : bon résultat ou erreur ?</p></div>
+  </div>
+
+  <div class="mini">
+    <div><b>Montrer plus que dire.</b> Texte, image, voix, musique, vidéo, générés en direct.</div>
+    <div><b>Voir les ratés.</b> On montre les erreurs de l'IA et comment les repérer.</div>
+    <div><b>Un geste à retenir</b> par séquence, à refaire seul dès lundi.</div>
+  </div>
+
+  <div class="bar" style="margin-top:5mm">
+    <div><div class="h"><h3>Le matin : la théorie</h3><small>3 h 30</small></div><p class="muted" style="margin:0;font-size:9.5pt">Comprendre ce qu'est l'IA, comment elle fonctionne, où elle se trompe. Des quiz sur téléphone vérifient que tout le monde suit.</p></div>
+    <div><div class="h"><h3>L'après-midi : la pratique</h3><small>3 h 30</small></div><p class="muted" style="margin:0;font-size:9.5pt">Des cas concrets de la vie d'une collectivité, joués en direct, puis les arnaques et les règles sur les données.</p></div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:7mm">Ce qu'ils emportent</div>
+  <h2 style="font-size:18pt">Cinq choses qu'un élu retient en sortant.</h2>
+  <div style="margin-top:5mm">
+    <table>
+      <tr><td class="t"><span class="num">1</span></td><td><b>Ce que l'IA sait faire, et ne pas faire</b>, expliqué en mots simples.</td></tr>
+      <tr><td class="t"><span class="num">2</span></td><td><b>Une méthode simple</b> à refaire seul dès lundi.</td></tr>
+      <tr><td class="t"><span class="num">3</span></td><td><b>Ce qu'on ne saisit jamais</b>, et qui reste responsable.</td></tr>
+      <tr><td class="t"><span class="num">4</span></td><td><b>Repérer les erreurs, les faux et les arnaques</b>, dont la voix clonée.</td></tr>
+      <tr><td class="t"><span class="num">5</span></td><td><b>Une habitude</b> à garder.</td></tr>
+    </table>
+  </div>
+
+  <div class="runfoot"><span>Programme de formation · IA pour les élus</span><span>3 / 6</span></div>
+</section>
+
+<!-- ============================ 4. PARCOURS ============================ -->
+<section class="page">
+  <div class="runhead"><span class="logo">Building <span class="things">things</span><span class="dot">.</span></span><span>Formation IA pour les élus locaux</span></div>
+
+  <div class="eyebrow" style="margin-top:6mm">Le parcours</div>
+  <h2>Trois niveaux, de la base commune jusqu'au référent IA.</h2>
+  <p class="muted" style="margin-top:3mm">Chaque niveau est une formation de 7 h, vendable seule. Les sujets et le dosage se choisissent avec la collectivité.</p>
+
+  <div class="stack" style="margin-top:5mm">
+    <div class="card level">
+      <div class="badge">N1<small>Pour tous</small></div>
+      <div><h3>L'IA au quotidien</h3><p>La base pour tous les élus : comprendre l'IA, voir ce qu'elle fait aujourd'hui, se protéger.</p></div>
+    </div>
+    <div class="card level">
+      <div class="badge">N2<small>Par délégation</small></div>
+      <div><h3>Une formation par délégation</h3><p>L'IA appliquée aux cas d'une délégation : finances, culture, vie locale, urbanisme, social, écoles, sécurité…</p></div>
+    </div>
+    <div class="card level">
+      <div class="badge">N3<small>Référent</small></div>
+      <div><h3>Référent IA de la collectivité</h3><p>Cadrer les usages, choisir un outil, rédiger une charte d'usage et former ses équipes.</p></div>
+    </div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:8mm">Niveau 2</div>
+  <h2 style="font-size:18pt">Les délégations couvertes.</h2>
+
+  <div class="deleg" style="margin-top:5mm">
+    <div>
+      <h4>Cas définis</h4>
+      <ul>
+        <li>Finances et budget<small>Financements, appels à projets, débat budgétaire</small></li>
+        <li>Culture, patrimoine, tourisme<small>Associations, salles, planning</small></li>
+        <li>Vie locale et communication<small>Vœux, affiche et vidéo, bulletin</small></li>
+      </ul>
+    </div>
+    <div>
+      <h4>En construction</h4>
+      <ul>
+        <li>Écoles<small>Ce qu'on fait avec l'IA aux écoles</small></li>
+        <li>Sécurité et tranquillité<small>Veille, bons réflexes, initiatives d'autres communes</small></li>
+        <li>Urbanisme<small>Documents d'urbanisme rendus lisibles</small></li>
+        <li>Social et solidarités<small>Actions du CCAS, jeunes, activités</small></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Selon la demande</h4>
+      <ul>
+        <li>Transition écologique<small>Optionnelle</small></li>
+        <li>RH, juridique, marchés publics<small>À confirmer avec l'organisme</small></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card soft" style="margin-top:6mm;padding:3.5mm 5mm;display:flex;gap:4mm;align-items:center">
+    <span class="signal"></span>
+    <p style="margin:0;font-size:10pt">Le niveau 1 est le point d'entrée. Il ouvre sur les niveaux 2 et 3 : c'est ce qui permet de proposer une suite à chaque collectivité.</p>
+  </div>
+
+  <div class="runfoot"><span>Programme de formation · IA pour les élus</span><span>4 / 6</span></div>
+</section>
+
+<!-- ============================ 5. JOURNÉE N1 ============================ -->
+<section class="page">
+  <div class="runhead"><span class="logo">Building <span class="things">things</span><span class="dot">.</span></span><span>Formation IA pour les élus locaux</span></div>
+
+  <div class="eyebrow" style="margin-top:6mm">Niveau 1 · L'IA au quotidien</div>
+  <h2>La journée type : le matin on comprend, l'après-midi on voit en direct.</h2>
+
+  <h3 style="margin:7mm 0 2.5mm">Matin · théorie avec quiz <span class="muted" style="font-weight:500">(3 h 30)</span></h3>
+  <table>
+    <tr><th>Heure</th><th>Séquence</th><th style="text-align:right">Durée</th></tr>
+    <tr><td class="t">0 h 00</td><td>Accroche : qui est dans la salle, peurs et attentes</td><td class="d">20 min</td></tr>
+    <tr><td class="t">0 h 20</td><td>C'est quoi l'IA : chatbot, IA générative, agent, agentique<span class="quiz">Quiz</span></td><td class="d">40 min</td></tr>
+    <tr><td class="t">1 h 00</td><td>Comment elle fonctionne : prédire, vectoriser, en images<span class="quiz">Quiz</span></td><td class="d">30 min</td></tr>
+    <tr class="pause"><td class="t">1 h 30</td><td>Pause</td><td class="d">15 min</td></tr>
+    <tr><td class="t">1 h 45</td><td>Ce qu'elle sait faire : texte, image, voix, musique, vidéo, montré en direct</td><td class="d">45 min</td></tr>
+    <tr><td class="t">2 h 30</td><td>Où elle se trompe : on regarde les ratés</td><td class="d">30 min</td></tr>
+    <tr><td class="t">3 h 00</td><td>Quiz d'étape et jeu « Humain ou IA ? »<span class="quiz">Quiz</span></td><td class="d">30 min</td></tr>
+  </table>
+
+  <h3 style="margin:8mm 0 2.5mm">Après-midi · cas en direct <span class="muted" style="font-weight:500">(3 h 30)</span></h3>
+  <table>
+    <tr><th>Heure</th><th>Séquence</th><th style="text-align:right">Durée</th></tr>
+    <tr><td class="t">3 h 30</td><td>Histoire : le conseil, de l'enregistrement à l'achat du véhicule</td><td class="d">45 min</td></tr>
+    <tr><td class="t">4 h 15</td><td>Un discours ou des vœux qui sonnent comme moi</td><td class="d">15 min</td></tr>
+    <tr class="pause"><td class="t">4 h 30</td><td>Pause</td><td class="d">15 min</td></tr>
+    <tr><td class="t">4 h 45</td><td>Tour des métiers : 5 cas flash de 10 min</td><td class="d">50 min</td></tr>
+    <tr><td class="t">5 h 35</td><td>Création : affiche, musique, vidéo</td><td class="d">25 min</td></tr>
+    <tr><td class="t">6 h 00</td><td>Arnaques, voix clonée, 3 règles d'or sur les données</td><td class="d">30 min</td></tr>
+    <tr><td class="t">6 h 30</td><td>Questions libres</td><td class="d">15 min</td></tr>
+    <tr><td class="t">6 h 45</td><td>Clôture : une habitude à retenir</td><td class="d">15 min</td></tr>
+  </table>
+
+  <p class="muted" style="margin-top:5mm;font-size:9pt">Les horaires sont relatifs au début de la séance et s'adaptent à l'organisation de la journée (la pause déjeuner s'ajoute). Les cas de l'après-midi sont choisis avec la collectivité.</p>
+
+  <div class="runfoot"><span>Programme de formation · IA pour les élus</span><span>5 / 6</span></div>
+</section>
+
+<!-- ============================ 6. FORMATS & CADRE ============================ -->
+<section class="page">
+  <div class="runhead"><span class="logo">Building <span class="things">things</span><span class="dot">.</span></span><span>Formation IA pour les élus locaux</span></div>
+
+  <div class="eyebrow" style="margin-top:6mm">Formats</div>
+  <h2>Une journée de 7 h, en présentiel ou en visio, avec le même programme.</h2>
+
+  <table class="kv" style="margin-top:6mm">
+    <tr><td>Durée</td><td>7 h, en une journée</td></tr>
+    <tr><td>Lieu</td><td>Présentiel dans la collectivité ou chez l'organisme, ou visio : même programme</td></tr>
+    <tr><td>Effectif</td><td>De 5 à 40 participants</td></tr>
+    <tr><td>Matériel</td><td>Côté salle : vidéoprojecteur ou grand écran, bonne connexion. Côté participants : leur téléphone (pour les quiz), une feuille et un stylo. Aucun ordinateur exigé. Le formateur apporte son matériel et un plan B préenregistré.</td></tr>
+    <tr><td>Évaluation</td><td>Un questionnaire papier en début et en fin de journée, avec une échelle de confiance de 1 à 5, pour mesurer la progression. Quiz en cours de journée.</td></tr>
+    <tr><td>Attestation</td><td>Attestation de fin de formation, au modèle de l'organisme. Pas de certification.</td></tr>
+  </table>
+
+  <div class="eyebrow" style="margin-top:11mm">Cadre</div>
+  <h2 style="font-size:18pt">Vendue par votre organisme, financée par le droit à la formation des élus.</h2>
+
+  <div class="grid g2" style="margin-top:5mm">
+    <div class="card">
+      <h3>Financement</h3>
+      <p style="margin:2mm 0 0;font-size:10pt">La formation s'inscrit dans le droit à la formation des élus, via un organisme agréé : <b>à confirmer avec l'organisme</b>. Tarifs et conditions : à définir ensemble.</p>
+    </div>
+    <div class="card">
+      <h3>Contenu sur mesure</h3>
+      <p style="margin:2mm 0 0;font-size:10pt">Les sujets et le dosage se choisissent avec la collectivité. Les cas utilisent des situations fictives : aucune donnée d'habitant.</p>
+    </div>
+  </div>
+
+  <div class="card soft" style="margin-top:4mm;display:flex;gap:4mm;align-items:center">
+    <span class="signal"></span>
+    <p style="margin:0;font-size:10pt"><b>Une vidéo de présentation de 3 minutes accompagne ce dossier.</b> <span class="tbd">[lien à compléter]</span></p>
+  </div>
+
+  <div class="final" style="margin-top:9mm">
+    <div class="logo" style="font-size:12pt;color:var(--on-primary)">Building things<span class="dot">.</span></div>
+    <h2 style="margin-top:3mm">Parlons de votre catalogue.</h2>
+    <p><span class="tbd">[nom du formateur]</span> · <span class="tbd">[e-mail]</span> · <span class="tbd">[téléphone]</span></p>
+    <p style="font-size:9.5pt;opacity:.9">Prochaine étape : un échange de 30 minutes pour valider le programme et la manière de le proposer à vos clients.</p>
+  </div>
+
+  <div class="runfoot"><span>Programme de formation · IA pour les élus</span><span>6 / 6</span></div>
+</section>
+
+<!--
+  Génération du PDF (depuis la racine du dépôt) :
+  chrome --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=docs/formations/elus-socle/pdf/programme-formation-ia-elus.pdf file:///.../docs/formations/elus-socle/pdf/programme.html
+-->
+</body>
+</html>

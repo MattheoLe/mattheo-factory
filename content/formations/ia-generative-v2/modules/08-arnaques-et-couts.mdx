@@ -1,0 +1,255 @@
+---
+title: "Arnaques et coûts"
+kind: core
+duration: 13
+durations:
+  1h: 8
+  demi-journee: 15
+---
+
+<Slide layout="section">
+
+<p className="s-title-xl">L'IA,<br />alliée des escrocs<span className="text-accent">.</span></p>
+
+<p className="s-subtitle">Saurez-vous repérer le piège ?</p>
+
+<Notes>
+
+**Méthode « vaccin »** : on expose la salle à des arnaques réelles, en version affaiblie, pour qu'elle apprenne à les reconnaître. **Trois cartes maximum** selon le public (faux conseiller pour tous, puis voix clonée et faux placement en grand public, sextorsion pour les jeunes, visio truquée pour les pros). Pour chaque carte :
+
+1. lire le message à voix haute ;
+2. « Vous auriez réagi comment ? » ;
+3. **la salle cherche les signaux d'alerte AVANT que tu les révèles** ;
+4. révéler les signaux un par un, puis le réflexe.
+
+Ton : lucide, jamais moqueur. **La honte protège les escrocs** : personne n'est « trop bête », ces scénarios sont écrits par des professionnels.
+
+</Notes>
+
+</Slide>
+
+<Format not="1h">
+<Slide layout="title" kicker="Voir n'est plus croire">
+
+<p className="s-title-xl">Cette vidéo<br />n'a jamais été filmée<span className="text-accent">.</span></p>
+
+<Media alt="Courte vidéo générée par IA (plan drone d'un phare dans la tempête), préparée à l'avance" badge="Généré par IA" />
+
+<Notes>
+
+**Vidéo préparée à l'avance (1 min)** avec Veo (Gemini), Runway ou Kling : par exemple « un vieux phare breton dans la tempête, plan drone, lumière de fin de journée ». Ne pas générer en direct (lent, payant).
+
+Message : en 2022, cela semblait impossible. Aujourd'hui, **une vidéo ne prouve plus rien à elle seule**. Les escrocs le savent.
+
+⚠️ Vidéo à fournir dans `public/formations/ia-generative/` (le composant `Media` affiche pour l'instant un cadre vide).
+
+</Notes>
+
+</Slide>
+</Format>
+
+<Slide kicker="Arnaque · Le faux conseiller">
+
+<ScamCard
+  channel="appel"
+  from="Votre banque · le vrai numéro s'affiche"
+  message="« Bonjour, service fraude de votre banque. Un virement de 1 850 € vers la Lituanie est en cours sur votre compte. Pour le bloquer, je vous envoie une notification : validez-la dans votre appli, c'est l'annulation. Ne raccrochez pas, je reste en ligne avec vous. »"
+  flags={[
+    "Le numéro affiché est bien celui de la banque : il est usurpé, c'est facile et très courant",
+    "Il connaît votre nom et votre IBAN : ces données viennent de fuites, pas de la banque",
+    "On vous fait valider une opération pour « en annuler » une autre : c'est vous qui envoyez l'argent",
+    "Il vous garde en ligne pour vous empêcher de vérifier"
+  ]}
+  reflex="raccrocher, puis rappeler le numéro inscrit au dos de votre carte, si possible depuis un autre téléphone. Votre banque ne vous demandera jamais de valider une opération pour en bloquer une autre."
+/>
+
+<Notes>
+
+**Première source de pertes en France** : 516 M€ de fraude par manipulation en 2025, 41,6 % de la fraude aux paiements (Banque de France, rapport OSMP, septembre 2026). Cybermalveillance.gouv.fr : faux conseiller bancaire +159 % en 2025.
+
+L'IA rend le script plus crédible : voix naturelle, données personnelles compilées, messages sans fautes.
+
+Garde-fou depuis octobre 2025 : la **vérification du bénéficiaire**. Si l'appli affiche « nom non concordant », on s'arrête.
+
+</Notes>
+
+</Slide>
+
+<Audience not={["jeunes", "actifs", "managers", "dirigeants"]}>
+<Slide kicker="Arnaque · La voix clonée">
+
+<ScamCard
+  channel="appel"
+  from="Numéro inconnu"
+  message="« Maman, c'est moi… J'ai eu un accident, je n'ai plus mon téléphone. J'ai besoin que tu m'envoies de l'argent tout de suite, s'il te plaît, ne dis rien à papa. »"
+  flags={[
+    "La voix de votre proche, clonée à partir de quelques dizaines de secondes d'enregistrement (vidéo, message vocal)",
+    "Une émotion forte et une urgence pour vous empêcher de réfléchir",
+    "Un nouveau numéro, un moyen de paiement inhabituel, et le secret demandé"
+  ]}
+  reflex="raccrocher et rappeler soi-même la personne sur son numéro habituel. Convenir d'un mot de passe familial."
+/>
+
+<Notes>
+
+**Comment ils récupèrent votre voix** : vidéos publiques sur les réseaux sociaux, messages vocaux. Quelques secondes donnent déjà une ressemblance troublante (McAfee, 2023) ; quelques dizaines de secondes suffisent pour un clone crédible au téléphone.
+
+Le **mot de passe familial** déjoue la plupart de ces arnaques : le proposer à la salle comme devoir du soir.
+
+</Notes>
+
+</Slide>
+</Audience>
+
+<Audience is="jeunes">
+<Slide kicker="Arnaque · Le chantage aux fausses photos">
+
+<ScamCard
+  channel="reseau"
+  from="Instagram · compte inconnu"
+  message="« Regarde ce que j'ai fait avec ta photo de profil [image floutée]. Tout le monde va croire que c'est toi. 200 € en carte cadeau avant minuit, sinon j'envoie à tes abonnés, ta classe et tes parents. »"
+  flags={[
+    "La photo intime est fausse : une appli l'a fabriquée à partir d'une photo habillée",
+    "Le compte à rebours sert à t'empêcher de réfléchir et d'en parler",
+    "Payer ne règle rien : le chantage continue presque toujours",
+    "C'est un délit grave pour celui qui fait ça, pas pour toi"
+  ]}
+  reflex="ne pas payer, ne pas répondre, garder les captures. Bloquer, signaler, et appeler le 3018 (gratuit, anonyme, 7 j/7). Ce n'est pas de ta faute."
+/>
+
+<Notes>
+
+**Sujet sensible.** Ne jamais montrer d'image, même floutée. Annoncer qu'on peut sortir à tout moment ; donner le 3018 en clair.
+
+3018 / e-Enfance (mai 2026) : 124 500 appels en 2025, et **un cas de sextorsion sur quatre fabriqué avec l'IA**. Un deepfake sexuel sans consentement : jusqu'à 2 ans et 60 000 €, 3 ans et 75 000 € en ligne (art. 226-8-1 du Code pénal) ; le chantage est une extorsion.
+
+</Notes>
+
+</Slide>
+</Audience>
+
+<Format not="1h">
+
+<Audience not={["jeunes", "tech", "actifs", "managers", "dirigeants"]}>
+<Slide kicker="Arnaque · Le faux placement">
+
+<ScamCard
+  channel="reseau"
+  from="Vidéo sponsorisée · « Le gouverneur de la Banque de France »"
+  message="Dans une publicité, un haut responsable connu de tous, avec sa voix et son visage, explique : « Les Français peuvent désormais placer 250 € sur cette plateforme agréée et toucher 3 000 € par mois. Les places sont limitées, inscrivez-vous aujourd'hui. »"
+  flags={[
+    "Visage et voix clonés : la vidéo est un deepfake",
+    "Un responsable public ou une star ne recommande jamais un placement précis",
+    "Des gains énormes et garantis, une offre « limitée » : la recette de toutes les arnaques au placement",
+    "Ensuite viennent un « conseiller », un faux tableau de gains… et des « frais » pour récupérer votre argent"
+  ]}
+  reflex="ne jamais investir à partir d'une publicité. Vérifier la plateforme sur les listes noires de l'AMF (amf-france.org) avant tout versement."
+/>
+
+<Notes>
+
+Cas réel : le 27 avril 2026, la Banque de France et l'ACPR ont alerté sur des vidéos truquées de leur gouverneur vantant des placements. Même procédé avec des animateurs télé connus. Cybermalveillance.gouv.fr : faux placements +277 % chez les particuliers en 2025.
+
+AMF Épargne Info Service : **01 53 45 62 00**.
+
+</Notes>
+
+</Slide>
+</Audience>
+
+<Audience is={["actifs", "managers", "dirigeants"]}>
+<Slide kicker="Arnaque · La visio truquée">
+
+<ScamCard
+  channel="visio"
+  from="Directeur financier (et plusieurs collègues)"
+  message="Une visioconférence avec le directeur financier et plusieurs collègues reconnaissables demande à un employé de réaliser en urgence des virements confidentiels."
+  flags={[
+    "Tous les participants étaient des deepfakes, fabriqués à partir de vidéos publiques",
+    "L'employé avait d'abord douté… la visio l'a rassuré",
+    "Résultat : environ 25 millions de dollars virés en 15 opérations (Arup, Hong Kong, 2024)"
+  ]}
+  reflex="aucune exception à la double validation. Pour toute demande inhabituelle d'argent, vérifier par un autre canal, avec une personne que vous joignez vous-même."
+/>
+
+<Notes>
+
+Cas réel : **Arup**, bureau de Hong Kong, janvier 2024, confirmé par l'entreprise en mai 2024 (environ 200 M HK$).
+
+Variante : le faux PDG au téléphone. Chez **Ferrari** (juillet 2024), un cadre a demandé au faux PDG le titre du livre que le vrai lui avait conseillé : l'appel a coupé net. **Mot de code interne** et procédure écrite de validation des virements ; former les assistants et les comptables, ce sont eux qui sont visés.
+
+</Notes>
+
+</Slide>
+</Audience>
+
+</Format>
+
+<Slide kicker="Si c'est trop tard">
+
+# Victime ? Agir vite
+
+<Columns>
+  <Card title="Votre argent" step>Appelez votre banque (numéro au dos de la carte) et faites opposition. Puis signalez sur Perceval si votre carte a été utilisée.</Card>
+  <Card title="Être aidé" step>17cyber.gouv.fr : diagnostic et orientation. Info Escroqueries : 0 805 805 817 (gratuit).</Card>
+  <Card title="Signaler" step signal>SMS ou appel : 33700. Contenu illicite : Pharos. Jeunes : 3018. Puis portez plainte.</Card>
+</Columns>
+
+<Notes>
+
+Ressources vérifiées au 11/11/2026 (rapport `analyse/03-arnaques.md` §4.4). Rappels :
+
+- **33700** : transférer le SMS, ou envoyer « spam vocal » suivi du numéro pour un appel.
+- **Pharos** : internet-signalement.gouv.fr (deepfake sexuel, haine, pédocriminalité).
+- **Bloctel n'existe plus** depuis le 11/08/2026 : tout démarchage téléphonique sans consentement préalable est interdit ; signaler sur SignalConso.
+- Faux placement : listes noires de l'AMF.
+
+Message : **plus on agit tôt, plus on a de chances de récupérer son argent.**
+
+</Notes>
+
+</Slide>
+
+<Format not="1h">
+<Slide kicker="Ce que dit la loi">
+
+# Deepfake sans accord = délit
+
+<Columns>
+  <Card title="La règle" step>Diffuser un contenu généré par IA représentant une personne, sans son consentement et sans dire que c'est un trucage, est un délit.</Card>
+  <Card title="La sanction" step>Jusqu'à 1 an de prison et 15 000 € d'amende, 2 ans et 45 000 € si c'est diffusé en ligne.</Card>
+  <Card title="Les deepfakes sexuels" step signal>Punis plus lourdement, même présentés comme des trucages : jusqu'à 2 ans et 60 000 €, 3 ans et 75 000 € en ligne.</Card>
+</Columns>
+
+<Notes>
+
+France : **loi SREN du 21 mai 2024**, articles 226-8 et 226-8-1 du Code pénal (montants vérifiés). En Europe, l'**AI Act** (article 50) impose depuis le 2 août 2026 d'indiquer qu'un contenu a été généré par IA.
+
+</Notes>
+
+</Slide>
+
+<Slide kicker="Et ça coûte quoi ?">
+
+<Stat value="+17 %" label="de consommation d'électricité des data centers en un an (485 TWh en 2025), et +50 % pour ceux dédiés à l'IA." source="Agence internationale de l'énergie, 2026" draft />
+
+<Notes>
+
+**Un seul chiffre à l'écran**, puis la question : **« Est-ce que ça change votre façon de l'utiliser ? »** Ne pas culpabiliser : situer. Projection AIE : environ 950 TWh en 2030, plus que la consommation électrique du Japon.
+
+**À l'oral si la salle relance** : une requête texte médiane chez Google ≈ 0,24 Wh et 0,26 mL d'eau (août 2025) ; une page chez Mistral ≈ 1,14 g de CO₂ et 45 mL d'eau, fabrication incluse (juillet 2025). Méthodes différentes : **un chiffre sans sa méthode ne veut pas dire grand-chose**. Une image ou une vidéo coûte bien plus qu'un texte.
+
+Autres coûts : **vos données** (lire les réglages, désactiver l'entraînement), **votre esprit critique** (l'analogie du GPS), **le travail invisible** des annotateurs.
+
+⚠️ Chiffres AIE 2026 à valider (`draft`).
+
+</Notes>
+
+</Slide>
+</Format>
+
+<Slide layout="statement">
+
+<p className="s-statement">Face au doute :<br />on s'arrête, on vérifie, on rappelle<span className="text-accent">.</span></p>
+
+</Slide>

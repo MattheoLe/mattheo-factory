@@ -1,0 +1,45 @@
+---
+title: Avis global
+kind: feedback
+duration: 2
+durations:
+  1h: 1
+  demi-journee: 3
+---
+
+<Slide kicker="Votre avis">
+
+# Cette séance vous a été…
+
+<Columns>
+  <Poll id="avis" options={["Peu utile", "Utile", "Très utile"]} prompt="Cette séance vous a été…" />
+  <QRCode label="Votre avis détaillé, en 1 minute" />
+</Columns>
+
+<Notes>
+
+Vote à main levée, puis inviter à scanner le QR code pour un avis détaillé.
+
+⚠️ **Lien du formulaire à configurer** (Google Forms, Tally…) : ajouter `url="https://…"` au composant `QRCode` de ce fichier. Mode téléphone intégré : v1.1.
+
+</Notes>
+
+</Slide>
+
+<Slide kicker="En un mot">
+
+# Un mot pour résumer la séance ?
+
+<WordCollect id="avis-mot" prompt="Un mot pour résumer la séance ?" />
+
+</Slide>
+
+<Live>
+<Slide kicker="En direct">
+
+# Vos mots de la fin
+
+<WordCollect id="avis-mot" readOnly />
+
+</Slide>
+</Live>
