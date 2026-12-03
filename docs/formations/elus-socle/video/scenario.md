@@ -1,6 +1,6 @@
 # Scénario — teaser « Bienvenue dans la formation »
 
-**Version 2 (02/12/2026)**, remplace la v1. Changement de cap demandé par le formateur : un **teaser en POV**, qui parle au participant (« vous ») et fait vivre la journée. Contenu : `../programme-valide.md`. DA : `docs/DA.md`, `styles/tokens.css`. Détail image par image : `storyboard.md`. Prompts d'images IA : `prompts-ia.md`.
+**Version 2 (02/12/2026), mise à jour V1 (03/12/2026)** : décision du formateur, **pas de vidéo générée par IA**. Les plans IA-01 à IA-08 sont remplacés par des **vidéos libres de droits (Pexels)** et des **maquettes en motion design** à la place des captures. **`storyboard.md` fait foi pour les plans** ; les mentions « IA-xx » et « C-xx » plus bas sont historiques. Changement de cap demandé par le formateur : un **teaser en POV**, qui parle au participant (« vous ») et fait vivre la journée. Contenu : `../programme-valide.md`. DA : `docs/DA.md`, `styles/tokens.css`. Détail image par image : `storyboard.md`. Prompts d'images IA : `prompts-ia.md`.
 
 ## Pitch en 3 phrases
 Vous entrez dans une salle de formation : l'IA, on vous en parle partout mais personne ne vous a dit par où commencer. Ici vous ne tapez rien : le formateur tient la machine, un volontaire dicte, la salle vote, et vous voyez en direct ce que l'IA sait faire, où elle se trompe, comment l'utiliser pour votre mairie. Vous repartez avec une habitude simple à refaire dès lundi.
@@ -15,14 +15,14 @@ Donner envie de suivre (et de proposer) la formation en faisant **vivre** la jou
 ## Ton
 Rassurant, concret, un peu ludique, sans jargon (« consigne » plutôt que « prompt »). Adresse « vous ». Aucun chiffre, prix, client ou référence inventé. Cas fictifs uniquement.
 
-## Trois sources d'image, mélangées
-| Source | Rôle | Quand |
-|---|---|---|
-| **Motion design** (Remotion) | Fil conducteur : titres, capsules, schémas, logotype | Tout le long, 100 % de la vidéo fonctionne seul |
-| **Captures de la plateforme** (photo ou vidéo, zooms) | La preuve : voici ce que vous verrez à l'écran (théorie, animations, quiz, cas) | Scènes 2, 3, 4, 5, 7 |
-| **Visuels générés par IA, très réalistes** | L'ambiance humaine : la salle, le volontaire, le conseil, la voix clonée | Scènes 1, 2, 4, 5, 6, 7 (8 plans) |
+## Trois sources d'image (V1)
+| Source | Rôle |
+|---|---|
+| **Motion design** (Remotion) | Fil conducteur : titres, capsules, maquettes d'écran animées (rôles, schéma « mot suivant », quiz, erreur de l'IA, résumé du conseil, documents, voix clonée, niveaux) |
+| **Vidéos libres de droits** (Pexels) | L'ambiance humaine : salle de formation, volontaire au micro, conseil, appel suspect, sortie de salle (voir `credits.md`) |
+| **Captures de la plateforme** | Plus tard : remplacent les maquettes quand le contenu collectivités et le hub V3 existent |
 
-Les visuels IA sont **optionnels** : tant qu'ils n'existent pas, la vidéo affiche des cartes d'attente étiquetées et reste rendable. Les captures idem. Les personnages IA sont **fictifs** (jamais un élu ni une personne réelle) et la vidéo le dit (« Images générées par IA » en fin de vidéo, voir storyboard).
+Les personnes des vidéos libres **ne sont pas des élus** ; la vidéo le dit en fin (« Images d'illustration, cas fictifs »).
 
 ## Découpage (durées issues de la voix off provisoire)
 | # | Scène | Durée | Cumul |
@@ -83,7 +83,7 @@ Les durées sont recalculées sur la voix à chaque génération (`npm run voice
 - **Transition** : l'arc remplit l'écran puis se fond dans la nuit.
 
 ### 8 — On commence ? (2:39 – 2:48)
-- **On voit** : fond nuit, halo ; logotype « Building things. » (point orange), « J'explore. J'imagine. Je construis. », capsule `[contact à compléter]` ; en petit : « Personnes et images générées par IA, cas fictifs. »
+- **On voit** : fond nuit, halo ; logotype « Building things. » (point orange), « J'explore. J'imagine. Je construis. », capsule `[contact à compléter]` ; en petit : « Images d'illustration (Pexels), cas fictifs. »
 - **Son** : accord final tenu, fondu 1,5 s. **Transition** : fondu au noir.
 
 ## Version sans son (réseaux)
@@ -91,7 +91,8 @@ Mêmes images, sous-titres incrustés (déjà dans la composition), sans audio :
 
 ## Points à valider
 1. Le ton « vous / POV » et le texte de `voix-off.md`.
-2. La mention « images générées par IA » en scène 8 : OK (recommandé, cohérent avec le sujet de la formation) ?
+2. La mention de fin « Images d'illustration, cas fictifs » en scène 8 : OK ?
 3. Niveaux N2 et N3 cités sans durée ni prix : OK ?
+3 bis. Vidéos d'illustration libres (Pexels) : les plans te conviennent-ils ? Voir `credits.md`.
 4. Les captures C-05 et C-06 dépendent du hub V3 (en cours) : en attendant, captures du pilote `ia-generative` ou maquettes.
 5. `[contact à compléter]` et nom de l'organisme.

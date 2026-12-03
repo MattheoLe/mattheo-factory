@@ -2,16 +2,24 @@
 
 Mise à jour v2 (02/12/2026). Le projet existe et rend : `video/` à la racine du dépôt (exclu de `tsconfig` et d'ESLint du site, `node_modules`, `out`, voix générées et `.env` ignorés par git).
 
+## V1 (03/12/2026) : sans IA générative
+Décision du formateur : **aucune vidéo ni image générée par IA**. Plans = vidéos libres de droits **Pexels** (`video/stock.json`, `credits.md`) + maquettes motion (`video/src/Mocks.tsx`). Voix = Windows (Hortense) en attendant ElevenLabs. La clé `VIDEO_GEN_API_KEY` de `.env` n'est plus utile.
+
 ## Utilisation
 ```powershell
 cd video
 npm install          # une seule fois
+npm run stock        # télécharge les vidéos Pexels dans public/stock (non versionné)
 npm run voices       # génère les voix (provisoire : Windows, gratuit) et recalcule les durées
 npm run studio       # prévisualisation Remotion
-npm run render       # out/teaser.mp4 (voix, musique, sous-titres)
-npm run render:silent  # out/teaser-sans-son.mp4 (réseaux : sous-titres incrustés, sans audio)
+npm run render       # rend sans audio puis mixe la voix avec ffmpeg : out/teaser.mp4 et out/teaser-sans-son.mp4
+npm run render:muted # seulement le rendu image (out/video-only.mp4)
+npm run mix          # seulement le mixage (voix) si le rendu image existe
 ```
 Remotion n'était pas installé globalement : il est installé dans `video/` (Remotion 4.0.548, Node 24, ffmpeg déjà présent).
+
+## Résultat V1
+Rendu de contrôle : **167,97 s**, H.264 1920×1080 30 i/s, audio AAC (crête -3,3 dB), sous-titres incrustés, mention de fin « Images d'illustration (Pexels), cas fictifs ». Le mixage audio natif de Remotion a échoué sous Windows (dossier temporaire manquant) : le mixage est donc fait par `scripts/mix-audio.mjs` (ffmpeg), ce qui fonctionnera aussi avec les voix ElevenLabs. Un rendu complet prend environ 14 min.
 
 ## Ce qui est fait
 - **Composition** `Teaser` et `TeaserSilent`, 1920×1080, 30 i/s, durée calculée à partir de la voix (actuellement **168 s = 5 039 images**).
@@ -26,7 +34,7 @@ Remotion n'était pas installé globalement : il est installé dans `video/` (Re
 |---|---|---|
 | 1 | Valider scénario v2 et voix off (le formateur) | — |
 | 2 | Animations de schémas propres à chaque scène (nœuds, cartes Chatbot → Agent, escalier N1/N2/N3, onde dédoublée, carrousel) en SVG animés, à la place du gabarit commun | 1 |
-| 3 | Générer les 8 images fixes IA, valider, puis animer en clips (`prompts-ia.md`) | 1, outil de génération |
+| 3 | ~~Générer les images IA~~ : abandonné (V1 avec vidéos libres Pexels) | — |
 | 4 | Capturer C-01 à C-03 (possibles maintenant), puis C-04 à C-06 | contenu `elus-socle`, hub V3 |
 | 5 | Intégrer médias réels, zooms et recadrages dans Remotion | 3, 4 |
 | 6 | Musique et effets sonores : choisir, vérifier la licence, mixer (voix prioritaire, musique en retrait) | 1 |

@@ -1,3 +1,5 @@
+> **Non utilisé en V1 (03/12/2026)** : le formateur a décidé de ne pas générer de vidéo par IA. Ce fichier est conservé au cas où des images générées seraient ajoutées plus tard.
+
 # Prompts de génération d'images et de clips (à confier à un autre LLM / générateur)
 
 Je n'ai pas d'outil de génération d'images : ces prompts sont prêts à copier dans le générateur de votre choix. Objectif : **photographie documentaire très réaliste**, personnages **fictifs**, aucune consommation de génération vidéo avant validation des images fixes.

@@ -1,5 +1,22 @@
 # Storyboard — teaser « Bienvenue dans la formation »
 
+## V1 (03/12/2026) : plans réellement utilisés
+Pas de vidéo générée par IA. Les clés **A1, B1, C2…** sont des vidéos Pexels (`credits.md`, `video/stock.json`) ; **M-xxx** sont des maquettes motion (`video/src/Mocks.tsx`). Les plans changent de l'un à l'autre pendant la scène.
+
+| Scène | Plans (dans l'ordre) |
+|---|---|
+| 1 Bienvenue | F3 (salle de formation, plein cadre assombri) |
+| 2 La règle | C2 (volontaire au micro) → A1 (formateur et participants) → M-pres (trois rôles, vote) |
+| 3 Le matin | B2 (formateur et élèves seniors) → M-nextword (mot suivant) → M-quiz (quiz sur téléphone) |
+| 4 Voir et douter | B1 (orateur au pupitre) → M-error (erreur de l'IA entourée) |
+| 5 Le conseil | C3 (micros de table) → M-resume (résumé, décisions, tâches) → D2 (véhicule) → M-docs (cahier des charges, comparatif) |
+| 6 Le tour | E1 (appel suspect) → M-voice (voix clonée) |
+| 7 Retenir | F1 (couloir, discussion) → M-niveaux (N1 N2 N3) |
+| 8 On commence ? | Logotype, contact |
+
+Les sections ci-dessous (plans IA-xx, captures C-xx) sont la **cible pour une V2** : captures réelles de la plateforme à la place des maquettes.
+
+
 Chaque plan a un identifiant. **IA-xx** = image ou clip généré par IA (prompts dans `prompts-ia.md`). **C-xx** = capture de la plateforme. **M** = motion design Remotion (rien à fournir). Les fichiers livrés sont déposés dans `video/public/ia/` et `video/public/captures/`, puis déclarés dans `video/src/media.ts`.
 
 Format de tous les médias : 16:9, 1920×1080 minimum. Les clips IA durent 5 à 8 s (la composition les coupe ou les ralentit). Pas de son utile dans les clips (la voix off et la musique sont ajoutées par ailleurs).

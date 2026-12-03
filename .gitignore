@@ -53,3 +53,4 @@ next-env.d.ts
 /video/out
 /video/public/voice
 /video/.env
+/video/public/stock

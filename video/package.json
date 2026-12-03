@@ -5,9 +5,12 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "voices": "node scripts/make-voices.mjs",
-    "render": "remotion render src/index.ts Teaser out/teaser.mp4",
-    "render:silent": "remotion render src/index.ts TeaserSilent out/teaser-sans-son.mp4",
-    "still": "remotion still src/index.ts Teaser out/still.png"
+    "render": "npm run render:muted && npm run mix",
+    "render:silent": "npm run render:muted && npm run mix",
+    "still": "remotion still src/index.ts Teaser out/still.png",
+    "stock": "node scripts/fetch-stock.mjs",
+    "render:muted": "remotion render src/index.ts Teaser out/video-only.mp4 --crf=23 --concurrency=8 --muted",
+    "mix": "node scripts/mix-audio.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.548",

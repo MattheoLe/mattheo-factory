@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Img,
+  Loop,
   OffthreadVideo,
   Sequence,
   interpolate,
@@ -16,6 +17,8 @@ import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import script from "./script.json";
 import durations from "./durations.json";
 import { media, shotLabels } from "./media";
+import { mocks } from "./Mocks";
+import stockDurations from "./stock-durations.json";
 import { sceneFrames } from "./timing";
 
 const poppins = loadPoppins("normal", { weights: ["600", "800"], subsets: ["latin"] }).fontFamily;
@@ -59,12 +62,12 @@ const Capsule = ({ text, delay, strong }: { text: string; delay: number; strong?
         transform: `translateY(${(1 - p) * 24}px)`,
         fontFamily: inter,
         fontWeight: 600,
-        fontSize: 34,
+        fontSize: 28,
         color: strong ? "var(--on-primary)" : "var(--text)",
         background: strong ? "var(--primary)" : "var(--surface-2)",
         border: "1px solid var(--border)",
         borderRadius: 999,
-        padding: "12px 30px",
+        padding: "8px 26px",
         width: "fit-content",
       }}
     >
@@ -75,23 +78,25 @@ const Capsule = ({ text, delay, strong }: { text: string; delay: number; strong?
 
 /* --------------------------------- media ---------------------------------- */
 
-const MediaPanel = ({ shots, frames }: { shots: string[]; frames: number }) => {
+const MediaPanel = ({ shots, frames, full }: { shots: string[]; frames: number; full?: boolean }) => {
   const frame = useCurrentFrame();
   const idx = Math.min(shots.length - 1, Math.floor((frame / frames) * shots.length));
   const id = shots[idx] ?? "";
   const m = media[id];
   const fade = interpolate(frame % Math.max(1, Math.floor(frames / shots.length)), [0, 12], [0, 1], { extrapolateRight: "clamp" });
   const box: React.CSSProperties = {
-    width: 860,
-    height: 560,
-    borderRadius: 20,
+    width: full ? 1920 : 800,
+    height: full ? 1080 : 540,
+    borderRadius: full ? 0 : 20,
     overflow: "hidden",
     border: "1px solid var(--border)",
     background: "var(--surface)",
     opacity: fade,
     position: "relative",
   };
-  if (m?.kind === "video") return <div style={box}><OffthreadVideo src={staticFile(m.file)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>;
+  const mock = mocks[id];
+  if (mock) return <div style={{ ...box, background: "var(--surface)" }}>{mock()}</div>;
+  if (m?.kind === "video") return <div style={box}><Loop durationInFrames={Math.max(30, Math.floor(((stockDurations as Record<string, number>)[id] ?? 10) * 30) - 2)}><OffthreadVideo src={staticFile(m.file)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /></Loop></div>;
   if (m?.kind === "image") return <div style={box}><Img src={staticFile(m.file)} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>;
   return (
     <div style={{ ...box, background: "var(--surface-2)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 20, fontFamily: inter }}>
@@ -141,6 +146,12 @@ const SceneView = ({ scene, frames, subtitles }: { scene: Scene; frames: number;
 
   return (
     <AbsoluteFill style={{ opacity: out }}>
+      {scene.fullBleed ? (
+        <AbsoluteFill>
+          <MediaPanel shots={scene.shots} frames={frames} full />
+          <AbsoluteFill style={{ background: "var(--bg)", opacity: 0.62 }} />
+        </AbsoluteFill>
+      ) : null}
       <div style={{ position: "absolute", left: 120, top: 80, display: "flex", alignItems: "center", gap: 16 }}>
         <Logotype size={34} />
       </div>
@@ -149,26 +160,29 @@ const SceneView = ({ scene, frames, subtitles }: { scene: Scene; frames: number;
           <div style={{ transform: `scale(${0.9 + 0.1 * enter})`, opacity: enter }}><Logotype size={170} /></div>
           <div style={{ fontFamily: inter, fontSize: 34, color: "var(--text-muted)" }}>J'explore. J'imagine. Je construis.</div>
           <Capsule text={scene.beats[0] ?? ""} delay={lead * fps + 20} strong />
+          <div style={{ position: "absolute", bottom: 190, fontFamily: inter, fontSize: 24, color: "var(--text-muted)" }}>Images d'illustration (Pexels), cas fictifs.</div>
         </AbsoluteFill>
       ) : (
         <>
-          <div style={{ position: "absolute", left: 120, top: 250, width: 880, opacity: enter, transform: `translateX(${(1 - enter) * -40}px)` }}>
+          <div style={{ position: "absolute", left: 120, top: 220, width: 760, opacity: enter, transform: `translateX(${(1 - enter) * -40}px)` }}>
             <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: inter, fontWeight: 600, fontSize: 24, letterSpacing: "0.25em", color: "var(--text-muted)" }}>
               <span style={{ width: 14, height: 14, borderRadius: 999, background: "var(--accent)", boxShadow: "0 0 24px var(--signal-glow)" }} />
               {scene.supertitle}
             </div>
-            <div style={{ fontFamily: poppins, fontWeight: 800, fontSize: 104, letterSpacing: "-0.03em", lineHeight: 0.95, color: "var(--text)", marginTop: 30 }}>
+            <div style={{ fontFamily: poppins, fontWeight: 800, fontSize: 92, letterSpacing: "-0.03em", lineHeight: 0.95, color: "var(--text)", marginTop: 30 }}>
               {scene.title}
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 50 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 36 }}>
               {scene.beats.map((b, i) => (
                 <Capsule key={b} text={b} delay={lead * fps + i * step} />
               ))}
             </div>
           </div>
-          <div style={{ position: "absolute", right: 120, top: 250 }}>
-            <MediaPanel shots={scene.shots} frames={frames} />
-          </div>
+          {scene.fullBleed ? null : (
+            <div style={{ position: "absolute", right: 120, top: 250 }}>
+              <MediaPanel shots={scene.shots} frames={frames} />
+            </div>
+          )}
         </>
       )}
       {subtitles ? <Subtitles scene={scene} lead={lead} seconds={seconds} /> : null}
