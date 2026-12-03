@@ -1,0 +1,24 @@
+{
+  "name": "building-things-video",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "voices": "node scripts/make-voices.mjs",
+    "render": "npm run render:muted && npm run mix",
+    "render:silent": "npm run render:muted && npm run mix",
+    "still": "remotion still src/index.ts Teaser out/still.png",
+    "stock": "node scripts/fetch-stock.mjs",
+    "render:muted": "remotion render src/index.ts Teaser out/video-only.mp4 --crf=23 --concurrency=8 --muted",
+    "mix": "node scripts/mix-audio.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "typescript": "^7.0.2"
+  }
+}

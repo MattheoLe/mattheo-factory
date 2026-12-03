@@ -1,0 +1,46 @@
+{
+  "t1-accroche": {
+    "file": "voice/t1-accroche.wav",
+    "seconds": 8.35
+  },
+  "t2-promesse": {
+    "file": "voice/t2-promesse.wav",
+    "seconds": 5.07
+  },
+  "t3-titre": {
+    "file": "voice/t3-titre.wav",
+    "seconds": 6.43
+  },
+  "t4-gains": {
+    "file": "voice/t4-gains.wav",
+    "seconds": 7.18
+  },
+  "t5-expert": {
+    "file": "voice/t5-expert.wav",
+    "seconds": 7.09
+  },
+  "t6-journee": {
+    "file": "voice/t6-journee.wav",
+    "seconds": 5.76
+  },
+  "t7-fin": {
+    "file": "voice/t7-fin.wav",
+    "seconds": 4.26
+  },
+  "t1-bienvenue": {
+    "file": "voice/t1-bienvenue.wav",
+    "seconds": 5.26
+  },
+  "t2-constat": {
+    "file": "voice/t2-constat.wav",
+    "seconds": 6.39
+  },
+  "t3-programme": {
+    "file": "voice/t3-programme.wav",
+    "seconds": 12.67
+  },
+  "t4-fin": {
+    "file": "voice/t4-fin.wav",
+    "seconds": 3.98
+  }
+}
