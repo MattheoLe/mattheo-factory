@@ -9,6 +9,7 @@ Offre : formations de **7 h** (présentiel ou visio) pour élus, 3 niveaux (N1 b
 - [x] 9 kits de cas pratiques (commune fictive Valmont-sur-Aure), jeu « Humain ou IA ? » avec grille imprimable : `docs/formations/elus-socle/cas/`
 - [x] Dossier pour l'organisme : fiches programme N1, N2 (7 délégations), N3, référentiel de compétences, proposition commerciale, fond théorique du N1, évaluation et satisfaction : `docs/formations/elus-socle/offre/`
 - [x] Pages de synthèse (`docs/collectivites-programme.html`) ; deck et document de déroulé publiés comme artefacts
+- [x] PDF de présentation du programme pour l'organisme (6 pages, DA claire) : `docs/formations/elus-socle/pdf/programme.html` → `programme-formation-ia-elus.pdf`. Reste à compléter : profil du formateur, contact, lien vidéo, nom de l'organisme
 - [ ] Mémo des faits à vérifier (`offre/memo-faits-a-verifier.md`) : agent encore en cours, fichier pas encore dans le dépôt
 - [ ] Relecture critique du dossier (regard « responsable qualité de l'organisme »)
 - [ ] Relire les kits et fiches : contenu généré, non relu ; plusieurs faits « à vérifier » (permis minibus, connexions des assistants, dates des appareils, indicateurs de la certification qualité, financement des élus)
