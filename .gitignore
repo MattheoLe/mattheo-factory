@@ -54,3 +54,8 @@ next-env.d.ts
 /video/public/voice
 /video/.env
 /video/public/stock
+
+# demo recordings (ADR-020): too heavy for Git
+/public/demos/*/*.mp4
+/public/demos/*/*.webm
+/public/demos/*/*.mov

@@ -1,0 +1,31 @@
+---
+title: Le mail de synthèse à l'équipe
+order: 12
+duration: 7
+tool: Assistant IA (texte)
+objective: Obtenir un mail prêt à relire, puis le retoucher en une phrase.
+steps:
+  - On reste dans la même conversation.
+  - Un élu dicte la demande de mail.
+  - La salle relit le mail à voix haute.
+  - "On demande une retouche : plus court, ou plus chaleureux."
+prompts:
+  - label: Le mail
+    text: |
+      Rôle : Tu es le directeur général des services de la commune de Valmont-sur-Aure, qui écrit à toute l'équipe municipale.
+      Contexte : Une décision a été prise en réunion : la commune achète un mini-bus. Les tâches et leur ordre de priorité sont dans la conversation ci-dessus. La maire a demandé un mail dès le lendemain.
+      Tâche : Rédige un mail pour annoncer la décision, rappeler qui fait quoi et pour quand, et remercier les participants.
+      Format : un objet de mail, puis un message de 150 mots maximum, avec une courte liste des actions.
+      Ton : professionnel, chaleureux, simple. Vouvoiement.
+  - label: La retouche
+    text: |
+      Rends-le plus court et ajoute une phrase pour rassurer sur le budget.
+observe:
+  - Les échéances du mail sont-elles celles de la réunion ?
+  - Le mail a-t-il promis un budget ou une date que personne n'a donnés ?
+question: Qui signe ce mail, et qui en est responsable ?
+planB: Mail attendu imprimé sur la fiche formateur.
+video: conseil-mail.mp4
+---
+
+Même réunion fictive que la fiche « Résumer la réunion du conseil ».

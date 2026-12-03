@@ -1,7 +1,7 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { useRef } from "react";
+import { useRef, type RefObject } from "react";
 import { LiveJoin, useLiveActivity } from "@/components/live/LiveHost";
 import { useSession } from "@/components/presenter/SessionContext";
 import { useDeckStore } from "@/components/presenter/useDeckStore";
@@ -35,6 +35,18 @@ function percentages(options: string[], counts: Counts) {
     total,
     share: (option: string) => (total ? Math.round(((counts[option] ?? 0) / total) * 100) : 0),
   };
+}
+
+/** Read-only counts of a poll (hands + phones), e.g. to pick the leader (ADR-021). */
+export function usePollResults(ref: RefObject<HTMLElement | null>, id: string, options: string[]) {
+  const { deckId } = useSession();
+  const [local] = useDeckStore<Counts>(deckId, `poll:${id}`, EMPTY);
+  const { enabled, results } = useLiveActivity(ref, { id, kind: "poll", options }, { open: false });
+  const counts = combine(options, local, enabled ? results : null);
+  const total = options.reduce((sum, option) => sum + (counts[option] ?? 0), 0);
+  const top = Math.max(0, ...options.map((option) => counts[option] ?? 0));
+  const leaders = top > 0 ? options.filter((option) => (counts[option] ?? 0) === top) : [];
+  return { counts, total, leaders };
 }
 
 /**

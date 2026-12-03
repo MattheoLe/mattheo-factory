@@ -1,0 +1,277 @@
+/*
+ * Demo sheets (ADR-019 / 020 / 021). Sizes in cqw inside slides, tokens only.
+ */
+
+.demo-stage {
+  position: relative;
+  display: grid;
+  gap: 1.6cqw;
+  margin-top: 1.6cqw;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 2.4cqw;
+  align-items: start;
+}
+
+.demo-steps {
+  display: grid;
+  gap: 1.2cqw;
+  list-style: none;
+  padding: 0;
+  counter-reset: demo-step;
+}
+
+.demo-steps > li {
+  position: relative;
+  min-height: 3.6cqw;
+  padding: 0.7cqw 0 0.7cqw 5cqw;
+  font-size: 2cqw;
+  line-height: 1.3;
+  counter-increment: demo-step;
+}
+
+.demo-steps > li::before {
+  content: counter(demo-step);
+  position: absolute;
+  left: 0;
+  top: 0.2cqw;
+  display: grid;
+  place-items: center;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.8cqw;
+}
+
+.demo-prompts {
+  display: grid;
+  gap: 1.2cqw;
+}
+
+.demo-prompt {
+  border: 1px solid var(--border);
+  border-radius: 1.4cqw;
+  background-color: var(--surface);
+  padding: 1.4cqw 1.8cqw;
+}
+
+.demo-prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+  margin-bottom: 0.8cqw;
+}
+
+.demo-prompt-label {
+  font-size: 1.15cqw;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.demo-prompt-text {
+  font-size: 1.55cqw;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.demo-copy,
+.demo-switch,
+.demo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6cqw;
+  padding: 0.5cqw 1.2cqw;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 1.2cqw;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demo-copy:hover,
+.demo-switch:hover,
+.demo-chip:hover {
+  border-color: var(--primary);
+}
+
+.demo-copy .demo-copy-done,
+.demo-copy[data-copied] .demo-copy-idle,
+.demo-copy[data-copied] .demo-copy-icon {
+  display: none;
+}
+
+.demo-copy[data-copied] .demo-copy-done {
+  display: inline;
+}
+
+.demo-switch {
+  justify-self: end;
+  font-size: 1.3cqw;
+}
+
+.demo-switch[aria-pressed="true"] {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.demo-switch-hint {
+  padding: 0 0.6cqw;
+  border-radius: 0.4cqw;
+  background-color: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 1cqw;
+}
+
+.demo-switch[aria-pressed="true"] .demo-switch-hint {
+  background-color: transparent;
+  color: var(--on-primary);
+}
+
+.demo-video {
+  width: 100%;
+  max-height: 46cqw;
+  border-radius: 1.4cqw;
+  background-color: var(--surface-2);
+}
+
+.demo-video-missing {
+  display: grid;
+  justify-items: center;
+  gap: 1cqw;
+  padding: 5cqw 2cqw;
+  border: 1px dashed var(--border);
+  border-radius: 1.4cqw;
+  background-color: var(--surface);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* On regarde */
+.demo-observe {
+  display: grid;
+  gap: 1.3cqw;
+  max-width: 80%;
+  list-style: none;
+  padding: 0;
+  font-size: 2.2cqw;
+  line-height: 1.35;
+}
+
+.demo-observe > li {
+  padding-left: 3cqw;
+  position: relative;
+}
+
+.demo-observe > li::before {
+  content: "";
+  position: absolute;
+  left: 0.4cqw;
+  top: 0.75em;
+  width: 1.4cqw;
+  height: 0.18cqw;
+  border-radius: 999px;
+  background-color: var(--primary);
+}
+
+.demo-question {
+  margin-top: 3cqw;
+  padding: 2cqw 2.4cqw;
+  border-left: 0.5cqw solid var(--primary);
+  border-radius: 0 1.4cqw 1.4cqw 0;
+  background-color: var(--surface);
+}
+
+/* Vote */
+.demo-vote {
+  display: grid;
+  gap: 1.6cqw;
+}
+
+.demo-vote-decision {
+  display: grid;
+  gap: 1cqw;
+}
+
+.demo-vote-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8cqw;
+}
+
+.demo-chip[aria-pressed="true"] {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.demo-chip[data-leader]:not([aria-pressed="true"]) {
+  border-color: var(--accent);
+}
+
+/* Presenter notes: prompts keep their look in the small panel */
+.presenter-notes-body .demo-prompt {
+  margin-block: 0.8em;
+  padding: 0.8em 1em;
+}
+
+.presenter-notes-body .demo-prompt-text {
+  font-size: 0.95em;
+}
+
+.presenter-notes-body .demo-copy {
+  font-size: 0.85em;
+  padding: 0.3em 0.9em;
+}
+
+.presenter-notes-body .demo-prompt-label {
+  font-size: 0.75em;
+}
+
+/* Compact headings so a full sheet fits one 16:9 slide */
+.slide-body:has(> .demo-stage) {
+  justify-content: flex-start;
+  gap: 1.2cqw;
+  padding-top: 4.5cqw;
+}
+
+.demo-title {
+  font-size: 3.4cqw;
+  line-height: 1;
+}
+
+.demo-lead {
+  font-size: 1.8cqw;
+  max-width: 80%;
+}
+
+.slide-body:has(> .demo-stage) .demo-stage {
+  margin-top: 0;
+  gap: 1cqw;
+}
+
+.slide-body:has(> .demo-stage) .demo-steps > li {
+  font-size: 1.85cqw;
+  padding-top: 0.5cqw;
+  padding-bottom: 0.5cqw;
+}
+
+.slide-body:has(> .demo-stage) .demo-prompt-text {
+  font-size: 1.4cqw;
+}
+
+.demo-question .s-title {
+  font-size: 3.2cqw;
+}

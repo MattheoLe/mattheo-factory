@@ -1,6 +1,10 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { Audience } from "@/components/adapt/Audience";
 import { Format } from "@/components/adapt/Format";
+import { ChoiceGate } from "@/components/demo/ChoiceGate";
+import { CopyPrompt } from "@/components/demo/CopyPrompt";
+import { DemoSheet } from "@/components/demo/DemoSheet";
+import { DemoVote } from "@/components/demo/DemoVote";
 import { Leaderboard, Live } from "@/components/live/LiveHost";
 import { Level } from "@/components/adapt/Level";
 import { SignalDot, Tag, TechStar } from "@/components/brand";
@@ -45,6 +49,10 @@ export const mdxComponents = {
   Format,
   Live,
   Leaderboard,
+  DemoSheet,
+  DemoVote,
+  ChoiceGate,
+  CopyPrompt,
   Card,
   Columns,
   Points,

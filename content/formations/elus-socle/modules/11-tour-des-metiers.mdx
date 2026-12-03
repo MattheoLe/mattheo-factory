@@ -1,0 +1,35 @@
+---
+title: "Tour des métiers : le vote de la salle"
+kind: action
+duration: 50
+---
+
+<Slide layout="section" kicker="Tour des métiers">
+
+# Quel cas voulez-vous voir ?
+
+<Notes>
+
+Cinq cas flash de 10 minutes (finances, culture, social, urbanisme, vie locale). La salle vote, le formateur décide : le vote est consultatif. Sans choix validé, **tous** les cas défilent.
+
+</Notes>
+
+</Slide>
+
+<Slide kicker="Vote de la salle">
+
+<DemoVote id="tour-metiers" fiches={["finances", "culture", "social", "urbanisme", "mail-agenda"]} pick={5} prompt="Quel cas voulez-vous voir ?" />
+
+<Notes>
+
+Laisser voter (téléphone ou mains levées). Puis cliquer sur les cas à jouer, dans l'ordre : la limite est `pick`. En cas d'égalité, « Tirer au sort ». « Tout jouer » rétablit les cinq. Ajuster selon le temps restant.
+
+</Notes>
+
+</Slide>
+
+<ChoiceGate vote="tour-metiers" fiche="finances"><DemoSheet id="finances" /></ChoiceGate>
+<ChoiceGate vote="tour-metiers" fiche="culture"><DemoSheet id="culture" /></ChoiceGate>
+<ChoiceGate vote="tour-metiers" fiche="social"><DemoSheet id="social" /></ChoiceGate>
+<ChoiceGate vote="tour-metiers" fiche="urbanisme"><DemoSheet id="urbanisme" /></ChoiceGate>
+<ChoiceGate vote="tour-metiers" fiche="mail-agenda"><DemoSheet id="mail-agenda" /></ChoiceGate>

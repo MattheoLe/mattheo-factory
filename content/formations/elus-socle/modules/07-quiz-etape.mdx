@@ -1,0 +1,90 @@
+---
+title: "Quiz d'étape et « Humain ou IA ? »"
+kind: quiz
+duration: 30
+---
+
+<Slide layout="title" kicker="Quiz d'étape">
+
+<p className="s-title-xl">5 questions<span className="text-accent">.</span></p>
+
+<Live off><p className="s-lead">Comptez vos bonnes réponses sur vos doigts.</p></Live>
+<Live><p className="s-lead">Sortez vos téléphones : plus vous répondez vite, plus vous marquez de points.</p></Live>
+
+<Notes>
+
+Quiz de mi-journée : un moment ludique, pas un classement qui met mal à l'aise. Si la salle n'aime pas la compétition, ne pas afficher le podium et commenter le résultat de groupe.
+
+</Notes>
+
+</Slide>
+
+<Slide>
+<Quiz label="Question 1 / 5" seconds={30} question="Qui est responsable d'un texte écrit avec l'aide d'une IA et signé par la maire ?" options={["L'IA", "L'éditeur de l'outil", "La maire, qui signe", "Personne"]} answer={2} explanation="Celui qui signe est responsable. L'IA prépare, l'élu relit et décide." />
+</Slide>
+
+<Slide>
+<Quiz label="Question 2 / 5" seconds={30} question="Une IA donne un chiffre précis sans source. Que faites-vous ?" options={["Je le recopie", "Je le vérifie sur une source officielle", "Je demande à la même IA si elle est sûre", "Je l'arrondis"]} answer={1} explanation="La même IA peut se tromper deux fois avec le même aplomb. On vérifie à la source." />
+</Slide>
+
+<Slide>
+<Quiz label="Question 3 / 5" seconds={30} question="Parmi ces informations, laquelle ne confie-t-on jamais à une IA grand public ?" options={["La date d'un conseil", "Le nom et l'adresse d'un habitant avec sa situation", "Le thème d'une affiche", "Un texte de vœux"]} answer={1} explanation="Jamais de nom, d'adresse ni de situation personnelle d'un habitant. On anonymise d'abord." />
+</Slide>
+
+<Slide>
+<Quiz label="Question 4 / 5" seconds={30} question="Une voix au téléphone ressemble à celle du maire et demande un virement urgent. Vous…" options={["Faites le virement, c'est sa voix", "Raccrochez et rappelez au numéro habituel", "Demandez un message écrit", "Transférez à un collègue"]} answer={1} explanation="Une voix peut être fabriquée. On raccroche et on rappelle à un numéro connu." />
+</Slide>
+
+<Slide>
+<Quiz label="Question 5 / 5" seconds={30} question="Que faut-il faire avant de publier une image générée par IA ?" options={["Rien, elle est libre de droits", "La relire de près (mains, détails) et indiquer qu'elle est générée", "La passer en noir et blanc", "La signer"]} answer={1} explanation="On vérifie les défauts et on indique qu'elle est générée avec l'aide d'une IA." />
+</Slide>
+
+<Slide layout="center" kicker="Podium">
+
+<Leaderboard />
+
+<Live off><p className="s-lead">Bravo à tous : le résultat de groupe compte plus que le classement.</p></Live>
+
+</Slide>
+
+<Slide layout="title" kicker="Jeu · Humain ou IA ?">
+
+<p className="s-title-xl">Humain<br />ou IA<span className="text-accent">?</span></p>
+
+<p className="s-lead">Douze éléments : texte, image, voix, vidéo. On vote, puis on révèle.</p>
+
+<Notes>
+
+Jeu « Humain ou IA ? » : déroulé, 12 éléments, corrigé et indices dans `docs/formations/elus-socle/cas/jeu-humain-ou-ia.md` (grille imprimable `jeu-humain-ou-ia-grille.html`). Pour chaque élément : une slide avec l'extrait (`Excerpt`, `Media`, ou lecture directe pour la voix et la vidéo) puis un `Poll` « Humain / IA » (téléphone ou mains levées), on révèle et on lit les indices du kit. Éléments 7 et 11 à sacrifier si on prend du retard. Les médias sont à produire (liste dans le kit).
+
+</Notes>
+
+</Slide>
+
+<Slide kicker="Élément 1 · Texte">
+
+<Excerpt>Chers habitants, au seuil de cette nouvelle année, je tiens à vous adresser mes vœux les plus chaleureux. Ensemble, bâtissons l'avenir de notre commune, dans la confiance et la solidarité.</Excerpt>
+
+<Poll id="humain-ia-1" options={["Humain", "IA"]} prompt="Ce texte a été écrit par…" />
+
+<Notes>
+
+Réponse : **IA**. Indices : formules très générales, aucun détail local, structure parfaitement équilibrée. Message : l'IA écrit pour tout le monde ; un vrai message d'élu contient des détails que seul l'élu connaît.
+
+</Notes>
+
+</Slide>
+
+<Slide kicker="Élément 2 · Image à fournir">
+
+<Media alt="Image à fournir : voir la liste du kit du jeu (éléments 3, 5, 8, 12)" caption="Dupliquer cette slide pour chaque image" />
+
+<Poll id="humain-ia-2" options={["Humain", "IA"]} prompt="Cette image a été faite par…" />
+
+<Notes>
+
+Image à fournir : voir `jeu-humain-ou-ia.md` (éléments 3, 5, 8, 12). Dupliquer cette slide pour chaque image.
+
+</Notes>
+
+</Slide>

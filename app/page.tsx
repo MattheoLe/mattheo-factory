@@ -64,6 +64,9 @@ export default function HomePage() {
               <Play size={20} aria-hidden="true" fill="currentColor" />
               Se former
             </Link>
+            <Tag arrow href="/collectivites">
+              IA pour les élus
+            </Tag>
             <Tag arrow href="/formations/ia-generative/configurer">
               Formation pilote
             </Tag>

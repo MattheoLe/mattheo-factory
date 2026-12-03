@@ -1,0 +1,31 @@
+---
+title: "Vie locale : un mail en anglais de la commune jumelle"
+order: 34
+duration: 10
+tool: Assistant IA (texte)
+objective: Résumer et traduire un mail reçu en anglais, puis répondre dans le bon ton, en vérifiant dates et heures.
+steps:
+  - Le formateur colle le mail reçu (fictif, en anglais).
+  - Un élu dicte la demande de résumé avec les dates limites.
+  - "La salle compare avec le mail : toutes les dates sont-elles bonnes ?"
+  - On demande une réponse courte en anglais qui accepte la visioconférence.
+prompts:
+  - label: Le résumé
+    text: |
+      Rôle : Tu es l'assistant personnel de la maire d'une commune de 3 400 habitants.
+      Contexte : Je suis Hélène Marchand, maire de Valmont-sur-Aure. Je reçois le mail ci-dessous, en anglais, d'une commune jumelle. Je n'ai que deux minutes.
+      Tâche : Résume ce mail et dis-moi précisément ce qu'on attend de moi, avec les dates limites.
+      Format : 5 lignes maximum, puis une liste « Ce que je dois faire » avec des puces, puis une liste « Dates à retenir ». Convertis les heures irlandaises en heure française.
+      Ton : clair, simple, sans jargon.
+  - label: La réponse
+    text: |
+      Écris une réponse courte et chaleureuse en anglais : nous acceptons la visioconférence du jeudi 18 mars, nous confirmons les dates de la visite, et nous reviendrons sur l'hébergement. Propose aussi une version en français pour que je la relise.
+observe:
+  - Le décalage horaire est-il bien appliqué (une heure de moins en Irlande) ?
+  - La date limite du 26 mars tombe-t-elle pendant l'absence de la maire ?
+question: Que faut-il relire à la main avant d'envoyer une réponse écrite par l'IA ?
+planB: Résumé attendu imprimé sur la fiche formateur.
+video: mail-agenda.mp4
+---
+
+**Mail fictif reçu le lundi 15 mars 2027, de Fiona Callaghan, comité de jumelage de Kilbrennan (fictif).** « We would be honoured to send a delegation of eight people to visit your town from Thursday 8 April to Saturday 10 April 2027. We would arrive on Thursday evening and attend a small ceremony on Friday afternoon, followed by a shared meal on Saturday. Could we organise a short video call this week? We suggest Thursday 18 March at 3:00 pm (Irish time), about 45 minutes. If this does not suit you, Friday 19 March at 11:00 am (Irish time). Please let us know by Friday 26 March whether the dates work, and whether our guests could be hosted by local families. Two of our guests are vegetarian and one uses a wheelchair, so a ground-floor venue for the ceremony would be ideal. »

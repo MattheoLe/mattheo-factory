@@ -15,6 +15,7 @@ Offre : formations de **7 h** (présentiel ou visio) pour élus, 3 niveaux (N1 b
 - [ ] Relecture critique du dossier (regard « responsable qualité de l'organisme »)
 - [ ] Relire les kits et fiches : contenu généré, non relu ; plusieurs faits « à vérifier » (permis minibus, connexions des assistants, dates des appareils, indicateurs de la certification qualité, financement des élus)
 - [ ] Trancher : première session via l'organisme ou en direct ; tarifs et modèle de collaboration ; agents hors périmètre ou non ; rangée « Collectivités » dans le catalogue
+- [x] **Plan V3 du hub collectivités** : `docs/PLAN-V3.md` (état des lieux, architecture, 9 étapes, ADR-018 à 023, risques, 15 questions). **À valider avant tout code.**
 - [ ] Phase 2 : support projeté (deck) et contenu `elus-socle` sur la plateforme (spec : `cas/_integration-plateforme.md`, 27 à 36 h estimées), fausses données, visuels et logos
 - [ ] Ouvrir les ADR : parcours à trois niveaux, adaptation seniors, nomenclature `elus-` ; ajouter la clé de public `elus` ; corriger CATALOGUE.md et CONTENT_MODEL.md
 
@@ -119,3 +120,13 @@ Offre : formations de **7 h** (présentiel ou visio) pour élus, 3 niveaux (N1 b
 ## 💡 Idées pour plus tard
 - Récap envoyé aux participants après la session
 - Export PDF du support
+
+## ✅ V3 collectivités (02/12/2026) — voir `docs/PLAN-V3.md`
+- [x] Moteur : audience `elus`, collection `fiches`, DemoSheet, bascule direct/enregistré, vote de la salle, impression
+- [x] Contenu `elus-socle` : 18 modules, 17 fiches de démo
+- [x] Hub `/collectivites`, ligne catalogue, lien accueil ; build 59 pages, lint OK
+- [ ] Enregistrer les vidéos dans `public/demos/elus-socle/`
+- [ ] Déployer sur Vercel + variables Supabase pour le mode téléphone, test à 2–3 téléphones
+- [ ] Jeu « Humain ou IA ? » : fournir les médias ; choisir les outils musique/vidéo
+- [ ] Vérifier les faits (mémo `docs/collectivites/`) ; proposer PRD v0.5
+- [ ] En-tête mobile du hub : le bouton de thème déborde légèrement à 375 px

@@ -1,0 +1,38 @@
+---
+title: "Culture : un planning pour 15 associations"
+order: 31
+duration: 10
+tool: Assistant IA (texte)
+objective: Voir l'IA proposer un planning de salles, puis trouver à la main les conflits qu'elle laisse passer.
+steps:
+  - Le formateur colle les salles, les créneaux et les 15 associations.
+  - Un élu dicte la consigne.
+  - La salle vérifie à la main deux associations de son choix.
+  - On demande à l'IA de se corriger sur l'erreur trouvée.
+prompts:
+  - label: Le planning
+    text: |
+      Tu es l'assistant de l'adjointe à la culture d'une petite commune. Je dois répartir 15 associations dans 4 salles pour une semaine type (janvier à mars). Il y a 3 créneaux par jour : Matin (9h-12h), Après-midi (14h-17h), Soir (18h-21h).
+
+      SALLES
+      S1 Salle des Fêtes : 150 places, scène, sono, vidéoprojecteur, point d'eau, accessible fauteuil. Ouverte : mercredi, vendredi, samedi, dimanche.
+      S2 Salle polyvalente : 50 places, tables, vidéoprojecteur, piano, accessible fauteuil. Ouverte : lundi au vendredi.
+      S3 Salle du Parquet : 40 places, parquet, miroirs, sono, accessible fauteuil. Ouverte : lundi, mardi, jeudi, samedi.
+      S4 Salle des Tilleuls : 25 places, tables, écran télé, évier, NON accessible fauteuil. Ouverte : lundi au vendredi.
+
+      ASSOCIATIONS
+      Les Voix d'Aure, chorale, 35 : jeudi soir, piano. Aure Country, danse, 30 : mardi soir et samedi après-midi, parquet et sono. La Troupe du Lundi, théâtre, 18 : lundi soir, scène. Souffle et Équilibre, yoga, 20 : mardi matin et jeudi matin, salle calme. Les Têtes Blanches, aînés, 40 : mardi et vendredi après-midi, accès fauteuil obligatoire. Gym Douce, 25 : lundi et jeudi matin, accès fauteuil obligatoire. Les Couleurs d'Aure, peinture, 15 : vendredi après-midi, point d'eau et accès fauteuil. Harmonie de Valmont, fanfare, 45 : samedi matin, répétitions bruyantes. Danse en Aure, enfants, 28 : mercredi et samedi après-midi, parquet, finir avant 20h.
+
+      Propose un planning de la semaine. Signale clairement les conflits que tu n'arrives pas à résoudre.
+  - label: La vérification
+    text: |
+      Vérifie ton planning : pour chaque association, contrôle la salle (ouverte ce jour-là, assez de places, matériel demandé, accès fauteuil). Liste toutes les erreurs que tu trouves.
+observe:
+  - Une association est-elle placée dans une salle fermée ce jour-là, ou trop petite ?
+  - L'IA annonce-t-elle « aucun conflit » alors qu'il en reste ?
+question: "Qui décide quand deux associations veulent le même créneau : l'IA ou la maire ?"
+planB: Planning attendu et liste des conflits imprimés sur la fiche formateur.
+video: culture.mp4
+---
+
+Données fictives : salles et associations de Valmont-sur-Aure. Version raccourcie des 15 associations du kit complet (`docs/formations/elus-socle/cas/planning-salles-culture.md`).

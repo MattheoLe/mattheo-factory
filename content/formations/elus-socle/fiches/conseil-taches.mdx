@@ -1,0 +1,31 @@
+---
+title: Les tâches, même celles qu'on n'a pas dites
+order: 11
+duration: 10
+tool: Assistant IA (texte)
+objective: Faire sortir de la réunion une liste de tâches, y compris celles qui sont seulement sous-entendues, puis les trier.
+steps:
+  - "On garde la même conversation : l'IA a déjà lu la réunion."
+  - Un élu dicte la demande de liste de tâches.
+  - La salle compte les tâches qu'elle aurait oubliées.
+  - On demande le tri par urgence, et on le conteste.
+prompts:
+  - label: La liste
+    text: |
+      Rôle : Tu es l'assistant du directeur général des services.
+      Contexte : Dans la conversation ci-dessus, la commune a décidé d'acheter un mini-bus. Certaines tâches sont dites clairement, d'autres sont seulement sous-entendues.
+      Tâche : Extrais toutes les tâches à faire, y compris celles qui ne sont pas dites explicitement (par exemple : permis, assurance, subvention, conseil municipal). Pour chacune, indique qui s'en occupe et pour quand si on le sait, sinon écris « à définir ». Ne garde pas les sujets sans rapport avec le mini-bus.
+      Format : un tableau avec 4 colonnes : Tâche | Responsable | Échéance | Dite ou sous-entendue.
+      Ton : factuel et simple.
+  - label: Le tri
+    text: |
+      Classe les tâches en trois groupes : « Urgent cette semaine », « À faire sous trois semaines », « Plus tard ». La décision doit être présentée au conseil municipal le mois prochain, une subvention a une date limite avant la fin du mois, le choix du véhicule est attendu dans trois semaines. Explique en une phrase pourquoi pour chaque tâche.
+observe:
+  - L'IA a-t-elle trouvé le permis, l'assurance, la borne de recharge, le vote ?
+  - Un responsable ou une échéance a-t-il été inventé ?
+question: Êtes-vous d'accord avec l'ordre proposé ? Qu'est-ce que vous changeriez ?
+planB: Capture du tableau attendu, ou tableau imprimé sur la fiche formateur.
+video: conseil-taches.mp4
+---
+
+Même réunion fictive que la fiche « Résumer la réunion du conseil ».
