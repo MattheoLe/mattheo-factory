@@ -147,3 +147,17 @@ Format : contexte → décision → conséquences. On ajoute, on ne réécrit pa
 
 ## ADR-023 — Hub `/collectivites`
 - Décision : page d'entrée V3 (principe, parcours N1/N2/N3, journée matin/après-midi, délégations dans `lib/collectivites.ts`, formats salle/visio), lien depuis l'accueil et ligne « Collectivités » du catalogue.
+
+## ADR-029 — Bibliothèque de cas : on choisit les cas, pas une suite fixe
+- Décision : tous les cas de `elus-socle` vivent dans un seul module (`08-les-cas`, composant `CaseLibrary`). Le formateur choisit et ordonne les cas au configurateur ; le choix voyage dans l'URL (`cas=conseil,culture,…`, cohérent avec l'ADR-003). La session ne contient que ces cas ; la touche C ouvre un menu pour sauter à un cas.
+- Pourquoi : la durée et l'intérêt varient selon le public ; une suite fixe obligeait à sauter des modules à la main.
+- Conséquences : `lib/cases.ts` est la source des cas, durées et pause. La pause se place d'elle-même vers la mi-journée.
+- Numérotation : les ADR proposés dans `PLAN-DECK-IFELC.md` (024 à 028) restent à renuméroter à partir de 032.
+
+## ADR-030 — `AgentStage` : une scène d'agents réutilisable
+- Décision : composant `AgentStage` + scènes de données dans `lib/agent-scenes.ts` (couloirs d'agents nommés, tableau salles × jours ou 4 colonnes, brouillons). Animation par étapes (`Step`) en CSS seul, désactivée sous `prefers-reduced-motion`. Deux scènes : `culture-planning`, `conseil-enregistre`.
+- Nouveau token `--danger` (rouge des conflits), clair et sombre, **dérivé, à valider** (voir `DA.md`).
+
+## ADR-031 — Ressources des cas générées depuis les kits
+- Décision : `scripts/build-resources.mjs` lit `docs/formations/elus-socle/cas/*.md` (section « Données fournies ») et produit `public/ressources/<formation>/<groupe>/*.txt|csv` et `lib/resources.generated.ts`. Pages imprimables `/formations/<slug>/ressources[/<groupe>]` (CSS d'impression `styles/print.css`). Le script retire tout contenu réservé au formateur (corrigés, « raté », versions de référence).
+- À relancer après toute modification des kits. Données entièrement fictives.

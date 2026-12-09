@@ -124,6 +124,8 @@ Offre : formations de **7 h** (présentiel ou visio) pour élus, 3 niveaux (N1 b
 
 ## 🔄 En cours — Deck formateurs IFELC, fiche 12 (8 h) (09/12/2026)
 - [x] **Plan** : `docs/PLAN-DECK-IFELC.md` (journée de 8 h, deux modes de pratique, visio, deux animateurs, réutilisable / manquant, 9 étapes, ADR-024 à 028 proposés, risques, 15 questions). **À valider avant tout code.**
+- [x] **Correctifs elus-socle (09/12/2026), branche `claude/deck-formateurs-ifelc-37fed3`** : (1) `AgentStage` (culture, conseil enregistré) ; (2) ressources par cas, pages imprimables et téléchargements ; (3) choix des cas (`cas=`, menu C) ; (4) carte du hub et ligne « À la une : collectivités » ; (5) passe éditoriale. ADR-029 à 031.
+- [ ] Reste à faire sur ces correctifs : médias du jeu « Humain ou IA ? » (éléments 3 à 12), validation du token `--danger`, report sur `elus-ifelc`, relecture en vrai sur grand écran et fenêtre présentateur.
 - [ ] Étapes 0 à 8 du plan (prérequis : mise en ligne Vercel + Supabase)
 
 ## ✅ V3 collectivités (02/12/2026) — voir `docs/PLAN-V3.md`
