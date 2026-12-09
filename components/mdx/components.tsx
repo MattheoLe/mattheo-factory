@@ -3,6 +3,7 @@ import { Audience } from "@/components/adapt/Audience";
 import { Format } from "@/components/adapt/Format";
 import { ChoiceGate } from "@/components/demo/ChoiceGate";
 import { CopyPrompt } from "@/components/demo/CopyPrompt";
+import { CaseLibrary } from "@/components/demo/CaseLibrary";
 import { DemoSheet } from "@/components/demo/DemoSheet";
 import { DemoVote } from "@/components/demo/DemoVote";
 import { Leaderboard, Live } from "@/components/live/LiveHost";
@@ -50,6 +51,7 @@ export const mdxComponents = {
   Live,
   Leaderboard,
   DemoSheet,
+  CaseLibrary,
   DemoVote,
   ChoiceGate,
   CopyPrompt,
