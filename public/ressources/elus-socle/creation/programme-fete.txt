@@ -1,0 +1,28 @@
+﻿Programme fictif de la fête du village
+
+À projeter et à envoyer aux élus (papier ou message) avant le début.
+
+Fête d'été de Valmont-sur-Aure
+- Date : samedi 26 juin 2027
+- Lieu : Place des Tilleuls et salle des fêtes de Valmont-sur-Aure
+- Horaires :
+  - 10 h 00 : ouverture des stands et marché des producteurs
+  - 12 h 30 : repas champêtre (sur inscription, 12 € adulte, 6 € enfant)
+  - 15 h 00 : jeux pour enfants et tournoi de pétanque
+  - 18 h 00 : concert de la fanfare
+  - 22 h 30 : feu d'artifice
+- Associations présentes : Les Joyeux Boulistes, la Fanfare de l'Aure, le Comité des fêtes, l'association Les Petits Tilleuls (jeux enfants)
+- Contact et inscription repas : mairie@valmont-sur-aure.example, 01 23 45 67 89 (numéro fictif)
+- Gratuité : entrée libre, buvette sur place
+
+Mentions obligatoires à faire figurer (fictives mais réalistes) :
+- « Mairie de Valmont-sur-Aure » et son adresse : 1 place de la Mairie, 99999 Valmont-sur-Aure
+- « Ne pas jeter sur la voie publique »
+- « Visuel généré avec l'aide d'une IA »
+- « Entrée libre » ; mention « En cas de pluie, repli à la salle des fêtes »
+
+Charte graphique simple de la commune (en mots) :
+- Couleurs : bleu rivière (dominant), jaune soleil (accent), blanc cassé pour les fonds
+- Style : chaleureux, convivial, un peu illustré, pas trop chargé
+- Police : lettres rondes, très lisibles, gros titres
+- Logo : un tilleul stylisé dans un cercle bleu ()

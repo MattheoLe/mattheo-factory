@@ -508,3 +508,14 @@
   font-size: 14px;
   color: var(--text-muted);
 }
+
+/* Link to the case resources on a demo slide */
+.demo-resources {
+  display: inline-block;
+  width: fit-content;
+  font-size: 1.7cqw;
+  font-weight: 600;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}

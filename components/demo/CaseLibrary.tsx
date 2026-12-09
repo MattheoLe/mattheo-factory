@@ -24,27 +24,27 @@ const BODY: Record<string, ReactNode> = {
           </p>
         </Notes>
       </Slide>
-      <DemoSheet id="conseil-resume" />
+      <DemoSheet id="conseil-resume" resources="conseil" />
       <DemoSheet id="conseil-taches" />
       <DemoSheet id="conseil-mail" />
       <AgentStage scene="conseil-enregistre" />
     </>
   ),
-  vehicule: <DemoSheet id="vehicule-criteres" />,
+  vehicule: <DemoSheet id="vehicule-criteres" resources="vehicule" />,
   voeux: <DemoSheet id="voeux" />,
-  finances: <DemoSheet id="finances" />,
+  finances: <DemoSheet id="finances" resources="finances" />,
   culture: (
     <>
-      <DemoSheet id="culture" />
+      <DemoSheet id="culture" resources="culture" />
       <AgentStage scene="culture-planning" />
     </>
   ),
-  social: <DemoSheet id="social" />,
-  urbanisme: <DemoSheet id="urbanisme" />,
-  "vie-locale": <DemoSheet id="mail-agenda" />,
+  social: <DemoSheet id="social" resources="social" />,
+  urbanisme: <DemoSheet id="urbanisme" resources="urbanisme" />,
+  "vie-locale": <DemoSheet id="mail-agenda" resources="vie-locale" />,
   creation: (
     <>
-      <DemoSheet id="affiche" />
+      <DemoSheet id="affiche" resources="creation" />
       <Slide kicker="Et si on animait tout cela ?">
         <h2 className="s-title">Musique et vidéo pour la même fête</h2>
         <Points>
