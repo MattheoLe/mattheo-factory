@@ -122,6 +122,10 @@ Offre : formations de **7 h** (présentiel ou visio) pour élus, 3 niveaux (N1 b
 - Récap envoyé aux participants après la session
 - Export PDF du support
 
+## 🔄 En cours — Deck formateurs IFELC, fiche 12 (8 h) (09/12/2026)
+- [x] **Plan** : `docs/PLAN-DECK-IFELC.md` (journée de 8 h, deux modes de pratique, visio, deux animateurs, réutilisable / manquant, 9 étapes, ADR-024 à 028 proposés, risques, 15 questions). **À valider avant tout code.**
+- [ ] Étapes 0 à 8 du plan (prérequis : mise en ligne Vercel + Supabase)
+
 ## ✅ V3 collectivités (02/12/2026) — voir `docs/PLAN-V3.md`
 - [x] Moteur : audience `elus`, collection `fiches`, DemoSheet, bascule direct/enregistré, vote de la salle, impression
 - [x] Contenu `elus-socle` : 18 modules, 17 fiches de démo
