@@ -514,6 +514,12 @@ function PresenterPanel({
           <button type="button" className="presenter-button" onClick={onNext} aria-label="Suivante">
             <ChevronRight size={18} aria-hidden="true" />
           </button>
+          {hasCases && (
+            <button type="button" className="presenter-button" onClick={onToggleCases} title="Bibliothèque de cas (C)">
+              <Library size={18} aria-hidden="true" />
+              <span>Cas</span>
+            </button>
+          )}
           <button
             type="button"
             className="presenter-button"

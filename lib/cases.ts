@@ -31,15 +31,15 @@ export const DELEGATION_LABEL: Record<string, string> = {
 
 /** Default order = the order of the 7 h day (legacy modules 08 to 12). */
 export const CASES: CaseDef[] = [
-  { id: "conseil", title: "Du conseil à la décision : résumer, trier, écrire", delegation: "tous", minutes: 28, fiches: ["conseil-resume", "conseil-taches", "conseil-mail"] },
-  { id: "vehicule", title: "Choisir un véhicule sans être expert", delegation: "tous", minutes: 17, fiches: ["vehicule-criteres"] },
+  { id: "conseil", title: "Du conseil à la décision : résumer, trier, écrire", delegation: "tous", minutes: 33, fiches: ["conseil-resume", "conseil-taches", "conseil-mail"] },
+  { id: "vehicule", title: "Choisir un véhicule sans être expert", delegation: "tous", minutes: 12, fiches: ["vehicule-criteres"] },
   { id: "voeux", title: "Des vœux qui sonnent comme moi", delegation: "tous", minutes: 15, fiches: ["voeux"] },
   { id: "finances", title: "Finances : lire un règlement de subvention", delegation: "finances", minutes: 10, fiches: ["finances"] },
-  { id: "culture", title: "Culture : un planning pour 15 associations", delegation: "culture", minutes: 10, fiches: ["culture"] },
+  { id: "culture", title: "Culture : un planning pour 15 associations", delegation: "culture", minutes: 15, fiches: ["culture"] },
   { id: "social", title: "Social : un courrier clair pour tous", delegation: "solidarites", minutes: 10, fiches: ["social"] },
   { id: "urbanisme", title: "Urbanisme : 20 observations d'habitants", delegation: "urbanisme", minutes: 10, fiches: ["urbanisme"] },
   { id: "vie-locale", title: "Vie locale : un mail de la commune jumelle", delegation: "vie", minutes: 10, fiches: ["mail-agenda"] },
-  { id: "creation", title: "Création : affiche, musique, vidéo", delegation: "communication", minutes: 25, fiches: ["affiche"] },
+  { id: "creation", title: "Création : affiche, musique, vidéo", delegation: "communication", minutes: 20, fiches: ["affiche"] },
 ];
 
 export const DEFAULT_CASES = CASES.map((item) => item.id);

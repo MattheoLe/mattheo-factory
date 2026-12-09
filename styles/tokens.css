@@ -38,6 +38,7 @@
   --link: var(--c-cobalt);
   --on-primary: var(--c-white); /* (derived) text on cobalt, ~5.2:1 */
   --on-accent: var(--c-night); /* (derived) text on orange, ~6.7:1 */
+  --danger: #b42318; /* (derived) alert / conflict, ~6.6:1 on --bg. Not in the DA boards: to validate */
 
   --grad-main: linear-gradient(135deg, var(--c-cobalt) 0%, var(--c-cyan) 100%);
   --grad-deep: linear-gradient(135deg, var(--c-night) 0%, var(--c-cobalt) 100%); /* (derived) same as dark, ADR-007 */
@@ -76,6 +77,7 @@
   --link: var(--c-cyan); /* cobalt too dark for body text on night */
   --on-primary: var(--c-white);
   --on-accent: var(--c-night);
+  --danger: #ff7a70; /* (derived) alert / conflict, ~8:1 on night. Not in the DA boards: to validate */
 
   --grad-main: linear-gradient(135deg, var(--c-cobalt) 0%, var(--c-cyan) 100%);
   --grad-deep: linear-gradient(135deg, var(--c-night) 0%, var(--c-cobalt) 100%);

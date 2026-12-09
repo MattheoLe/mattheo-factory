@@ -3,6 +3,7 @@ import { Notes } from "@/components/presenter/Notes";
 import { Slide } from "@/components/presenter/Slide";
 import { Points } from "@/components/pedagogy/Layout";
 import { CASES } from "@/lib/cases";
+import { AgentStage } from "./AgentStage";
 import { DemoSheet } from "./DemoSheet";
 import { CaseSequence } from "./CaseSequence";
 
@@ -26,12 +27,18 @@ const BODY: Record<string, ReactNode> = {
       <DemoSheet id="conseil-resume" />
       <DemoSheet id="conseil-taches" />
       <DemoSheet id="conseil-mail" />
+      <AgentStage scene="conseil-enregistre" />
     </>
   ),
   vehicule: <DemoSheet id="vehicule-criteres" />,
   voeux: <DemoSheet id="voeux" />,
   finances: <DemoSheet id="finances" />,
-  culture: <DemoSheet id="culture" />,
+  culture: (
+    <>
+      <DemoSheet id="culture" />
+      <AgentStage scene="culture-planning" />
+    </>
+  ),
   social: <DemoSheet id="social" />,
   urbanisme: <DemoSheet id="urbanisme" />,
   "vie-locale": <DemoSheet id="mail-agenda" />,
