@@ -36,6 +36,8 @@ const PILLARS = [
 
 const EMPTY_LIST: string[] = [];
 
+const isCollectivites = (formation: CatalogueFormation) => formation.tags.includes("collectivites");
+
 function isAvailable(formation: CatalogueFormation) {
   return formation.episodes.length > 0;
 }
@@ -97,6 +99,17 @@ export function Catalogue({ formations }: { formations: CatalogueFormation[] }) 
       <main id="formations" className="catalogue-rows">
         <ResumeRow formations={formations.filter(isAvailable)} />
 
+        <Row title="À la une : collectivités">
+          <li>
+            <HubTile />
+          </li>
+          {formations.filter(isCollectivites).map((formation) => (
+            <li key={formation.slug}>
+              <Tile formation={formation} {...tileProps} />
+            </li>
+          ))}
+        </Row>
+
         <Row title="Top 10 des formations du moment">
           {top.slice(0, 10).map((formation, index) => (
             <li key={formation.slug} className="top-item">
@@ -129,8 +142,11 @@ export function Catalogue({ formations }: { formations: CatalogueFormation[] }) 
         </section>
 
         <Row title="Collectivités">
+          <li>
+            <HubTile />
+          </li>
           {formations
-            .filter((formation) => formation.tags.includes("collectivites"))
+            .filter(isCollectivites)
             .map((formation) => (
               <li key={formation.slug}>
                 <Tile formation={formation} {...tileProps} />
@@ -313,7 +329,11 @@ function Tile({
   return (
     <article className="tile" aria-label={formation.title}>
       <button type="button" className="tile-poster" onClick={() => onOpen(formation)} aria-label={`Infos : ${formation.title}`}>
-        <Poster {...formation} />
+        <Poster
+          {...formation}
+          title={isCollectivites(formation) && formation.subtitle ? `${formation.title} ${formation.subtitle}` : formation.title}
+          motif={isCollectivites(formation) ? "collectivites" : undefined}
+        />
       </button>
       <div className="tile-panel">
         <div className="tile-actions">
@@ -337,6 +357,26 @@ function Tile({
         <p className="tile-tags">
           {formation.audiences.slice(0, 3).map((audience) => LABELS.audience[audience]).join(" · ")}
         </p>
+      </div>
+    </article>
+  );
+}
+
+/** Entry card to the collectivités hub (/collectivites): second way in, next to the formation tile. */
+function HubTile() {
+  return (
+    <article className="tile" aria-label="Collectivités : formations pour les élus">
+      <Link href="/collectivites" className="tile-poster no-underline" aria-label="Découvrir l'offre collectivités">
+        <Poster title="Collectivités : les formations pour les élus" pillar="impact" number={99} status="v1" motif="collectivites" />
+      </Link>
+      <div className="tile-panel">
+        <div className="tile-actions">
+          <Link href="/collectivites" className="cta-play">
+            <Play size={16} aria-hidden="true" fill="currentColor" />
+            <span className="sr-only">Découvrir l&apos;offre collectivités</span>
+          </Link>
+        </div>
+        <p className="tile-tags">Offre pour les élus · parcours, délégations, journée type</p>
       </div>
     </article>
   );
