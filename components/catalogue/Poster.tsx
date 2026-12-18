@@ -54,6 +54,8 @@ function Constellation({ seed }: { seed: number }) {
 type PosterProps = PosterData & {
   /** "tile": 16:9 card in a row · "hero": full-width billboard art (no title) */
   variant?: "tile" | "hero";
+  /** Dedicated key art: "collectivites" draws a town-hall pediment (hub and élus formations) */
+  motif?: "collectivites";
 };
 
 /**
@@ -61,7 +63,7 @@ type PosterProps = PosterData & {
  * own composition; the catalogue number varies angles and positions so every
  * poster is unique. Posters are cinematic: always rendered with the dark tokens.
  */
-export function Poster({ title, pillar, number, status, variant = "tile" }: PosterProps) {
+export function Poster({ title, pillar, number, status, variant = "tile", motif }: PosterProps) {
   const id = useId();
   const turn = (number * 47) % 360;
   const shift = ((number * 37) % 40) - 20;
@@ -86,9 +88,21 @@ export function Poster({ title, pillar, number, status, variant = "tile" }: Post
         <rect width="320" height="180" style={{ fill: "var(--bg)" }} />
         <circle cx={230 + shift} cy={40} r={140} fill={`url(#${id}-halo)`} />
 
-        {pillar === "technologie" && number % 3 === 2 && <Constellation seed={number} />}
+        {motif === "collectivites" && (
+          <g>
+            <path d="M178 78 235 40 292 78Z" fill={`url(#${id}-main)`} />
+            {[0, 1, 2, 3, 4].map((index) => (
+              <rect key={index} x={186 + index * 22} y={86} width={9} height={52} rx={2} style={{ fill: "var(--line-2)" }} />
+            ))}
+            <rect x={174} y={142} width={122} height={8} rx={2} style={{ fill: "var(--line-2)" }} />
+            <circle cx={235} cy={66} r={4} style={{ fill: "var(--c-night)" }} />
+            <path d="M120 170A130 130 0 0 1 330 40" fill="none" style={{ stroke: "var(--line-1)" }} strokeWidth={1.2} strokeDasharray="2 6" />
+          </g>
+        )}
 
-        {pillar === "technologie" && number % 3 === 0 && (
+        {!motif && pillar === "technologie" && number % 3 === 2 && <Constellation seed={number} />}
+
+        {!motif && pillar === "technologie" && number % 3 === 0 && (
           <g transform={`translate(${shift} 0)`}>
             {Array.from({ length: 14 }, (_, index) => {
               const height = 30 + ((index * 53 + number * 29) % 110);
@@ -109,7 +123,7 @@ export function Poster({ title, pillar, number, status, variant = "tile" }: Post
           </g>
         )}
 
-        {pillar === "technologie" && number % 3 === 1 && (
+        {!motif && pillar === "technologie" && number % 3 === 1 && (
           <g transform={`rotate(${turn} 230 90)`}>
             {[20, 40, 60, 80, 100].map((r, index) => (
               <circle
@@ -128,7 +142,7 @@ export function Poster({ title, pillar, number, status, variant = "tile" }: Post
           </g>
         )}
 
-        {pillar === "produits" && (
+        {!motif && pillar === "produits" && (
           <g transform={`translate(${shift} 0) rotate(-12 230 90)`}>
             {[0, 1, 2].map((index) => (
               <rect
@@ -148,7 +162,7 @@ export function Poster({ title, pillar, number, status, variant = "tile" }: Post
           </g>
         )}
 
-        {pillar === "idees" && (
+        {!motif && pillar === "idees" && (
           <g>
             <ellipse
               cx={235}
@@ -177,7 +191,7 @@ export function Poster({ title, pillar, number, status, variant = "tile" }: Post
           </g>
         )}
 
-        {pillar === "impact" && (
+        {!motif && pillar === "impact" && (
           <g transform={`translate(${shift} 0)`}>
             <path
               d="M120 210A170 170 0 0 1 330 20"

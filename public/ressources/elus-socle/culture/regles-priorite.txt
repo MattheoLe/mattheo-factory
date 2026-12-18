@@ -1,0 +1,11 @@
+﻿Règles de priorité
+
+1. Règle absolue : une salle ne peut accueillir qu'une seule association par créneau.
+2. Règle absolue : la salle doit être ouverte ce jour-là, assez grande pour l'effectif, et avoir l'équipement obligatoire.
+3. Règle absolue : si l'accès fauteuil est obligatoire, la salle doit être accessible.
+4. Priorité 1 : les activités pour les seniors (santé, lien social) et pour les enfants et ados passent avant les loisirs d'adultes. Sont concernées : Gym Douce, Les Têtes Blanches, Les Petits Rideaux, Danse en Aure.
+5. Priorité 2 : à égalité, l'association qui occupait déjà le créneau au trimestre précédent le garde (continuité).
+6. Plafond : pas plus de 2 créneaux par semaine et par association.
+7. Souplesse : quand un souhait est impossible, on propose le créneau le plus proche, jamais rien sans explication.
+
+---

@@ -1,0 +1,19 @@
+﻿Le courrier à réécrire
+
+Objet : Modalités de recensement préalable en vue de l'activation éventuelle du dispositif d'accompagnement des personnes vulnérables en période de forte chaleur
+
+Madame, Monsieur,
+
+Conformément aux dispositions en vigueur (référence à vérifier), la Commune de Valmont-sur-Aure, par l'intermédiaire de son Centre communal d'action sociale (CCAS), procède à la constitution d'un registre nominatif des personnes dites « vulnérables » susceptibles de bénéficier, en cas de déclenchement du niveau d'alerte par les autorités préfectorales, d'un dispositif de veille et de contact proactif.
+
+À cette fin, il vous appartient, si vous remplissez les conditions d'éligibilité (âge, isolement, situation de handicap), de retourner le formulaire ci-joint, dûment complété et signé, accompagné des pièces justificatives requises, au plus tard à l'échéance indiquée en en-tête. Cette inscription revêt un caractère facultatif ; elle est subordonnée à votre consentement préalable et révocable à tout moment.
+
+Les informations collectées feront l'objet d'un traitement conforme à la réglementation relative à la protection des données personnelles. À défaut de réponse dans les délais impartis, votre inscription ne pourra être garantie.
+
+Pour toute difficulté, nous vous invitons à vous rapprocher de nos services durant les horaires d'ouverture.
+
+Veuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.
+
+Hélène Marchand, Maire de Valmont-sur-Aure
+
+Informations à glisser dans les prompts (fictives) : date limite de retour [DATE À CHOISIR, ex. 15 juin], mairie ouverte [HORAIRES À COMPLÉTER], téléphone du CCAS [NUMÉRO FICTIF, ex. 00 00 00 00 00].

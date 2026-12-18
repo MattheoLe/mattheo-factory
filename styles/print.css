@@ -231,3 +231,59 @@
     display: none !important;
   }
 }
+
+/* Case resources (/formations/<slug>/ressources/<group>) */
+.res-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.res-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.res-text {
+  white-space: pre-line;
+  font-size: 0.95rem;
+}
+
+.res-table-wrap {
+  overflow-x: auto;
+}
+
+.res-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.res-table th,
+.res-table td {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.res-table th {
+  background-color: var(--bg);
+}
+
+@media print {
+  .res-downloads {
+    display: none !important;
+  }
+
+  .res-table tr {
+    break-inside: avoid;
+  }
+
+  .res-file {
+    break-inside: auto;
+  }
+}

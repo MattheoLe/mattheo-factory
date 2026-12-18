@@ -3,6 +3,7 @@
 @import "../styles/deck.css";
 @import "../styles/slides.css";
 @import "../styles/demo.css";
+@import "../styles/agents.css";
 @import "../styles/catalogue.css";
 @import "../styles/print.css";
 @import "../styles/editor.css";
@@ -32,6 +33,7 @@
   --color-link: var(--link);
   --color-on-primary: var(--on-primary);
   --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
 
   --color-brand-night: var(--c-night);
   --color-brand-white: var(--c-white);

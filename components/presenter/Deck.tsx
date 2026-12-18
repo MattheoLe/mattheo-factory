@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Eye,
+  Library,
   EyeOff,
   Maximize,
   MonitorPlay,
@@ -95,6 +96,25 @@ export function Deck({ deckId, title, formats, children }: DeckProps) {
     () => getSlides(trackRef.current).length,
     () => 0,
   );
+
+  // Case library: every [data-case] wrapper and the index of its first slide.
+  const casesSnapshot = useSyncExternalStore(
+    subscribeTrack,
+    () => {
+      const track = trackRef.current;
+      const slides = getSlides(track);
+      return JSON.stringify(
+        Array.from(track?.querySelectorAll<HTMLElement>("[data-case]") ?? []).map((element) => ({
+          id: element.dataset.case ?? "",
+          title: element.dataset.caseTitle ?? "",
+          slide: slides.indexOf(element.querySelector<HTMLElement>("[data-slide]") as HTMLElement),
+        })),
+      );
+    },
+    () => "[]",
+  );
+  const caseItems = useMemo<CaseItem[]>(() => JSON.parse(casesSnapshot), [casesSnapshot]);
+  const [casesOpen, setCasesOpen] = useState(false);
 
   const current = Math.max(0, Math.min(position.slide, slideCount - 1));
   const step = current === position.slide ? position.step : 0;
@@ -225,6 +245,11 @@ export function Deck({ deckId, title, formats, children }: DeckProps) {
         case "P":
           openPresenter();
           break;
+        case "c":
+        case "C":
+          if (caseItems.length === 0) return;
+          setCasesOpen((open) => !open);
+          break;
         case "Escape":
           if (document.fullscreenElement) return;
           router.push(configureHref);
@@ -248,6 +273,7 @@ export function Deck({ deckId, title, formats, children }: DeckProps) {
     openPresenter,
     router,
     configureHref,
+    caseItems.length,
   ]);
 
   // Copy buttons (`[data-copy]`) work through one delegated listener, so they also work in the
@@ -283,6 +309,17 @@ export function Deck({ deckId, title, formats, children }: DeckProps) {
       <LiveIdle trackRef={trackRef} current={current} view={view} />
       <div className="deck" data-view={view} data-blank={blank || undefined}>
         {dialog}
+        {casesOpen && (
+          <CaseMenu
+            items={caseItems}
+            current={current}
+            onGo={(slide) => {
+              goTo(slide);
+              setCasesOpen(false);
+            }}
+            onClose={() => setCasesOpen(false)}
+          />
+        )}
         <div ref={trackRef} className="deck-track" aria-live="off">
           {children}
         </div>
@@ -305,6 +342,11 @@ export function Deck({ deckId, title, formats, children }: DeckProps) {
                 <ChevronRight size={18} />
               </HudButton>
               <span className="deck-hud-sep" />
+              {caseItems.length > 0 && (
+                <HudButton label="Bibliothèque de cas (C)" onClick={() => setCasesOpen((open) => !open)}>
+                  <Library size={18} />
+                </HudButton>
+              )}
               <HudButton label="Vue présentateur (P)" onClick={openPresenter}>
                 <MonitorPlay size={18} />
               </HudButton>
@@ -328,6 +370,8 @@ export function Deck({ deckId, title, formats, children }: DeckProps) {
               config.audience ? LABELS.audience[config.audience] : "Tous publics",
               LABELS.format[config.format],
             ]}
+            hasCases={caseItems.length > 0}
+            onToggleCases={() => setCasesOpen((open) => !open)}
             onPrevious={previous}
             onNext={next}
             onToggleBlank={() => setBlank((value) => !value)}
@@ -360,6 +404,53 @@ function LiveIdle({
   return null;
 }
 
+type CaseItem = { id: string; title: string; slide: number };
+
+/** « Bibliothèque de cas »: jump straight to any case chosen for this session. */
+function CaseMenu({
+  items,
+  current,
+  onGo,
+  onClose,
+}: {
+  items: CaseItem[];
+  current: number;
+  onGo: (slide: number) => void;
+  onClose: () => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    ref.current?.querySelector<HTMLElement>("button")?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [onClose]);
+  // The case being played = the last one starting at or before the current slide.
+  const playing = items.reduce((found, item) => (item.slide <= current && item.slide >= 0 ? item.id : found), "");
+  return (
+    <div className="case-menu" role="dialog" aria-label="Bibliothèque de cas" ref={ref}>
+      <p className="case-menu-title">Bibliothèque de cas</p>
+      <ol>
+        {items.map((item) => (
+          <li key={item.id}>
+            <button type="button" onClick={() => onGo(item.slide)} aria-current={item.id === playing ? "true" : undefined}>
+              {item.title}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <button type="button" className="case-menu-close" onClick={onClose}>
+        Fermer (Échap)
+      </button>
+    </div>
+  );
+}
+
 function HudButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
   return (
     <button type="button" className="deck-hud-button" aria-label={label} title={label} onClick={onClick}>
@@ -377,6 +468,8 @@ type PresenterPanelProps = {
   startedAt: number | null;
   blank: boolean;
   summary: string[];
+  hasCases: boolean;
+  onToggleCases: () => void;
   onPrevious: () => void;
   onNext: () => void;
   onToggleBlank: () => void;
@@ -391,6 +484,8 @@ function PresenterPanel({
   startedAt,
   blank,
   summary,
+  hasCases,
+  onToggleCases,
   onPrevious,
   onNext,
   onToggleBlank,
@@ -419,6 +514,12 @@ function PresenterPanel({
           <button type="button" className="presenter-button" onClick={onNext} aria-label="Suivante">
             <ChevronRight size={18} aria-hidden="true" />
           </button>
+          {hasCases && (
+            <button type="button" className="presenter-button" onClick={onToggleCases} title="Bibliothèque de cas (C)">
+              <Library size={18} aria-hidden="true" />
+              <span>Cas</span>
+            </button>
+          )}
           <button
             type="button"
             className="presenter-button"

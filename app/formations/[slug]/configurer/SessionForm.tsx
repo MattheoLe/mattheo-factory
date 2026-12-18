@@ -1,11 +1,20 @@
 "use client";
 
-import { Check, Copy, MonitorPlay, Play, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, Copy, MonitorPlay, Play, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { clearDeckStore } from "@/components/presenter/useDeckStore";
 import { useDialog } from "@/components/ui/useDialog";
+import {
+  CASES,
+  CASE_FORMATIONS,
+  CASE_MODULE,
+  DEFAULT_CASES,
+  DELEGATION_LABEL,
+  cleanCases,
+  libraryMinutes,
+} from "@/lib/cases";
 import { isLiveConfigured } from "@/lib/live";
 import {
   FORMATS,
@@ -47,6 +56,9 @@ export function SessionForm({ slug, levels, audiences, formats, modules }: Sessi
   const [format, setFormat] = useState<Format>(initial.format);
   const [live, setLive] = useState(initial.live);
   const liveReady = isLiveConfigured();
+  const hasCases = (CASE_FORMATIONS as readonly string[]).includes(slug);
+  // Case library: ordered ids of the cases played (default: all, in the day's order).
+  const [chosen, setChosen] = useState<string[]>(() => cleanCases(initial.cases ?? DEFAULT_CASES));
   const [copied, setCopied] = useState(false);
   const { dialog, confirm } = useDialog();
   // Sequences unticked by the trainer (kept across format changes).
@@ -58,20 +70,39 @@ export function SessionForm({ slug, levels, audiences, formats, modules }: Sessi
     const ids = formats[format] ?? [];
     return modules.filter((module) => ids.includes(module.id) && (!module.levels || module.levels.includes(level)));
   }, [formats, format, modules, level]);
-  const included = available.filter((module) => !skipped.includes(module.id));
-  const durationOf = (module: ModuleInfo) => module.durations[format] ?? module.duration;
+  const libraryOff = hasCases && chosen.length === 0;
+  const included = available.filter(
+    (module) => !skipped.includes(module.id) && !(libraryOff && module.id === CASE_MODULE),
+  );
+  const durationOf = (module: ModuleInfo) =>
+    hasCases && module.id === CASE_MODULE ? libraryMinutes(chosen) : (module.durations[format] ?? module.duration);
   const total = included.reduce((sum, module) => sum + durationOf(module), 0);
 
   const formatIds = formats[format] ?? [];
-  const hasSkipped = formatIds.some((id) => skipped.includes(id));
+  const skippedAll = libraryOff ? [...skipped, CASE_MODULE] : skipped;
+  const hasSkipped = formatIds.some((id) => skippedAll.includes(id));
+  const customCases = hasCases && (chosen.length !== DEFAULT_CASES.length || chosen.some((id, i) => id !== DEFAULT_CASES[i]));
   const search = sessionSearch({
     level,
     audience,
     format,
-    modules: hasSkipped ? formatIds.filter((id) => !skipped.includes(id)) : null,
+    modules: hasSkipped ? formatIds.filter((id) => !skippedAll.includes(id)) : null,
     live: live && liveReady,
+    cases: customCases && chosen.length > 0 ? chosen : null,
   });
   const sessionHref = `/formations/${slug}/session?${search}`;
+
+  const toggleCase = (id: string) =>
+    setChosen((list) => (list.includes(id) ? list.filter((item) => item !== id) : [...list, id]));
+  const moveCase = (id: string, delta: -1 | 1) =>
+    setChosen((list) => {
+      const index = list.indexOf(id);
+      const target = index + delta;
+      if (index < 0 || target < 0 || target >= list.length) return list;
+      const next = [...list];
+      [next[index], next[target]] = [next[target]!, next[index]!];
+      return next;
+    });
 
   const toggle = (id: string) =>
     setSkipped((list) => (list.includes(id) ? list.filter((item) => item !== id) : [...list, id]));
@@ -242,10 +273,86 @@ export function SessionForm({ slug, levels, audiences, formats, modules }: Sessi
         </ol>
         <p className="mt-3 text-xs text-text-muted">Décochez une séquence pour la retirer de cette session.</p>
         <p className="mt-6 border-t border-border pt-4 text-sm text-text-muted">
-          En session : <kbd>→</kbd> / <kbd>espace</kbd> avancer · <kbd>←</kbd> reculer · <kbd>R</kbd> revenir au début · <kbd>P</kbd> vue présentateur ·{" "}
+          En session : <kbd>→</kbd> / <kbd>espace</kbd> avancer · <kbd>←</kbd> reculer · <kbd>R</kbd> revenir au début · <kbd>P</kbd> vue présentateur · <kbd>C</kbd> bibliothèque de cas ·{" "}
           <kbd>F</kbd> plein écran · <kbd>T</kbd> thème · <kbd>B</kbd> masquer l&apos;écran · <kbd>Échap</kbd> revenir ici
         </p>
       </section>
+
+      {hasCases && (
+        <section aria-labelledby="cases-title" className="rounded-card border border-border bg-surface p-6 lg:col-span-2">
+          <div className="mb-1 flex items-baseline justify-between gap-4">
+            <h2 id="cases-title" className="type-subtitle text-xl">
+              Cas du jour
+            </h2>
+            <p className="text-sm text-text-muted">
+              {chosen.length} cas · {libraryMinutes(chosen)} min pause comprise
+            </p>
+          </div>
+          <p className="mb-4 text-sm text-text-muted">
+            Cochez les cas à jouer, puis réglez leur ordre. La séance ne contient que ceux-là ; en séance, la touche C
+            ouvre la bibliothèque pour aller directement à l&apos;un d&apos;eux.
+          </p>
+          {libraryOff && (
+            <p className="mb-3 rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm">
+              Aucun cas choisi : la séquence « Les cas du jour » est retirée de la session.
+            </p>
+          )}
+          <div className="grid gap-6 md:grid-cols-2">
+            <div>
+              <h3 className="type-eyebrow mb-2 text-text-muted">Bibliothèque</h3>
+              <ul className="grid gap-1">
+                {CASES.map((item) => (
+                  <li key={item.id}>
+                    <label className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-surface-2">
+                      <input
+                        type="checkbox"
+                        className="size-4 accent-primary"
+                        checked={chosen.includes(item.id)}
+                        onChange={() => toggleCase(item.id)}
+                      />
+                      <span className="flex-1">
+                        {item.title}
+                        <span className="block text-xs text-text-muted">{DELEGATION_LABEL[item.delegation]}</span>
+                      </span>
+                      <span className="text-sm tabular-nums text-text-muted">{item.minutes} min</span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="type-eyebrow mb-2 text-text-muted">Ordre dans la séance</h3>
+              <ol className="grid list-decimal gap-1 pl-6">
+                {chosen.map((id, index) => (
+                  <li key={id} className="pl-1">
+                    <span className="flex items-center gap-2">
+                      <span className="flex-1">{CASES.find((item) => item.id === id)?.title}</span>
+                      <button
+                        type="button"
+                        onClick={() => moveCase(id, -1)}
+                        disabled={index === 0}
+                        aria-label="Monter"
+                        className="rounded-md border border-border p-1 disabled:opacity-30"
+                      >
+                        <ArrowUp size={14} aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => moveCase(id, 1)}
+                        disabled={index === chosen.length - 1}
+                        aria-label="Descendre"
+                        className="rounded-md border border-border p-1 disabled:opacity-30"
+                      >
+                        <ArrowDown size={14} aria-hidden="true" />
+                      </button>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -1,0 +1,12 @@
+﻿Données fictives complètes
+
+### La commune
+
+- Valmont-sur-Aure : 3 400 habitants, commune rurale-périurbaine fictive, bord de rivière, centre-bourg, deux hameaux, un camping, une zone d'activité.
+- Maire : Hélène Marchand. Adjoint à la sécurité et à la tranquillité publique : Daniel Perrin (fictif).
+- Services : mairie avec un agent d'accueil référent « sécurité » à mi-temps ; pas de police municipale ; un garde-champêtre intercommunal (fictif, à confirmer dans la vraie vie).
+- Forces de l'ordre : une brigade de gendarmerie compétente pour le territoire (fictive, zone gendarmerie).
+- Constat de la mairie (fictif) : en été, plusieurs habitants s'inquiètent des résidences vides (retraités partis chez leurs enfants, résidences secondaires) et du bruit nocturne autour de la salle des fêtes. Aucun chiffre de délinquance n'est fourni : la salle doit demander les vrais chiffres à la gendarmerie. C'est une bonne question.
+- Budget (fictif) : pas de ligne dédiée ; un petit budget communication de [MONTANT FICTIF, ex. 1 500 euros].
+- Outils existants : bulletin municipal, page Facebook de la mairie, panneau lumineux au centre-bourg, liste de diffusion SMS de [NOMBRE FICTIF, ex. 420 abonnés].
+- Dispositifs déjà en place (fictif) : aucun protocole de participation citoyenne. Pas de vidéoprotection. Pas de CLSPD.
